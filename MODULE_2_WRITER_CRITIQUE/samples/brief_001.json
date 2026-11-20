@@ -1,0 +1,47 @@
+{
+  "schema_version": "brief.v1",
+  "brief_id": "br_2026_10_29_0004",
+  "research_id": "rs_2026_10_29_0007",
+  "topic": "Best ergonomic office chairs under $300 for back pain",
+  "audience": {
+    "persona": "remote worker, 25-40",
+    "intent": "commercial investigation"
+  },
+  "pain_points": [
+    {
+      "text": "lower back pain after 4+ hours",
+      "evidence": ["user_text:1", "url:review-site"],
+      "weight": 0.9
+    }
+  ],
+  "products": [
+    {
+      "name": "Chair X",
+      "affiliate_url": "https://example.com/aff/chair-x",
+      "facts": { "price": "$279", "warranty": "5 years" },
+      "fact_sources": ["https://example.com/products/chair-x"]
+    }
+  ],
+  "angle": "comparison + buying guide",
+  "outline": [
+    {
+      "h2": "Why your chair causes back pain",
+      "points": ["lack of lumbar support", "poor seat height"],
+      "evidence": ["user_text:1"]
+    },
+    {
+      "h2": "Top 5 picks compared",
+      "points": ["price", "adjustability", "warranty"],
+      "evidence": []
+    }
+  ],
+  "formats": ["blog", "video_script"],
+  "eeat_requirements": [
+    "first-hand experience notes",
+    "author bio",
+    "cite sources",
+    "affiliate disclosure"
+  ],
+  "gaps": ["chưa có dữ liệu bảo hành của sản phẩm #3"],
+  "lang": "en"
+}
