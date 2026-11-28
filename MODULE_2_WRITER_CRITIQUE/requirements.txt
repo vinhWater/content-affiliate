@@ -1,0 +1,8 @@
+deepagents==0.7.41
+langgraph==1.2.24
+langchain==1.5.2
+fastapi[standard]==0.165.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+langchain-anthropic==1.7.12
+anthropic==2.11.0
