@@ -1,0 +1,31 @@
+# ============================================================
+# Module 1 — Research Insight Service
+# Cài đặt:  pip install -r module_1/requirements.txt
+# ============================================================
+
+# Chặn trên theo major version để máy của hai thành viên không lệch nhau.
+# Bản chính xác đang dùng: module_1/requirements.lock.txt
+
+# --- API dịch vụ ---
+fastapi>=0.165,<1.0
+uvicorn>=0.54,<1.0
+pydantic>=2.14,<3.0
+
+# --- Khung agent (dùng từ bước B2.1: Deep Agent + LangGraph state graph) ---
+# deepagents cung cấp 4 thứ đề tài yêu cầu: planning tool (todo list), sub-agent,
+# file system cho agent, và prompt điều phối. Xây trên LangGraph.
+deepagents>=0.7,<0.8
+langchain>=1.5,<2.0
+langgraph>=1.2,<2.0
+
+# --- Gọi LLM & cào trang (B0.1, B1.1) ---
+httpx>=0.27,<1.0
+python-dotenv>=1.0,<2.0
+
+# --- Bóc tách HTML cho Product Fact Collector ---
+beautifulsoup4>=4.12,<5.0
+lxml>=5.1,<7.0       # parser mà product_fact_collector.py yêu cầu: BeautifulSoup(html, "lxml")
+
+# Ghi chú: deepagents kéo theo sẵn SDK của Anthropic và Google (anthropic, google-genai)
+# cùng langsmith để theo dõi token/chi phí. Tầng LLM ở B0.1 gọi API bằng httpx nên
+# không bắt buộc dùng các SDK này, nhưng có sẵn thì B2.1 dùng được ngay.

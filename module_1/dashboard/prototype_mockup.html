@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototype – Module 1: Research Insight Service</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --panel:#fff; --ink:#1d2433; --muted:#6b7385; --line:#e3e6ec;
+    --accent:#2f5bea; --accent-soft:#e8eefe; --ok:#1f9d63; --ok-soft:#e5f6ee;
+    --warn:#c77a06; --warn-soft:#fdf3e1; --bad:#d23c3c; --bad-soft:#fde9e9;
+    --side:#141a29; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+  .app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+  aside{background:var(--side);color:#cfd5e3;padding:20px 14px;position:sticky;top:0;height:100vh}
+  aside h1{font-size:15px;color:#fff;margin:0 0 4px}
+  aside .sub{font-size:12px;color:#8a93a8;margin-bottom:22px}
+  aside button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:inherit;padding:9px 10px;border-radius:7px;font-size:13.5px;cursor:pointer;margin-bottom:2px}
+  aside button:hover{background:#222a3d}
+  aside button.active{background:var(--accent);color:#fff}
+  aside .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#2a3348;font-size:11px}
+  aside button.active .num{background:rgba(255,255,255,.25)}
+  aside .foot{position:absolute;bottom:16px;left:14px;right:14px;font-size:11.5px;color:#7d869b}
+  main{padding:26px 32px 60px;max-width:1180px}
+  h2{font-size:21px;margin:0 0 4px}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+  .card h3{font-size:15px;margin:0 0 12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  label{display:block;font-size:12.5px;font-weight:600;margin:10px 0 4px;color:#3b4356}
+  input[type=text],input[type=number],textarea,select{width:100%;border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit;background:#fff}
+  textarea{min-height:70px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+  .btn:hover{background:#f0f2f6}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  .btn.bad{color:var(--bad);border-color:#f2c4c4}
+  .btn.sm{padding:4px 10px;font-size:12.5px}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .spacer{flex:1}
+  .tag{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11.5px;font-weight:600;background:#eef0f4;color:#475066}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.warn{background:var(--warn-soft);color:var(--warn)}
+  .tag.bad{background:var(--bad-soft);color:var(--bad)} .tag.acc{background:var(--accent-soft);color:var(--accent)}
+  pre,code{font-family:var(--mono);font-size:12.3px}
+  pre{background:#0f1422;color:#d6deef;border-radius:8px;padding:12px 14px;overflow:auto;max-height:420px;margin:0}
+  .modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  .mode{border:1px solid var(--line);border-radius:20px;padding:5px 12px;cursor:pointer;font-size:12.5px;background:#fff;user-select:none}
+  .mode.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .inputs-list .inp{display:grid;grid-template-columns:90px 1fr 160px 30px;gap:8px;align-items:start;margin-bottom:8px}
+  .inputs-list .inp .t{font-size:12px;font-weight:700;padding-top:9px;color:var(--muted);text-transform:uppercase}
+  .x{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer;padding-top:4px}
+  .muted{color:var(--muted)} .small{font-size:12.5px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--muted);font-weight:600;background:#fafbfc}
+  .todo li{list-style:none;padding:6px 0;display:flex;gap:10px;align-items:center;border-bottom:1px dashed var(--line)}
+  .todo{padding:0;margin:0}
+  .dot{width:16px;height:16px;border-radius:50%;border:2px solid #c5cad6;flex:none}
+  .dot.run{border-color:var(--accent);border-top-color:transparent;animation:spin .8s linear infinite}
+  .dot.done{background:var(--ok);border-color:var(--ok)}
+  .dot.skip{background:var(--warn);border-color:var(--warn)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .log{background:#0f1422;color:#c3cce0;font-family:var(--mono);font-size:12px;border-radius:8px;padding:10px 12px;height:330px;overflow:auto}
+  .log div{white-space:pre-wrap;margin-bottom:2px}
+  .log .a{color:#7fb0ff}.log .c{color:#ffd27f}.log .s{color:#8be0a9}.log .e{color:#ff9b9b}.log .m{color:#c79bff}
+  .meter{height:8px;background:#eef0f4;border-radius:6px;overflow:hidden;margin-top:6px}
+  .meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+  .meter i.hi{background:var(--warn)} .meter i.over{background:var(--bad)}
+  .kpi{background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .kpi b{display:block;font-size:19px}
+  .kpi span{font-size:12px;color:var(--muted)}
+  .agents{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .agent{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12.5px;background:#fff}
+  .agent b{display:block;font-size:13px;margin-bottom:2px}
+  .agent.run{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .agent.done{border-color:#b9e3cd}
+  .ev{font-family:var(--mono);font-size:11px;background:#eef0f4;padding:1px 6px;border-radius:4px;margin-right:4px;display:inline-block;margin-top:2px}
+  #tPain td:nth-child(4){white-space:nowrap}
+  .weight{display:inline-block;width:60px;height:6px;background:#eef0f4;border-radius:4px;vertical-align:middle;margin-right:6px;overflow:hidden}
+  .weight i{display:block;height:100%;background:var(--accent)}
+  .gap{background:var(--warn-soft);border-left:3px solid var(--warn);padding:7px 10px;border-radius:4px;margin-bottom:6px;font-size:13px}
+  .banner{padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:13.5px}
+  .banner.ok{background:var(--ok-soft);color:#14603d}.banner.info{background:var(--accent-soft);color:#213f9e}.banner.warn{background:var(--warn-soft);color:#7a4a02}
+  .endpoint{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .verb{font-family:var(--mono);font-weight:700;font-size:12px;width:62px;text-align:center;padding:3px 0;border-radius:5px}
+  .verb.post{background:#e6f4ea;color:#13723d}.verb.get{background:#e8eefe;color:#2448c2}.verb.hook{background:#f3e8fe;color:#7a32c2}
+  .outline-item{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+  .outline-item h4{margin:0 0 4px;font-size:13.5px}
+  .outline-item ul{margin:4px 0 0 18px;padding:0}
+  .hidden{display:none!important}
+  .steps{counter-reset:s;padding:0;margin:0}
+  .steps li{list-style:none;position:relative;padding:8px 0 8px 38px;border-bottom:1px solid var(--line)}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:12.5px}
+  .flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px}
+  .flow span{background:#fafbfc;border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+  .flow em{color:var(--muted);font-style:normal}
+  .toast{position:fixed;bottom:20px;right:20px;background:#141a29;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:none}
+  @media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto}aside .foot{position:static;margin-top:12px}.grid2,.grid3,.grid4,.agents{grid-template-columns:1fr}.inputs-list .inp{grid-template-columns:1fr}}
+  /* Thêm 24/11/2026 — dải cảnh báo ở đầu trang */
+  .superseded{background:#7a1f1f;color:#fff;padding:9px 16px;font-size:13px;
+              line-height:1.45;position:sticky;top:0;z-index:99}
+  .superseded a{color:#ffd9d9}
+  .superseded b{color:#fff}
+</style>
+</head>
+<body>
+<!--
+  ĐÂY LÀ BẢN VẼ GIAO DIỆN, KHÔNG PHẢI DASHBOARD THẬT.
+  ======================================================
+  File này làm lúc viết đề cương, trước khi có code chạy. Nó mô phỏng toàn bộ
+  bằng setTimeout và KHÔNG gọi một endpoint nào — grep "fetch" trong file này
+  cho 0 kết quả.
+
+  Dashboard thật là ./index.html (bước B3.4), mở ở http://localhost:8000/dashboard.
+
+  Giữ lại file này vì nó là tài liệu của đề cương và dùng để đối chiếu "định
+  làm gì" với "làm được gì". Đã đổi tên từ module_1/prototype.html để không ai
+  mở nhầm và tưởng hệ thống đang chạy.
+-->
+<div class="superseded">
+  <b>BẢN VẼ GIAO DIỆN — dữ liệu mô phỏng, không gọi API thật.</b>
+  Làm lúc viết đề cương để chốt luồng màn hình.
+  Dashboard thật dùng được là <b>index.html</b> trong cùng thư mục —
+  chạy <code>uvicorn module_1.main:app</code> rồi mở
+  <a href="http://localhost:8000/dashboard">http://localhost:8000/dashboard</a>.
+  Bản vẽ này còn ghi <code>brief.v1</code>, trong khi hệ thống đã lên
+  <code>brief.v2</code>.
+</div>
+<div class="app">
+  <aside>
+    <h1>Research Insight Service</h1>
+    <div class="sub">Module 1 · Dự án Content Affiliate</div>
+    <button data-tab="overview" class="active"><span class="num">0</span>Tổng quan</button>
+    <button data-tab="request"><span class="num">1</span>Tạo yêu cầu nghiên cứu</button>
+    <button data-tab="run"><span class="num">2</span>Agent đang chạy</button>
+    <button data-tab="review"><span class="num">3</span>Duyệt brief (HITL)</button>
+    <button data-tab="api"><span class="num">4</span>API &amp; Webhook</button>
+    <button data-tab="history"><span class="num">5</span>Lịch sử &amp; chi phí</button>
+    <div class="foot">Prototype, dữ liệu mô phỏng.<br>Chưa gọi LLM/web thật.<br>Mọi xử lý chạy trên trình duyệt.</div>
+  </aside>
+
+  <main>
+  <!-- ============ 0. OVERVIEW ============ -->
+  <section id="tab-overview">
+    <h2>Module 1: Research Insight Service (AI Researcher)</h2>
+    <p class="lead">Dịch vụ có API riêng: nhận đầu vào linh hoạt, tự lập kế hoạch nghiên cứu trong giới hạn ngân sách, rồi xuất <code>brief.v1</code> cho Module 2 (Writer &amp; Critique).</p>
+
+    <div class="card">
+      <h3>Luồng xử lý</h3>
+      <div class="flow">
+        <span>Người dùng / n8n<br><em>URL · văn bản · từ khoá · file</em></span>→
+        <span>Input Normalizer<br><em>research_request.v1</em></span>→
+        <span>Research Deep Agent<br><em>todo · file system · ngân sách</em></span>→
+        <span>4 sub-agents<br><em>Gap · Pain · SERP · Fact</em></span>→
+        <span>Insight Synthesizer</span>→
+        <span>Người dùng duyệt</span>→
+        <span><b>brief.v1</b> → Module 2</span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Sản phẩm bàn giao</h3>
+        <table>
+          <tr><td>Input Normalizer hỗ trợ đủ 5 chế độ (A–E)</td><td><span class="tag acc">Tab 1</span></td></tr>
+          <tr><td>Research Deep Agent + ≥ 4 sub-agents</td><td><span class="tag acc">Tab 2</span></td></tr>
+          <tr><td>Ngân sách, cache, phân tầng mô hình</td><td><span class="tag acc">Tab 2</span></td></tr>
+          <tr><td>brief.v1 có evidence cho mọi pain point &amp; fact</td><td><span class="tag acc">Tab 3</span></td></tr>
+          <tr><td>Dashboard duyệt brief</td><td><span class="tag acc">Tab 3</span></td></tr>
+          <tr><td>API + webhook + OpenAPI spec</td><td><span class="tag acc">Tab 4</span></td></tr>
+          <tr><td>≥ 20 brief mẫu giao Module 2 trước tuần 4</td><td><span class="tag acc">Tab 5</span></td></tr>
+          <tr><td>Báo cáo đánh giá (độ chính xác, chi phí, thời gian)</td><td><span class="tag acc">Tab 5</span></td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Lộ trình Module 1 (16 tuần)</h3>
+        <ol class="steps">
+          <li><b>Tuần 1–2:</b> Nghiên cứu Deep Agents, OpenClaw, E-E-A-T</li>
+          <li><b>Tuần 3:</b> Chốt <code>research_request.v1</code>, <code>brief.v1</code> với Module 2</li>
+          <li><b>Tuần 4:</b> Giao bộ brief mẫu (≥ 20)</li>
+          <li><b>Tuần 4–7:</b> Input Normalizer, Research Deep Agent, sub-agents</li>
+          <li><b>Tuần 8–10:</b> API, ngân sách, cache, dashboard duyệt</li>
+          <li><b>Tuần 11–12:</b> Hoàn thiện, đánh giá chất lượng &amp; chi phí</li>
+          <li><b>Tuần 13–14:</b> Tích hợp end-to-end với Module 2</li>
+          <li><b>Tuần 15–16:</b> Viết luận văn + demo</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Phân công gợi ý</h3>
+      <div class="grid2">
+        <div><span class="tag acc">SV1 · Hạ tầng &amp; dịch vụ</span><p class="small">Input Normalizer, Product Fact Collector (OpenClaw), API FastAPI, n8n, cache &amp; ngân sách, dashboard duyệt.</p></div>
+        <div><span class="tag acc">SV2 · Trí tuệ nghiên cứu</span><p class="small">Research Deep Agent, Gap-filling, Pain-point, Competitor/SERP, Insight Synthesizer, báo cáo đánh giá.</p></div>
+      </div>
+    </div>
+    <div class="row"><button class="btn primary" onclick="go('request')">Bắt đầu →</button></div>
+  </section>
+
+  <!-- ============ 1. REQUEST ============ -->
+  <section id="tab-request" class="hidden">
+    <h2>Tạo yêu cầu nghiên cứu</h2>
+    <p class="lead">Input Normalizer gộp mọi đầu vào về <code>research_request.v1</code>. Có thể kết hợp nhiều loại (chế độ E).</p>
+
+    <div class="grid2">
+      <div>
+        <div class="card">
+          <h3>Mẫu nhanh</h3>
+          <div class="row">
+            <button class="btn sm" onclick="preset('combo')">E. Kết hợp (ví dụ README)</button>
+            <button class="btn sm" onclick="preset('keyword')">C. Chỉ từ khoá</button>
+            <button class="btn sm" onclick="preset('text')">B. Chỉ văn bản</button>
+            <button class="btn sm" onclick="preset('clear')">Xoá hết</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Đầu vào <span class="tag" id="modeTag">–</span></h3>
+          <div class="inputs-list" id="inputsList"></div>
+          <div class="row">
+            <button class="btn sm" onclick="addInput('url')">+ URL</button>
+            <button class="btn sm" onclick="addInput('text')">+ Văn bản</button>
+            <button class="btn sm" onclick="addInput('keyword')">+ Từ khoá</button>
+            <label class="btn sm" style="margin:0;font-weight:600">+ File CSV/JSON
+              <input type="file" accept=".csv,.json" id="fileInput" hidden></label>
+          </div>
+          <p class="small muted" style="margin-bottom:0">File CSV cần có cột <code>name</code>, tuỳ chọn <code>price</code>, <code>warranty</code>, <code>url</code>. Dữ liệu từ file được gắn nguồn <code>user_file</code>.</p>
+        </div>
+
+        <div class="card">
+          <h3>Mục tiêu &amp; ngân sách</h3>
+          <div class="grid2">
+            <div><label>Mục tiêu (goal)</label>
+              <select id="goal"><option>affiliate buying guide</option><option>product review</option><option>comparison</option><option>how-to</option></select></div>
+            <div><label>Ngôn ngữ brief</label>
+              <select id="lang"><option value="vi">vi</option><option value="en">en</option></select></div>
+            <div><label>Số nguồn tối đa (max_sources)</label><input type="number" id="maxSources" value="25" min="3" max="100"></div>
+            <div><label>Chi phí LLM tối đa (USD)</label><input type="number" id="maxCost" value="0.5" step="0.05" min="0.05"></div>
+          </div>
+          <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="allowWeb" checked> Cho phép agent tự tìm thêm nguồn trên web (allow_web_research)</label>
+          <p class="small muted">Thử đặt max_sources = 6 để xem Gap-filling Researcher dừng sớm và ghi phần còn thiếu vào <code>gaps</code>.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="position:sticky;top:16px">
+          <div class="row"><h3 style="margin:0">research_request.v1 (xem trước)</h3><span class="spacer"></span><span class="tag" id="validTag">–</span></div>
+          <p class="small muted">Tự cập nhật khi bạn sửa đầu vào. Đây là payload gửi tới <code>POST /research</code>.</p>
+          <pre id="reqPreview"></pre>
+          <div class="row" style="margin-top:12px">
+            <span class="spacer"></span>
+            <button class="btn primary" id="btnSubmit" onclick="submitRequest()">Gửi POST /research →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. RUN ============ -->
+  <section id="tab-run" class="hidden">
+    <div class="row"><h2>Research Deep Agent</h2><span class="spacer"></span>
+      <span class="tag" id="runStatus">chưa chạy</span>
+      <select id="speed" style="width:auto"><option value="1">Tốc độ 1×</option><option value="2.5" selected>Tốc độ 2.5×</option><option value="6">Tốc độ 6×</option></select>
+    </div>
+    <p class="lead" id="runLead">Chưa có yêu cầu nào. Hãy tạo ở tab 1.</p>
+
+    <div class="grid4" style="margin-bottom:16px">
+      <div class="kpi"><span>Nguồn đã dùng</span><b id="kSrc">0 / 0</b><div class="meter"><i id="mSrc"></i></div></div>
+      <div class="kpi"><span>Chi phí LLM</span><b id="kCost">$0.000</b><div class="meter"><i id="mCost"></i></div></div>
+      <div class="kpi"><span>Token (rẻ / mạnh)</span><b id="kTok">0 / 0</b></div>
+      <div class="kpi"><span>Cache hit · Thời gian</span><b id="kCache">0 · 0.0s</b></div>
+    </div>
+
+    <div class="card">
+      <h3>Sub-agents</h3>
+      <div class="agents">
+        <div class="agent" id="ag-gap"><b>Gap-filling Researcher</b><span class="muted">Tìm thêm nguồn khi thiếu bằng chứng</span><div class="small" data-st>chờ</div></div>
+        <div class="agent" id="ag-pain"><b>Pain-point Analyst</b><span class="muted">Gom cụm pain/desire/objection</span><div class="small" data-st>chờ</div></div>
+        <div class="agent" id="ag-serp"><b>Competitor / SERP Analyst</b><span class="muted">Content gap của đối thủ</span><div class="small" data-st>chờ</div></div>
+        <div class="agent" id="ag-fact"><b>Product Fact Collector</b><span class="muted">OpenClaw đọc trang sản phẩm</span><div class="small" data-st>chờ</div></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><h3>Todo list của agent <span class="muted small">(write_todos)</span></h3><ul class="todo" id="todo"></ul></div>
+      <div class="card"><h3>Nhật ký thực thi</h3>
+        <div class="log" id="log"></div>
+        <p class="small muted" style="margin-bottom:0"><span style="color:#2f5bea">■</span> agent &nbsp;<span style="color:#c79bff">■</span> mô hình &nbsp;<span style="color:#c77a06">■</span> cache/ngân sách &nbsp;<span style="color:#1f9d63">■</span> hoàn tất</p>
+      </div>
+    </div>
+    <div class="card"><h3>File system của agent <span class="muted small">(ghi chú trung gian)</span></h3><div id="fs" class="small muted">Trống</div></div>
+    <div class="row"><span class="spacer"></span><button class="btn primary hidden" id="btnToReview" onclick="go('review')">Mở brief để duyệt →</button></div>
+  </section>
+
+  <!-- ============ 3. REVIEW ============ -->
+  <section id="tab-review" class="hidden">
+    <div class="row"><h2>Duyệt content brief</h2><span class="spacer"></span><span class="tag" id="briefStatus">–</span></div>
+    <p class="lead">Human-in-the-loop: người dùng xem, sửa, bỏ bớt mục rồi duyệt. Chỉ brief đã duyệt mới được gửi sang Module 2.</p>
+    <div id="reviewEmpty" class="banner info">Chưa có brief. Hãy chạy một yêu cầu nghiên cứu trước.</div>
+    <div id="reviewBody" class="hidden">
+      <div id="reviewBanner"></div>
+      <div class="card">
+        <div class="grid3">
+          <div><label>Chủ đề (topic)</label><input type="text" id="bTopic"></div>
+          <div><label>Persona</label><input type="text" id="bPersona"></div>
+          <div><label>Search intent · Angle</label><input type="text" id="bAngle"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Pain points <span class="muted small">(xếp theo trọng số, mỗi ý phải có evidence)</span></h3>
+        <table><thead><tr><th style="width:36px"></th><th>Nội dung</th><th>Loại</th><th>Trọng số</th><th>Evidence</th></tr></thead><tbody id="tPain"></tbody></table>
+      </div>
+
+      <div class="card">
+        <h3>Sản phẩm &amp; fact đã kiểm chứng</h3>
+        <table><thead><tr><th>Sản phẩm</th><th>Giá</th><th>Bảo hành</th><th>Nguồn fact</th><th>Thu thập lúc</th></tr></thead><tbody id="tProd"></tbody></table>
+      </div>
+
+      <div class="grid2">
+        <div class="card"><h3>Dàn ý đề xuất</h3><div id="bOutline"></div></div>
+        <div>
+          <div class="card"><h3>Content gap so với đối thủ</h3><ul id="bContentGap" class="small" style="margin:0;padding-left:18px"></ul></div>
+          <div class="card"><h3>Còn thiếu (gaps)</h3><div id="bGaps"></div></div>
+          <div class="card"><h3>Yêu cầu E-E-A-T</h3><div id="bEeat"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row"><h3 style="margin:0">brief.v1 (JSON)</h3><span class="spacer"></span>
+          <button class="btn sm" onclick="copyBrief()">Copy</button>
+          <button class="btn sm" onclick="downloadBrief()">Tải .json</button></div>
+        <pre id="briefJson" style="margin-top:10px"></pre>
+      </div>
+      <div class="row">
+        <button class="btn bad" onclick="rejectBrief()">Yêu cầu nghiên cứu lại</button>
+        <span class="spacer"></span>
+        <button class="btn ok" id="btnApprove" onclick="approveBrief()">Duyệt &amp; gửi webhook research.completed</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. API ============ -->
+  <section id="tab-api" class="hidden">
+    <h2>API dịch vụ</h2>
+    <p class="lead">FastAPI + OpenAPI. Module 2 và n8n chỉ giao tiếp qua các endpoint này. Bấm "Thử" để xem response mô phỏng của yêu cầu gần nhất.</p>
+    <div class="card">
+      <div class="endpoint"><span class="verb post">POST</span><code>/research</code><span class="muted small">Gửi research_request.v1, trả research_id (bất đồng bộ)</span><span class="spacer"></span><button class="btn sm" onclick="tryApi('post')">Thử</button></div>
+      <div class="endpoint"><span class="verb get">GET</span><code>/research/{id}</code><span class="muted small">Trạng thái, todo list, chi phí đã dùng</span><span class="spacer"></span><button class="btn sm" onclick="tryApi('status')">Thử</button></div>
+      <div class="endpoint"><span class="verb get">GET</span><code>/research/{id}/brief</code><span class="muted small">Lấy brief.v1 (chỉ khi đã duyệt)</span><span class="spacer"></span><button class="btn sm" onclick="tryApi('brief')">Thử</button></div>
+      <div class="endpoint" style="border:0"><span class="verb hook">HOOK</span><code>research.completed</code><span class="muted small">Gửi tới n8n / Module 2 khi brief được duyệt</span><span class="spacer"></span><button class="btn sm" onclick="tryApi('hook')">Thử</button></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3 id="apiTitle">Response</h3><pre id="apiOut">// Chọn một endpoint ở trên</pre></div>
+      <div class="card"><h3>Webhook gửi đi</h3>
+        <label>URL webhook (n8n)</label><input type="text" id="hookUrl" value="http://localhost:5678/webhook/research-completed">
+        <div id="hookLog" class="small muted" style="margin-top:12px">Chưa có sự kiện nào.</div>
+      </div>
+    </div>
+    <div class="card"><h3>Khung code FastAPI tương ứng (gợi ý)</h3>
+<pre>from fastapi import FastAPI, BackgroundTasks, HTTPException
+from shared.schemas import ResearchRequestV1, BriefV1   # Pydantic models dùng chung
+
+app = FastAPI(title="Research Insight Service", version="1.0.0")
+
+@app.post("/research", status_code=202)
+async def create_research(req: ResearchRequestV1, bg: BackgroundTasks):
+    rid = new_research_id()
+    store.create(rid, req, status="queued")
+    bg.add_task(run_research_agent, rid, req)        # Deep Agent chạy nền
+    return {"research_id": rid, "status": "queued"}
+
+@app.get("/research/{rid}")
+async def get_status(rid: str):
+    job = store.get(rid) or raise_404()
+    return {"research_id": rid, "status": job.status,
+            "todos": job.todos, "usage": job.usage}
+
+@app.get("/research/{rid}/brief", response_model=BriefV1)
+async def get_brief(rid: str):
+    job = store.get(rid) or raise_404()
+    if job.status != "approved":
+        raise HTTPException(409, "Brief chưa được duyệt")
+    return job.brief</pre></div>
+  </section>
+
+  <!-- ============ 5. HISTORY ============ -->
+  <section id="tab-history" class="hidden">
+    <h2>Lịch sử &amp; báo cáo chi phí</h2>
+    <p class="lead">Mỗi brief đều ghi số nguồn, token, chi phí và thời gian. Đây là số liệu cho chương đánh giá trong luận văn.</p>
+    <div class="grid4" style="margin-bottom:16px">
+      <div class="kpi"><span>Tổng số brief</span><b id="hN">0</b></div>
+      <div class="kpi"><span>Đã duyệt (mục tiêu ≥ 20)</span><b id="hA">0</b><div class="meter"><i id="mA"></i></div></div>
+      <div class="kpi"><span>Chi phí TB / brief</span><b id="hC">$0.000</b></div>
+      <div class="kpi"><span>Tỉ lệ fact có nguồn</span><b id="hF">–</b></div>
+    </div>
+    <div class="card">
+      <div class="row"><h3 style="margin:0">Các lần nghiên cứu</h3><span class="spacer"></span><button class="btn sm" onclick="seedSamples()">+ Sinh 5 brief mẫu nhanh</button></div>
+      <table style="margin-top:10px"><thead><tr><th>research_id</th><th>Chủ đề</th><th>Chế độ</th><th>Nguồn</th><th>Cache</th><th>Chi phí</th><th>Thời gian</th><th>Gaps</th><th>Trạng thái</th></tr></thead><tbody id="tHist"><tr><td colspan="9" class="muted">Chưa có dữ liệu</td></tr></tbody></table>
+    </div>
+  </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== STATE ===================== */
+const S = {
+  inputs: [],
+  cache: new Map(),
+  current: null,
+  jobs: [],
+  seq: 7
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today = () => { const d = new Date(); return `${d.getFullYear()}_${String(d.getMonth()+1).padStart(2,'0')}_${String(d.getDate()).padStart(2,'0')}`; };
+const pad = n => String(n).padStart(4,'0');
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+
+/* ===================== NAV ===================== */
+function go(tab){
+  document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+  $('tab-'+tab).classList.remove('hidden');
+  document.querySelectorAll('aside button').forEach(b => b.classList.toggle('active', b.dataset.tab===tab));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('aside button').forEach(b => b.onclick = () => go(b.dataset.tab));
+
+/* ===================== INPUTS (Input Normalizer UI) ===================== */
+const ROLES = {
+  url: ['competitor_article','product_page','review_video','forum_thread'],
+  text: ['user_experience','product_description','draft','notes'],
+  keyword: ['seed_keyword'],
+  file: ['product_list','reviews_export']
+};
+function addInput(type, data={}){
+  S.inputs.push(Object.assign({type, role: ROLES[type][0]}, data));
+  renderInputs();
+}
+function removeInput(i){ S.inputs.splice(i,1); renderInputs(); }
+function renderInputs(){
+  const box = $('inputsList');
+  if(!S.inputs.length){ box.innerHTML = '<p class="muted small">Chưa có đầu vào. Thêm bằng các nút bên dưới hoặc chọn mẫu nhanh.</p>'; }
+  else box.innerHTML = S.inputs.map((it,i) => {
+    let field;
+    if(it.type==='url') field = `<input type="text" value="${esc(it.url||'')}" placeholder="https://..." oninput="S.inputs[${i}].url=this.value;refreshPreview()">`;
+    else if(it.type==='text') field = `<textarea oninput="S.inputs[${i}].content=this.value;refreshPreview()" placeholder="Dán trải nghiệm, mô tả, bản nháp...">${esc(it.content||'')}</textarea>`;
+    else if(it.type==='keyword') field = `<input type="text" value="${esc(it.value||'')}" placeholder="VD: ghế công thái học dưới 300$" oninput="S.inputs[${i}].value=this.value;refreshPreview()">`;
+    else field = `<div class="small" style="padding-top:8px"><b>${esc(it.name)}</b> · ${it.rows.length} dòng</div>`;
+    const roles = ROLES[it.type].map(r => `<option ${r===it.role?'selected':''}>${r}</option>`).join('');
+    return `<div class="inp"><div class="t">${it.type==='file'?'file':it.type}</div>${field}
+      <select onchange="S.inputs[${i}].role=this.value;refreshPreview()">${roles}</select>
+      <button class="x" title="Xoá" onclick="removeInput(${i})">×</button></div>`;
+  }).join('');
+  refreshPreview();
+}
+function detectMode(inputs){
+  const types = [...new Set(inputs.map(i=>i.type))];
+  if(!types.length) return null;
+  if(types.length>1) return 'E. Kết hợp';
+  return {url:'A. URL',text:'B. Văn bản',keyword:'C. Từ khoá',file:'D. File dữ liệu'}[types[0]];
+}
+function normalizeRequest(){
+  const seen = new Set(); const inputs = [];
+  for(const it of S.inputs){
+    if(it.type==='url'){ const u=(it.url||'').trim(); if(!u||seen.has(u)) continue; seen.add(u); inputs.push({type:'url',url:u,role:it.role}); }
+    else if(it.type==='text'){ const c=(it.content||'').trim(); if(c) inputs.push({type:'text',content:c,role:it.role}); }
+    else if(it.type==='keyword'){ const v=(it.value||'').trim(); if(v) inputs.push({type:'keyword',value:v}); }
+    else if(it.type==='file'){ inputs.push({type:'file',name:it.name,role:it.role,source:'user_file',rows:it.rows.length}); }
+  }
+  return {
+    schema_version:'research_request.v1',
+    request_id:`rq_${today()}_${pad(S.seq)}`,
+    inputs,
+    goal:$('goal').value,
+    budget:{max_sources:+$('maxSources').value||25, max_llm_cost_usd:+$('maxCost').value||0.5},
+    allow_web_research:$('allowWeb').checked,
+    lang:$('lang').value
+  };
+}
+function validate(req){
+  const errs=[];
+  if(!req.inputs.length) errs.push('cần ít nhất 1 đầu vào');
+  req.inputs.filter(i=>i.type==='url').forEach(i=>{ if(!/^https?:\/\/\S+\.\S+/.test(i.url)) errs.push('URL không hợp lệ: '+i.url); });
+  if(req.budget.max_sources<3) errs.push('max_sources ≥ 3');
+  if(!req.allow_web_research && !req.inputs.some(i=>i.type!=='keyword')) errs.push('chỉ có từ khoá nhưng tắt web research');
+  return errs;
+}
+function refreshPreview(){
+  const req = normalizeRequest();
+  $('reqPreview').textContent = JSON.stringify(req,null,2);
+  const m = detectMode(S.inputs); $('modeTag').textContent = m || '–'; $('modeTag').className = 'tag'+(m?' acc':'');
+  const errs = validate(req);
+  $('validTag').textContent = errs.length ? '✗ '+errs[0] : '✓ hợp lệ';
+  $('validTag').className = 'tag '+(errs.length?'bad':'ok');
+  $('btnSubmit').disabled = !!errs.length || (S.current && S.current.running);
+}
+['goal','lang','maxSources','maxCost','allowWeb'].forEach(id => $(id).addEventListener('input', refreshPreview));
+
+$('fileInput').addEventListener('change', e => {
+  const f = e.target.files[0]; if(!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    let rows=[];
+    try{
+      if(f.name.endsWith('.json')){ const j=JSON.parse(rd.result); rows = Array.isArray(j)?j:(j.products||j.items||[]); }
+      else rows = parseCSV(rd.result);
+    }catch(err){ toast('Không đọc được file: '+err.message); return; }
+    if(!rows.length){ toast('File không có dòng dữ liệu nào'); return; }
+    addInput('file',{name:f.name, rows});
+    toast(`Đã nạp ${rows.length} dòng từ ${f.name}`);
+  };
+  rd.readAsText(f); e.target.value='';
+});
+function parseCSV(txt){
+  const lines = txt.trim().split(/\r?\n/); if(lines.length<2) return [];
+  const split = l => { const out=[]; let cur='',q=false; for(const ch of l){ if(ch=='"'){q=!q;continue;} if(ch==','&&!q){out.push(cur);cur='';} else cur+=ch; } out.push(cur); return out.map(s=>s.trim()); };
+  const head = split(lines[0]).map(h=>h.toLowerCase());
+  return lines.slice(1).filter(Boolean).map(l => { const v=split(l); const o={}; head.forEach((h,i)=>o[h]=v[i]); return o; });
+}
+
+function preset(kind){
+  S.inputs = [];
+  if(kind==='combo'){
+    addInput('url',{url:'https://example.com/best-office-chairs',role:'competitor_article'});
+    addInput('url',{url:'https://example.com/products/chair-x',role:'product_page'});
+    addInput('text',{content:'Mình bị đau lưng khi ngồi lâu, đã thử 2 loại ghế lưới giá rẻ nhưng sau 3 tháng thì tay vịn bị lỏng và đệm lưng không chỉnh được độ cao.',role:'user_experience'});
+    addInput('keyword',{value:'ergonomic chair under $300'});
+  } else if(kind==='keyword'){
+    addInput('keyword',{value:'ghế công thái học dưới 300$'});
+  } else if(kind==='text'){
+    addInput('text',{content:'Ghế Chair X có tựa đầu, đệm lưng dưới chỉnh 4 hướng, lưới thoáng. Mình dùng 6 tháng, ngồi 8 tiếng/ngày thấy đỡ mỏi lưng hơn hẳn ghế cũ. Chưa rõ chính sách bảo hành có bao gồm piston không.',role:'user_experience'});
+  }
+  renderInputs();
+}
+
+/* ===================== MOCK KNOWLEDGE ===================== */
+function topicFrom(req){
+  const kw = req.inputs.find(i=>i.type==='keyword');
+  if(kw) return kw.value;
+  const t = req.inputs.find(i=>i.type==='text');
+  if(t) return t.content.split(/[.,!?]/)[0].slice(0,70);
+  const f = req.inputs.find(i=>i.type==='file'); if(f) return 'So sánh sản phẩm từ '+f.name;
+  const u = req.inputs.find(i=>i.type==='url'); return 'Phân tích '+u.url.replace(/^https?:\/\//,'').split('/')[0];
+}
+const PAIN_BANK = [
+  {text:'Đau lưng dưới sau 4+ giờ ngồi liên tục', kind:'pain', base:.9},
+  {text:'Tay vịn / piston xuống cấp nhanh sau vài tháng', kind:'pain', base:.78},
+  {text:'Đệm lưng không chỉnh được độ cao, không vừa người thấp/cao', kind:'pain', base:.72},
+  {text:'Muốn ghế lưới thoáng khí cho khí hậu nóng ẩm', kind:'desire', base:.64},
+  {text:'Nghi ngờ ghế dưới 300$ không bền bằng ghế cao cấp', kind:'objection', base:.58},
+  {text:'Khó lắp ráp, hướng dẫn không rõ ràng', kind:'pain', base:.41},
+  {text:'Lo ngại chính sách đổi trả khi mua online', kind:'objection', base:.37}
+];
+const PRODUCT_BANK = [
+  {name:'Chair X Pro', price:'$279', warranty:'5 năm khung, 2 năm piston'},
+  {name:'ErgoMesh M2', price:'$249', warranty:'3 năm'},
+  {name:'FlexiSeat Lite', price:'$189', warranty:null},
+  {name:'BackCare 300', price:'$299', warranty:'2 năm'},
+  {name:'OfficeAir S1', price:'$159', warranty:null}
+];
+
+/* ===================== AGENT SIMULATION ===================== */
+let timers=[];
+function submitRequest(){
+  const req = normalizeRequest();
+  if(validate(req).length) return;
+  S.seq++;
+  const rid = req.request_id.replace('rq_','rs_');
+  const job = {
+    rid, req, mode: detectMode(S.inputs), topic: topicFrom(req), status:'running', running:true,
+    usage:{sources:0, cheapTok:0, strongTok:0, cost:0, cacheHits:0, t0:performance.now(), secs:0},
+    todos:[], files:{}, brief:null, fileRows: S.inputs.filter(i=>i.type==='file').flatMap(i=>i.rows)
+  };
+  S.current = job; S.jobs.unshift(job);
+  refreshPreview(); renderHistory();
+  go('run'); startRun(job);
+}
+
+function startRun(job){
+  timers.forEach(clearTimeout); timers=[];
+  $('log').innerHTML=''; $('fs').innerHTML='Trống'; $('btnToReview').classList.add('hidden');
+  document.querySelectorAll('.agent').forEach(a=>{a.className='agent'; a.querySelector('[data-st]').textContent='chờ';});
+  $('runLead').innerHTML = `<b>${esc(job.rid)}</b> · Chủ đề: "${esc(job.topic)}" · Chế độ: ${esc(job.mode)}`;
+  setStatus('đang chạy','acc');
+  const req = job.req, B = req.budget;
+  const urls = req.inputs.filter(i=>i.type==='url');
+  const texts = req.inputs.filter(i=>i.type==='text');
+  const hasExp = texts.some(t=>t.role==='user_experience');
+
+  job.todos = [
+    {t:'Phân tích đầu vào & xác định search intent', s:'todo'},
+    {t:`Trích xuất ${urls.length} URL + ${texts.length} văn bản (mô hình rẻ)`, s:'todo'},
+    {t:'Đánh giá độ đủ bằng chứng, tìm thêm nguồn nếu thiếu', s:'todo'},
+    {t:'Gom cụm pain points / desires / objections', s:'todo'},
+    {t:'Phân tích đối thủ & content gap', s:'todo'},
+    {t:'Thu thập fact sản phẩm (OpenClaw)', s:'todo'},
+    {t:'Tổng hợp brief.v1 (mô hình mạnh)', s:'todo'}
+  ];
+  renderTodos(job);
+
+  const steps = [];
+  const add = (fn, d=600) => steps.push({fn,d});
+  const useSource = (n=1) => { job.usage.sources += n; };
+  const spend = (tier, tok) => { if(tier==='cheap'){job.usage.cheapTok+=tok; job.usage.cost+=tok*0.00000035;} else {job.usage.strongTok+=tok; job.usage.cost+=tok*0.000009;} };
+  const over = () => job.usage.sources >= B.max_sources || job.usage.cost >= B.max_llm_cost_usd;
+  job.gaps = [];
+
+  add(()=>{ todo(job,0,'run'); log('a','[Research Deep Agent] Nhận research_request.v1, lập kế hoạch 7 bước (write_todos)');
+    log('m','[mô hình rẻ] phân loại intent → "commercial investigation"'); spend('cheap',1800);
+    writeFile(job,'/plan.md',`# Kế hoạch\nChủ đề: ${job.topic}\nGoal: ${req.goal}\nNgân sách: ${B.max_sources} nguồn, $${B.max_llm_cost_usd}`); },500);
+  add(()=>{ todo(job,0,'done'); todo(job,1,'run'); },300);
+
+  urls.forEach((u)=>{
+    add(()=>{
+      if(S.cache.has(u.url)){ job.usage.cacheHits++; log('c',`[cache] HIT ${u.url} → bỏ qua bước tải & trích xuất`); }
+      else { useSource(); spend('cheap',4200); S.cache.set(u.url,{at:new Date().toISOString()});
+        log('a',`[Input Normalizer] tải & trích nội dung chính: ${u.url} (${u.role})`); log('m','[mô hình rẻ] tóm tắt nguồn, trích claim & bình luận'); }
+    },650);
+  });
+  texts.forEach((t,i)=>add(()=>{ spend('cheap',900); log('a',`[Input Normalizer] văn bản #${i+1} (${t.role}) → trích chủ đề, claim, câu hỏi mở`);
+    if(t.role==='user_experience') log('s','  ↳ đánh dấu là nguồn "Experience" cho E-E-A-T (không được bịa thêm)'); },450));
+  if(job.fileRows.length) add(()=>{ log('a',`[Input Normalizer] đọc ${job.fileRows.length} dòng từ file, gắn nguồn user_file`); spend('cheap',600); },450);
+  add(()=>{ todo(job,1,'done'); writeFile(job,'/notes/sources.md', `${job.usage.sources} nguồn đã trích, ${job.usage.cacheHits} cache hit`); },250);
+
+  add(()=>{ todo(job,2,'run'); agent('gap','run','đang đánh giá bằng chứng...'); log('a','[Gap-filling Researcher] kiểm tra: pain points ≥ 3 nguồn độc lập? fact sản phẩm đủ chưa?'); },500);
+  const wanted = Math.max(4, Math.min(14, B.max_sources));
+  for(let k=0;k<wanted;k++){
+    add(()=>{
+      if(!req.allow_web_research){ return; }
+      if(over()){ return; }
+      useSource(); spend('cheap',3100);
+      const kinds=['review site','Reddit thread','Q&A forum','YouTube review transcript','bài so sánh đối thủ'];
+      log('a',`[Gap-filling Researcher] web_search → đọc ${kinds[k%kinds.length]} #${k+1}`);
+    },280);
+  }
+  add(()=>{
+    if(!req.allow_web_research){ log('c','[ngân sách] allow_web_research = false → chỉ dùng đầu vào người dùng'); job.gaps.push('Không tìm thêm nguồn web (người dùng tắt allow_web_research)'); agent('gap','done','bỏ qua web'); todo(job,2,'skip'); return; }
+    if(over()){ log('c',`[ngân sách] DỪNG SỚM: đã dùng ${job.usage.sources}/${B.max_sources} nguồn, $${job.usage.cost.toFixed(3)}`);
+      job.gaps.push(`Dừng sớm do chạm ngân sách (${job.usage.sources}/${B.max_sources} nguồn): pain point về lắp ráp & đổi trả mới có 1 nguồn`); agent('gap','done','dừng sớm (ngân sách)'); todo(job,2,'skip'); }
+    else { log('s','[Gap-filling Researcher] đủ bằng chứng → dừng'); agent('gap','done','đủ bằng chứng'); todo(job,2,'done'); }
+  },400);
+
+  add(()=>{ todo(job,3,'run'); agent('pain','run','gom cụm...'); log('a','[Pain-point Analyst] gom cụm 140 câu trích → 7 cụm, xếp hạng tần suất × mức độ'); spend('cheap',6500); },700);
+  add(()=>{ agent('pain','done','7 cụm'); todo(job,3,'done'); writeFile(job,'/notes/pain_points.json','7 cụm, mỗi cụm có evidence[]'); },400);
+
+  add(()=>{ todo(job,4,'run'); agent('serp','run','phân tích top 10...'); log('a','[Competitor/SERP Analyst] đọc top kết quả đang xếp hạng, so sánh heading & độ phủ'); spend('cheap',5200); },700);
+  add(()=>{ agent('serp','done','3 content gap'); todo(job,4,'done'); writeFile(job,'/notes/serp.md','Đối thủ thiếu: bảng so sánh bảo hành, hướng dẫn chỉnh ghế theo chiều cao, trải nghiệm dùng dài hạn'); },400);
+
+  add(()=>{ todo(job,5,'run'); agent('fact','run','OpenClaw đang đọc trang...'); log('a','[Product Fact Collector · OpenClaw] mở trang sản phẩm, đọc thông số / giá / chính sách'); },500);
+  const nProd = job.fileRows.length ? Math.min(job.fileRows.length,5) : 4;
+  for(let p=0;p<nProd;p++) add(()=>{ const name = job.fileRows[p]?.name || PRODUCT_BANK[p].name;
+    if(!over()) useSource(); spend('cheap',2400); log('a',`  ↳ ${name}: ghi giá, bảo hành, kèm URL + thời điểm thu thập`); },350);
+  add(()=>{ agent('fact','done',`${nProd} sản phẩm`); todo(job,5,'done'); writeFile(job,'/notes/facts.json',`${nProd} sản phẩm, mỗi fact có source + collected_at`); },400);
+
+  add(()=>{ todo(job,6,'run'); log('a','[Insight Synthesizer] tổng hợp kết quả sub-agents → brief.v1'); log('m','[mô hình mạnh] viết angle, outline, ghi rõ gaps'); spend('strong',9800); },900);
+  add(()=>{
+    job.brief = buildBrief(job, hasExp);
+    todo(job,6,'done'); writeFile(job,'/output/brief.v1.json','đã tạo, chờ người dùng duyệt');
+    job.running=false; job.status='awaiting_review';
+    log('s',`[DONE] ${job.rid} hoàn tất · ${job.usage.sources} nguồn · $${job.usage.cost.toFixed(3)} · ${job.usage.secs.toFixed(1)}s`);
+    setStatus('chờ duyệt','warn'); $('btnToReview').classList.remove('hidden');
+    renderReview(); renderHistory(); refreshPreview(); toast('Brief đã sẵn sàng để duyệt');
+  },400);
+
+  let i=0;
+  const tick = () => {
+    if(i>=steps.length) return;
+    const st = steps[i++]; st.fn(); job.usage.secs = (performance.now()-job.usage.t0)/1000; renderUsage(job);
+    timers.push(setTimeout(tick, st.d / +$('speed').value));
+  };
+  tick();
+}
+function todo(job,i,s){ job.todos[i].s=s; renderTodos(job); }
+function renderTodos(job){ $('todo').innerHTML = job.todos.map(t=>`<li><span class="dot ${t.s==='run'?'run':t.s==='done'?'done':t.s==='skip'?'skip':''}"></span>${esc(t.t)}${t.s==='skip'?' <span class="tag warn">một phần</span>':''}</li>`).join(''); }
+function agent(id,st,txt){ const el=$('ag-'+id); el.className='agent '+st; el.querySelector('[data-st]').textContent=txt; }
+function log(cls,msg){ const d=document.createElement('div'); d.className=cls; d.textContent=msg; $('log').appendChild(d); $('log').scrollTop=1e9; }
+function writeFile(job,path,content){ job.files[path]=content; $('fs').innerHTML = Object.entries(job.files).map(([p,c])=>`<div><code>${esc(p)}</code> · <span class="muted">${esc(c.split('\n')[0])}</span></div>`).join(''); }
+function setStatus(t,c){ $('runStatus').textContent=t; $('runStatus').className='tag '+c; }
+function renderUsage(job){
+  const u=job.usage, B=job.req.budget;
+  $('kSrc').textContent=`${u.sources} / ${B.max_sources}`;
+  $('kCost').textContent=`$${u.cost.toFixed(3)}`;
+  $('kTok').textContent=`${(u.cheapTok/1000).toFixed(1)}k / ${(u.strongTok/1000).toFixed(1)}k`;
+  $('kCache').textContent=`${u.cacheHits} · ${u.secs.toFixed(1)}s`;
+  const ps=Math.min(100,u.sources/B.max_sources*100), pc=Math.min(100,u.cost/B.max_llm_cost_usd*100);
+  $('mSrc').style.width=ps+'%'; $('mSrc').className = ps>=100?'over':ps>75?'hi':'';
+  $('mCost').style.width=pc+'%'; $('mCost').className = pc>=100?'over':pc>75?'hi':'';
+}
+
+/* ===================== BRIEF BUILDER ===================== */
+function buildBrief(job, hasExp){
+  const req=job.req, urls=req.inputs.filter(i=>i.type==='url'), texts=req.inputs.filter(i=>i.type==='text');
+  const evPool = [
+    ...texts.map((t,i)=>`user_text:${i+1}`),
+    ...urls.map(u=>'url:'+u.url.replace(/^https?:\/\//,'').split('/').slice(-1)[0]||'page'),
+    'web:review-site-1','web:reddit-thread-2','web:qa-forum-3','web:yt-review-4'
+  ];
+  const limited = job.gaps.some(g=>g.startsWith('Dừng sớm')) || !req.allow_web_research;
+  const pains = PAIN_BANK.map((p,i)=>{
+    const n = limited && i>=5 ? 1 : Math.max(1, 3 - Math.floor(i/3));
+    const ev = []; for(let k=0;k<n;k++) ev.push(evPool[(i+k*2)%evPool.length]);
+    if(i===0 && hasExp) ev[0]='user_text:1';
+    return {text:p.text, type:p.kind, evidence:[...new Set(ev)], weight:+(p.base - (limited&&i>=5?.12:0)).toFixed(2), keep:true};
+  });
+  const now = new Date().toISOString().slice(0,16).replace('T',' ');
+  const src = job.fileRows.length ? job.fileRows.slice(0,5).map((r,i)=>({name:r.name||('Sản phẩm '+(i+1)), price:r.price||PRODUCT_BANK[i%5].price, warranty:r.warranty||null, url:r.url||null, fromFile:true}))
+                                  : PRODUCT_BANK.slice(0,4);
+  const products = src.map((p,i)=>{
+    const slug = p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+    const facts = {price:p.price}; if(p.warranty) facts.warranty=p.warranty;
+    return { name:p.name, affiliate_url:`https://aff.example.com/${slug}?tag=module1`, facts,
+      fact_sources:[p.fromFile?'user_file':(p.url||`https://example.com/products/${slug}`)], collected_at:now };
+  });
+  products.forEach((p,i)=>{ if(!p.facts.warranty) job.gaps.push(`Chưa có dữ liệu bảo hành của sản phẩm #${i+1} (${p.name})`); });
+  if(!hasExp) job.gaps.push('Không có trải nghiệm thật của người dùng (role: user_experience) → Module 2 không được viết phần "Experience" ở ngôi thứ nhất');
+  return {
+    schema_version:'brief.v1',
+    brief_id: job.rid.replace('rs_','br_'),
+    research_id: job.rid,
+    topic: job.topic,
+    audience:{persona:'remote worker, 25-40', intent:'commercial investigation'},
+    pain_points: pains,
+    products,
+    angle:'comparison + buying guide',
+    content_gaps:['Bảng so sánh chính sách bảo hành (đối thủ không có)','Hướng dẫn chỉnh ghế theo chiều cao người dùng','Trải nghiệm sử dụng dài hạn (> 6 tháng)'],
+    outline:[
+      {h2:'Vì sao ghế đang làm bạn đau lưng', points:['Tư thế & đệm lưng dưới','Ngồi > 4 giờ liên tục'], evidence:pains[0].evidence},
+      {h2:`Top ${products.length} lựa chọn dưới $300`, points:products.map(p=>p.name), evidence:products.flatMap(p=>p.fact_sources)},
+      {h2:'Bảng so sánh bảo hành & độ bền', points:['Khung, piston, tay vịn'], evidence:['content_gap:1']},
+      {h2:'Cách chỉnh ghế vừa người', points:['Chiều cao ghế','Độ sâu đệm','Đệm lưng'], evidence:['content_gap:2']},
+      {h2:'Câu hỏi thường gặp', points:['Ghế rẻ có bền không?','Đổi trả khi mua online?'], evidence:[pains[4].evidence[0]]}
+    ],
+    formats:['blog','video_script'],
+    eeat_requirements:['first-hand experience notes','author bio','cite sources','affiliate disclosure'],
+    gaps:[...job.gaps],
+    usage:{sources:job.usage.sources, cache_hits:job.usage.cacheHits, tokens_cheap:job.usage.cheapTok, tokens_strong:job.usage.strongTok, cost_usd:+job.usage.cost.toFixed(4), duration_s:+job.usage.secs.toFixed(1)},
+    lang: req.lang
+  };
+}
+function exportBrief(b){
+  const o = JSON.parse(JSON.stringify(b));
+  o.pain_points = o.pain_points.filter(p=>p.keep!==false).map(({keep,...r})=>r);
+  return o;
+}
+
+/* ===================== REVIEW ===================== */
+function renderReview(){
+  const job=S.current;
+  if(!job||!job.brief){ $('reviewEmpty').classList.remove('hidden'); $('reviewBody').classList.add('hidden'); return; }
+  $('reviewEmpty').classList.add('hidden'); $('reviewBody').classList.remove('hidden');
+  const b=job.brief;
+  const st = {awaiting_review:['chờ duyệt','warn'], approved:['đã duyệt','ok'], rejected:['yêu cầu làm lại','bad']}[job.status]||['–',''];
+  $('briefStatus').textContent=st[0]; $('briefStatus').className='tag '+st[1];
+  $('reviewBanner').innerHTML = job.status==='approved'
+    ? `<div class="banner ok">Đã duyệt. Webhook <code>research.completed</code> đã gửi tới n8n; Module 2 có thể gọi <code>GET /research/${esc(job.rid)}/brief</code>.</div>`
+    : `<div class="banner info">Brief <b>${esc(b.brief_id)}</b> · ${b.usage.sources} nguồn · $${b.usage.cost_usd} · ${b.usage.duration_s}s. Bỏ tick những pain point không phù hợp trước khi duyệt.</div>`;
+  $('bTopic').value=b.topic; $('bPersona').value=b.audience.persona; $('bAngle').value=b.audience.intent+' · '+b.angle;
+  $('bTopic').oninput=e=>{b.topic=e.target.value;updJson();};
+  $('bPersona').oninput=e=>{b.audience.persona=e.target.value;updJson();};
+  const typeTag={pain:'bad',desire:'ok',objection:'warn'};
+  $('tPain').innerHTML = b.pain_points.map((p,i)=>`<tr style="${p.keep?'':'opacity:.4'}">
+    <td><input type="checkbox" ${p.keep?'checked':''} onchange="S.current.brief.pain_points[${i}].keep=this.checked;renderReview()"></td>
+    <td>${esc(p.text)}</td><td><span class="tag ${typeTag[p.type]}">${p.type}</span></td>
+    <td><span class="weight"><i style="width:${p.weight*100}%"></i></span>${p.weight}</td>
+    <td>${p.evidence.map(e=>`<span class="ev">${esc(e)}</span>`).join('')}${p.evidence.length<2?' <span class="tag warn">ít nguồn</span>':''}</td></tr>`).join('');
+  $('tProd').innerHTML = b.products.map(p=>`<tr><td><b>${esc(p.name)}</b><br><span class="small muted">${esc(p.affiliate_url)}</span></td>
+    <td>${esc(p.facts.price)}</td><td>${p.facts.warranty?esc(p.facts.warranty):'<span class="tag warn">thiếu</span>'}</td>
+    <td>${p.fact_sources.map(s=>`<span class="ev">${esc(s)}</span>`).join('')}</td><td class="small">${esc(p.collected_at)}</td></tr>`).join('');
+  $('bOutline').innerHTML = b.outline.map(o=>`<div class="outline-item"><h4>H2: ${esc(o.h2)}</h4><ul class="small">${o.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <div style="margin-top:4px">${(o.evidence||[]).slice(0,4).map(e=>`<span class="ev">${esc(e)}</span>`).join('')}</div></div>`).join('');
+  $('bContentGap').innerHTML = b.content_gaps.map(g=>`<li>${esc(g)}</li>`).join('');
+  $('bGaps').innerHTML = b.gaps.length ? b.gaps.map(g=>`<div class="gap">${esc(g)}</div>`).join('') : '<span class="tag ok">Không có</span>';
+  $('bEeat').innerHTML = b.eeat_requirements.map(r=>`<span class="tag acc" style="margin:0 4px 4px 0">${esc(r)}</span>`).join('');
+  $('btnApprove').disabled = job.status==='approved';
+  updJson();
+}
+function updJson(){ $('briefJson').textContent = JSON.stringify(exportBrief(S.current.brief),null,2); }
+function copyBrief(){ navigator.clipboard?.writeText($('briefJson').textContent).then(()=>toast('Đã copy brief.v1'),()=>toast('Trình duyệt chặn clipboard')); }
+function downloadBrief(){
+  const b=exportBrief(S.current.brief); const blob=new Blob([JSON.stringify(b,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=b.brief_id+'.json'; a.click(); URL.revokeObjectURL(a.href);
+}
+function approveBrief(){
+  const job=S.current; job.status='approved';
+  const payload={event:'research.completed', research_id:job.rid, brief_id:job.brief.brief_id, brief_url:`/research/${job.rid}/brief`, usage:job.brief.usage, sent_at:new Date().toISOString()};
+  job.hook=payload;
+  $('hookLog').innerHTML = `<div class="banner ok" style="margin:0 0 8px">POST ${esc($('hookUrl').value)} → <b>200 OK</b> (mô phỏng)</div><pre>${esc(JSON.stringify(payload,null,2))}</pre>`;
+  renderReview(); renderHistory(); toast('Đã duyệt & gửi webhook research.completed');
+}
+function rejectBrief(){
+  const job=S.current; job.status='rejected'; renderReview(); renderHistory();
+  toast('Đã đánh dấu yêu cầu làm lại. Sửa đầu vào rồi gửi lại.'); go('request');
+}
+
+/* ===================== API ===================== */
+function tryApi(which){
+  const job=S.current; let title, out;
+  if(!job){ $('apiOut').textContent='// Chưa có yêu cầu nào. Tạo ở tab 1.'; return; }
+  if(which==='post'){ title='POST /research → 202 Accepted'; out={research_id:job.rid, status:'queued'}; }
+  if(which==='status'){ title=`GET /research/${job.rid} → 200`; out={research_id:job.rid, status:job.status, todos:job.todos.map(t=>({content:t.t,status:{todo:'pending',run:'in_progress',done:'completed',skip:'partial'}[t.s]})),
+    usage:{sources_used:job.usage.sources, max_sources:job.req.budget.max_sources, cost_usd:+job.usage.cost.toFixed(4), max_llm_cost_usd:job.req.budget.max_llm_cost_usd, cache_hits:job.usage.cacheHits}}; }
+  if(which==='brief'){
+    if(job.status!=='approved'){ title=`GET /research/${job.rid}/brief → 409 Conflict`; out={detail:'Brief chưa được duyệt', status:job.status}; }
+    else { title=`GET /research/${job.rid}/brief → 200`; out=exportBrief(job.brief); }
+  }
+  if(which==='hook'){ title='Webhook research.completed'; out = job.hook || {note:'Chưa gửi. Webhook chỉ bắn khi brief được duyệt ở tab 3.'}; }
+  $('apiTitle').textContent=title; $('apiOut').textContent=JSON.stringify(out,null,2);
+}
+
+/* ===================== HISTORY ===================== */
+function renderHistory(){
+  const J=S.jobs;
+  if(!J.length) return;
+  const st={running:['đang chạy','acc'],awaiting_review:['chờ duyệt','warn'],approved:['đã duyệt','ok'],rejected:['làm lại','bad']};
+  $('tHist').innerHTML = J.map(j=>`<tr><td><code>${esc(j.rid)}</code></td><td>${esc(j.topic)}</td><td>${esc(j.mode)}</td>
+    <td>${j.usage.sources}/${j.req.budget.max_sources}</td><td>${j.usage.cacheHits}</td><td>$${j.usage.cost.toFixed(3)}</td><td>${j.usage.secs.toFixed(1)}s</td>
+    <td>${j.brief? j.brief.gaps.length : '–'}</td><td><span class="tag ${st[j.status][1]}">${st[j.status][0]}</span></td></tr>`).join('');
+  const done=J.filter(j=>j.brief), appr=J.filter(j=>j.status==='approved').length;
+  $('hN').textContent=J.length; $('hA').textContent=`${appr} / 20`; $('mA').style.width=Math.min(100,appr/20*100)+'%';
+  $('hC').textContent = done.length? '$'+(done.reduce((s,j)=>s+j.usage.cost,0)/done.length).toFixed(3) : '$0.000';
+  if(done.length){ let tot=0,src=0; done.forEach(j=>j.brief.products.forEach(p=>Object.keys(p.facts).forEach(()=>{tot++; if(p.fact_sources.length) src++;}))); $('hF').textContent=Math.round(src/tot*100)+'%'; }
+}
+function seedSamples(){
+  const topics=['tai nghe chống ồn dưới 2 triệu','máy lọc không khí cho phòng ngủ','bàn đứng điện cho dân văn phòng','nồi chiên không dầu 5L','balo laptop chống nước'];
+  const modes=['C. Từ khoá','E. Kết hợp','A. URL','D. File dữ liệu','E. Kết hợp'];
+  topics.forEach((t,i)=>{
+    S.seq++; const rid=`rs_${today()}_${pad(S.seq)}`;
+    const usage={sources:8+Math.round(Math.random()*14), cheapTok:30000+Math.random()*20000, strongTok:9000+Math.random()*3000, cacheHits:Math.round(Math.random()*4), secs:40+Math.random()*80};
+    usage.cost = usage.cheapTok*0.00000035 + usage.strongTok*0.000009;
+    const products=PRODUCT_BANK.slice(0,4).map(p=>({facts:p.warranty?{price:1,warranty:1}:{price:1}, fact_sources:['x']}));
+    S.jobs.unshift({rid, topic:t, mode:modes[i], status:'approved', req:{budget:{max_sources:25}}, usage, brief:{gaps:new Array(Math.round(Math.random()*2)).fill(0), products}});
+  });
+  renderHistory(); toast('Đã thêm 5 brief mẫu (dữ liệu giả lập)');
+}
+
+/* init */
+preset('combo');
+</script>
+</body>
+</html>

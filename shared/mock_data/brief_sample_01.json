@@ -1,0 +1,67 @@
+{
+  "schema_version": "brief.v1",
+  "brief_id": "br_2026_11_15_0001",
+  "research_id": "rq_2026_11_15_0001",
+  "topic": "Top 3 bàn chải điện cho người niềng răng dưới 1 triệu",
+  "audience": {
+    "persona": "Người niềng răng (18-35 tuổi), răng và nướu nhạy cảm",
+    "intent": "commercial investigation"
+  },
+  "pain_points": [
+    {
+      "text": "Dễ chảy máu chân răng và khó làm sạch kẽ mắc cài khi dùng bàn chải thường",
+      "evidence": ["user_experience:1", "url:https://diendanranghammat.vn/review-nieng-rang"],
+      "weight": 0.95
+    },
+    {
+      "text": "Sợ đầu lông bàn chải điện quá cứng làm bung mắc cài kim loại/sứ",
+      "evidence": ["url:https://shopee.vn/product/sonic-review"],
+      "weight": 0.88
+    }
+  ],
+  "products": [
+    {
+      "name": "Bàn chải sóng âm Sonic Clean Pro",
+      "affiliate_url": "https://affiliate.shopee.vn/sonic-clean-pro",
+      "facts": {
+        "price_vnd": 750000,
+        "battery_life": "35 ngày / 1 lần sạc",
+        "warranty": "12 tháng lỗi 1 đổi 1",
+        "bristle_type": "Lông Dupont siêu mềm 0.01mm"
+      },
+      "fact_sources": ["url:https://shopee.vn/product/sonic-clean-pro"]
+    }
+  ],
+  "angle": "Review trải nghiệm thực tế + So sánh thông số kỹ thuật",
+  "outline": [
+    {
+      "h2": "Nỗi khổ kẹt thức ăn quanh mắc cài và hiểm họa viêm nướu",
+      "points": ["Bàn chải thường không len lỏi được góc khuất", "Trải nghiệm cá nhân sau 6 tháng niềng"],
+      "evidence": ["user_experience:1"]
+    },
+    {
+      "h2": "Tiêu chí chọn bàn chải điện an toàn cho răng niềng",
+      "points": ["Độ mềm lông bàn chải", "Công nghệ sóng âm Sonic dịu nhẹ"]
+    },
+    {
+      "h2": "Đánh giá chi tiết Sonic Clean Pro: Đáng tiền trong tầm giá?",
+      "points": ["Thời lượng pin thực tế", "Khả năng làm sạch mảng bám không bung mắc cài"],
+      "evidence": ["url:https://shopee.vn/product/sonic-clean-pro"]
+    }
+  ],
+  "formats": ["blog", "video_script"],
+  "eeat_requirements": [
+    "Dùng ghi chú trải nghiệm thực tế (user_experience)",
+    "Dẫn nguồn chính xác về thông số pin và bảo hành",
+    "Gắn disclaimer minh bạch về liên kết affiliate"
+  ],
+  "gaps": [
+    "Chưa tìm thấy độ ồn dB khi vận hành ở chế độ làm sạch sâu"
+  ],
+  "lang": "vi",
+  "metadata": {
+    "total_sources_scanned": 8,
+    "estimated_cost_usd": 0.042,
+    "latency_seconds": 12.5
+  }
+}

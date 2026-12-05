@@ -1,0 +1,2016 @@
+{
+  "eval_version": "eval.v1",
+  "generated_at": "2026-11-27T09:40:47.593919+00:00",
+  "llm_mode_eval": "live",
+  "spent_usd": 0.0,
+  "briefs": {
+    "rows": [
+      {
+        "file": "br_01_ghe-cong-thai-hoc-5-trieu.json",
+        "topic_id": 1,
+        "mode": "C",
+        "llm_mode": "live",
+        "pain": 1,
+        "desire": 3,
+        "objection": 1,
+        "products": 0,
+        "products_with_price": 0,
+        "outline": 5,
+        "gaps_unverified": 10,
+        "content_gaps": 2,
+        "serp_insights": 1,
+        "serp_sourced": 1,
+        "g2_before": 100.0,
+        "g2_after": 100.0,
+        "claims": 10,
+        "removed": 0,
+        "validation_passed": true,
+        "cost_usd": 0.0157137,
+        "projected_cost_usd": 0.0157137,
+        "llm_calls": 7,
+        "tokens": 26868,
+        "elapsed_s": 64.559,
+        "stop_reason": "no_progress",
+        "insights": 5
+      },
+      {
+        "file": "br_02_tai-nghe-chong-on-3-trieu.json",
+        "topic_id": 2,
+        "mode": "C",
+        "llm_mode": "mock",
+        "pain": 0,
+        "desire": 0,
+        "objection": 0,
+        "products": 0,
+        "products_with_price": 0,
+        "outline": 1,
+        "gaps_unverified": 7,
+        "content_gaps": 2,
+        "serp_insights": 1,
+        "serp_sourced": 1,
+        "g2_before": 50.0,
+        "g2_after": 100.0,
+        "claims": 2,
+        "removed": 1,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.0022962,
+        "llm_calls": 3,
+        "tokens": 3650,
+        "elapsed_s": 2.008,
+        "stop_reason": "no_new_source_found",
+        "insights": 0
+      },
+      {
+        "file": "br_03_robot-hut-bui-duoi-10-trieu.json",
+        "topic_id": 3,
+        "mode": "C",
+        "llm_mode": "live",
+        "pain": 1,
+        "desire": 3,
+        "objection": 1,
+        "products": 2,
+        "products_with_price": 2,
+        "outline": 5,
+        "gaps_unverified": 13,
+        "content_gaps": 2,
+        "serp_insights": 1,
+        "serp_sourced": 1,
+        "g2_before": 100.0,
+        "g2_after": 100.0,
+        "claims": 12,
+        "removed": 0,
+        "validation_passed": true,
+        "cost_usd": 0.017586,
+        "projected_cost_usd": 0.017586,
+        "llm_calls": 9,
+        "tokens": 29383,
+        "elapsed_s": 81.746,
+        "stop_reason": "no_progress",
+        "insights": 5
+      },
+      {
+        "file": "br_04_may-loc-khong-khi-phong-ngu.json",
+        "topic_id": 4,
+        "mode": "C",
+        "llm_mode": "mock",
+        "pain": 0,
+        "desire": 0,
+        "objection": 0,
+        "products": 0,
+        "products_with_price": 0,
+        "outline": 1,
+        "gaps_unverified": 7,
+        "content_gaps": 2,
+        "serp_insights": 1,
+        "serp_sourced": 1,
+        "g2_before": 50.0,
+        "g2_after": 100.0,
+        "claims": 2,
+        "removed": 1,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.0023046,
+        "llm_calls": 3,
+        "tokens": 3656,
+        "elapsed_s": 0.069,
+        "stop_reason": "no_new_source_found",
+        "insights": 0
+      },
+      {
+        "file": "br_05_ban-nang-ha-dien.json",
+        "topic_id": 5,
+        "mode": "C",
+        "llm_mode": "mock",
+        "pain": 0,
+        "desire": 0,
+        "objection": 0,
+        "products": 0,
+        "products_with_price": 0,
+        "outline": 1,
+        "gaps_unverified": 7,
+        "content_gaps": 2,
+        "serp_insights": 1,
+        "serp_sourced": 1,
+        "g2_before": 50.0,
+        "g2_after": 100.0,
+        "claims": 2,
+        "removed": 1,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.002299,
+        "llm_calls": 3,
+        "tokens": 3652,
+        "elapsed_s": 0.066,
+        "stop_reason": "no_new_source_found",
+        "insights": 0
+      },
+      {
+        "file": "br_06_noi-com-dien-tu-gia-dinh.json",
+        "topic_id": 6,
+        "mode": "C",
+        "llm_mode": "mock",
+        "pain": 0,
+        "desire": 0,
+        "objection": 0,
+        "products": 0,
+        "products_with_price": 0,
+        "outline": 1,
+        "gaps_unverified": 7,
+        "content_gaps": 2,
+        "serp_insights": 1,
+        "serp_sourced": 1,
+        "g2_before": 50.0,
+        "g2_after": 100.0,
+        "claims": 2,
+        "removed": 1,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.0023046,
+        "llm_calls": 3,
+        "tokens": 3656,
+        "elapsed_s": 0.06,
+        "stop_reason": "no_new_source_found",
+        "insights": 0
+      },
+      {
+        "file": "br_07_dong-ho-thong-minh-the-thao.json",
+        "topic_id": 7,
+        "mode": "C",
+        "llm_mode": "mock",
+        "pain": 0,
+        "desire": 0,
+        "objection": 0,
+        "products": 0,
+        "products_with_price": 0,
+        "outline": 1,
+        "gaps_unverified": 7,
+        "content_gaps": 2,
+        "serp_insights": 1,
+        "serp_sourced": 1,
+        "g2_before": 50.0,
+        "g2_after": 100.0,
+        "claims": 2,
+        "removed": 1,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.0023099,
+        "llm_calls": 3,
+        "tokens": 3659,
+        "elapsed_s": 0.066,
+        "stop_reason": "no_new_source_found",
+        "insights": 0
+      },
+      {
+        "file": "br_08_may-chay-bo-tai-nha.json",
+        "topic_id": 8,
+        "mode": "C",
+        "llm_mode": "mock",
+        "pain": 0,
+        "desire": 0,
+        "objection": 0,
+        "products": 0,
+        "products_with_price": 0,
+        "outline": 1,
+        "gaps_unverified": 7,
+        "content_gaps": 2,
+        "serp_insights": 1,
+        "serp_sourced": 1,
+        "g2_before": 50.0,
+        "g2_after": 100.0,
+        "claims": 2,
+        "removed": 1,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.0022962,
+        "llm_calls": 3,
+        "tokens": 3650,
+        "elapsed_s": 0.057,
+        "stop_reason": "no_new_source_found",
+        "insights": 0
+      },
+      {
+        "file": "br_09_iphone-16-url.json",
+        "topic_id": 9,
+        "mode": "A",
+        "llm_mode": "live",
+        "pain": 0,
+        "desire": 1,
+        "objection": 2,
+        "products": 1,
+        "products_with_price": 1,
+        "outline": 3,
+        "gaps_unverified": 11,
+        "content_gaps": 0,
+        "serp_insights": 0,
+        "serp_sourced": 0,
+        "g2_before": 100.0,
+        "g2_after": 100.0,
+        "claims": 7,
+        "removed": 0,
+        "validation_passed": true,
+        "cost_usd": 0.0105335,
+        "projected_cost_usd": 0.0105335,
+        "llm_calls": 5,
+        "tokens": 12407,
+        "elapsed_s": 27.84,
+        "stop_reason": "no_progress",
+        "insights": 3
+      },
+      {
+        "file": "br_10_samsung-galaxy-s25-url.json",
+        "topic_id": 10,
+        "mode": "A",
+        "llm_mode": "mock",
+        "pain": 2,
+        "desire": 1,
+        "objection": 1,
+        "products": 1,
+        "products_with_price": 0,
+        "outline": 3,
+        "gaps_unverified": 8,
+        "content_gaps": 0,
+        "serp_insights": 0,
+        "serp_sourced": 0,
+        "g2_before": 87.5,
+        "g2_after": 100.0,
+        "claims": 8,
+        "removed": 0,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.0071214,
+        "llm_calls": 6,
+        "tokens": 11348,
+        "elapsed_s": 0.183,
+        "stop_reason": "no_new_source_found",
+        "insights": 4
+      },
+      {
+        "file": "br_11_laptop-macbook-air-url.json",
+        "topic_id": 11,
+        "mode": "A",
+        "llm_mode": "mock",
+        "pain": 2,
+        "desire": 1,
+        "objection": 1,
+        "products": 1,
+        "products_with_price": 1,
+        "outline": 3,
+        "gaps_unverified": 6,
+        "content_gaps": 0,
+        "serp_insights": 0,
+        "serp_sourced": 0,
+        "g2_before": 87.5,
+        "g2_after": 100.0,
+        "claims": 8,
+        "removed": 0,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.0064315,
+        "llm_calls": 6,
+        "tokens": 8043,
+        "elapsed_s": 0.52,
+        "stop_reason": "no_progress",
+        "insights": 4
+      },
+      {
+        "file": "br_12_ghe-cong-thai-hoc-tu-trai-nghiem.json",
+        "topic_id": 12,
+        "mode": "B",
+        "llm_mode": "mock",
+        "pain": 2,
+        "desire": 1,
+        "objection": 1,
+        "products": 0,
+        "products_with_price": 0,
+        "outline": 3,
+        "gaps_unverified": 5,
+        "content_gaps": 2,
+        "serp_insights": 1,
+        "serp_sourced": 1,
+        "g2_before": 85.71,
+        "g2_after": 100.0,
+        "claims": 7,
+        "removed": 0,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.0056735,
+        "llm_calls": 5,
+        "tokens": 7196,
+        "elapsed_s": 0.059,
+        "stop_reason": "no_new_source_found",
+        "insights": 4
+      },
+      {
+        "file": "br_13_dien-thoai-pin-trau-tu-trai-nghiem.json",
+        "topic_id": 13,
+        "mode": "B",
+        "llm_mode": "mock",
+        "pain": 2,
+        "desire": 1,
+        "objection": 1,
+        "products": 0,
+        "products_with_price": 0,
+        "outline": 3,
+        "gaps_unverified": 5,
+        "content_gaps": 2,
+        "serp_insights": 1,
+        "serp_sourced": 1,
+        "g2_before": 85.71,
+        "g2_after": 100.0,
+        "claims": 7,
+        "removed": 0,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.0056714,
+        "llm_calls": 5,
+        "tokens": 7189,
+        "elapsed_s": 0.073,
+        "stop_reason": "no_new_source_found",
+        "insights": 4
+      },
+      {
+        "file": "br_14_robot-hut-bui-tu-trai-nghiem.json",
+        "topic_id": 14,
+        "mode": "B",
+        "llm_mode": "mock",
+        "pain": 2,
+        "desire": 1,
+        "objection": 1,
+        "products": 0,
+        "products_with_price": 0,
+        "outline": 3,
+        "gaps_unverified": 5,
+        "content_gaps": 2,
+        "serp_insights": 1,
+        "serp_sourced": 1,
+        "g2_before": 85.71,
+        "g2_after": 100.0,
+        "claims": 7,
+        "removed": 0,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.0056723,
+        "llm_calls": 5,
+        "tokens": 7192,
+        "elapsed_s": 0.092,
+        "stop_reason": "no_new_source_found",
+        "insights": 4
+      },
+      {
+        "file": "br_15_dien-thoai-tu-file-csv.json",
+        "topic_id": 15,
+        "mode": "D",
+        "llm_mode": "mock",
+        "pain": 2,
+        "desire": 1,
+        "objection": 1,
+        "products": 3,
+        "products_with_price": 2,
+        "outline": 3,
+        "gaps_unverified": 12,
+        "content_gaps": 0,
+        "serp_insights": 0,
+        "serp_sourced": 0,
+        "g2_before": 90.0,
+        "g2_after": 100.0,
+        "claims": 10,
+        "removed": 0,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.0105577,
+        "llm_calls": 8,
+        "tokens": 19008,
+        "elapsed_s": 0.263,
+        "stop_reason": "no_progress",
+        "insights": 4
+      },
+      {
+        "file": "br_16_ghe-tu-file-json.json",
+        "topic_id": 16,
+        "mode": "D",
+        "llm_mode": "mock",
+        "pain": 2,
+        "desire": 1,
+        "objection": 1,
+        "products": 1,
+        "products_with_price": 1,
+        "outline": 3,
+        "gaps_unverified": 7,
+        "content_gaps": 0,
+        "serp_insights": 0,
+        "serp_sourced": 0,
+        "g2_before": 88.89,
+        "g2_after": 100.0,
+        "claims": 9,
+        "removed": 0,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.0075306,
+        "llm_calls": 7,
+        "tokens": 10277,
+        "elapsed_s": 0.72,
+        "stop_reason": "no_progress",
+        "insights": 4
+      },
+      {
+        "file": "br_17_iphone-16-ket-hop.json",
+        "topic_id": 17,
+        "mode": "E",
+        "llm_mode": "live",
+        "pain": 2,
+        "desire": 1,
+        "objection": 1,
+        "products": 1,
+        "products_with_price": 1,
+        "outline": 4,
+        "gaps_unverified": 3,
+        "content_gaps": 1,
+        "serp_insights": 1,
+        "serp_sourced": 1,
+        "g2_before": 100.0,
+        "g2_after": 100.0,
+        "claims": 9,
+        "removed": 0,
+        "validation_passed": true,
+        "cost_usd": 0.0156956,
+        "projected_cost_usd": 0.0156956,
+        "llm_calls": 6,
+        "tokens": 24456,
+        "elapsed_s": 57.596,
+        "stop_reason": "budget_sources_exhausted",
+        "insights": 4
+      },
+      {
+        "file": "br_18_ghe-cong-thai-hoc-ket-hop.json",
+        "topic_id": 18,
+        "mode": "E",
+        "llm_mode": "mock",
+        "pain": 2,
+        "desire": 1,
+        "objection": 1,
+        "products": 0,
+        "products_with_price": 0,
+        "outline": 3,
+        "gaps_unverified": 5,
+        "content_gaps": 4,
+        "serp_insights": 2,
+        "serp_sourced": 2,
+        "g2_before": 85.71,
+        "g2_after": 100.0,
+        "claims": 7,
+        "removed": 0,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.0069216,
+        "llm_calls": 6,
+        "tokens": 9415,
+        "elapsed_s": 0.114,
+        "stop_reason": "no_new_source_found",
+        "insights": 4
+      },
+      {
+        "file": "br_19_dien-thoai-file-va-trai-nghiem.json",
+        "topic_id": 19,
+        "mode": "E",
+        "llm_mode": "mock",
+        "pain": 2,
+        "desire": 1,
+        "objection": 1,
+        "products": 3,
+        "products_with_price": 2,
+        "outline": 3,
+        "gaps_unverified": 9,
+        "content_gaps": 2,
+        "serp_insights": 1,
+        "serp_sourced": 1,
+        "g2_before": 90.0,
+        "g2_after": 100.0,
+        "claims": 10,
+        "removed": 0,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.010471,
+        "llm_calls": 8,
+        "tokens": 19102,
+        "elapsed_s": 0.145,
+        "stop_reason": "no_new_source_found",
+        "insights": 4
+      },
+      {
+        "file": "br_20_robot-hut-bui-ket-hop.json",
+        "topic_id": 20,
+        "mode": "E",
+        "llm_mode": "mock",
+        "pain": 2,
+        "desire": 1,
+        "objection": 1,
+        "products": 0,
+        "products_with_price": 0,
+        "outline": 3,
+        "gaps_unverified": 5,
+        "content_gaps": 4,
+        "serp_insights": 2,
+        "serp_sourced": 2,
+        "g2_before": 85.71,
+        "g2_after": 100.0,
+        "claims": 7,
+        "removed": 0,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.006921,
+        "llm_calls": 6,
+        "tokens": 9413,
+        "elapsed_s": 0.133,
+        "stop_reason": "no_new_source_found",
+        "insights": 4
+      },
+      {
+        "file": "br_21_may-tinh-bang-hoc-tap.json",
+        "topic_id": 21,
+        "mode": "E",
+        "llm_mode": "mock",
+        "pain": 2,
+        "desire": 1,
+        "objection": 1,
+        "products": 1,
+        "products_with_price": 1,
+        "outline": 3,
+        "gaps_unverified": 5,
+        "content_gaps": 2,
+        "serp_insights": 1,
+        "serp_sourced": 1,
+        "g2_before": 87.5,
+        "g2_after": 100.0,
+        "claims": 8,
+        "removed": 0,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.0063554,
+        "llm_calls": 6,
+        "tokens": 8294,
+        "elapsed_s": 0.423,
+        "stop_reason": "no_new_source_found",
+        "insights": 4
+      },
+      {
+        "file": "br_22_ban-chai-dien-nieng-rang.json",
+        "topic_id": 22,
+        "mode": "E",
+        "llm_mode": "mock",
+        "pain": 2,
+        "desire": 1,
+        "objection": 1,
+        "products": 0,
+        "products_with_price": 0,
+        "outline": 3,
+        "gaps_unverified": 5,
+        "content_gaps": 2,
+        "serp_insights": 1,
+        "serp_sourced": 1,
+        "g2_before": 85.71,
+        "g2_after": 100.0,
+        "claims": 7,
+        "removed": 0,
+        "validation_passed": true,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.0056328,
+        "llm_calls": 5,
+        "tokens": 7121,
+        "elapsed_s": 0.058,
+        "stop_reason": "no_new_source_found",
+        "insights": 4
+      }
+    ],
+    "total": 22,
+    "live": 4,
+    "mock": 18,
+    "overall": {
+      "n": 22,
+      "insights_avg": 2.9545,
+      "pain_avg": 1.2727,
+      "insights_ge5": 2,
+      "products_with_price_avg": 0.5,
+      "outline_avg": 2.6818,
+      "content_gaps_avg": 1.6818,
+      "g2_before_avg": 79.3477,
+      "g2_after_min": 100.0,
+      "cost_avg": 0.002706,
+      "elapsed_avg": 10.7659
+    },
+    "overall_live": {
+      "n": 4,
+      "insights_avg": 4.25,
+      "pain_avg": 1.0,
+      "insights_ge5": 2,
+      "products_with_price_avg": 1.0,
+      "outline_avg": 4.25,
+      "content_gaps_avg": 1.25,
+      "g2_before_avg": 100.0,
+      "g2_after_min": 100.0,
+      "cost_avg": 0.014882,
+      "elapsed_avg": 57.9352
+    },
+    "by_mode_live": {
+      "A": {
+        "n": 1,
+        "insights_avg": 3.0,
+        "pain_avg": 0.0,
+        "insights_ge5": 0,
+        "products_with_price_avg": 1.0,
+        "outline_avg": 3.0,
+        "content_gaps_avg": 0.0,
+        "g2_before_avg": 100.0,
+        "g2_after_min": 100.0,
+        "cost_avg": 0.010533,
+        "elapsed_avg": 27.84
+      },
+      "B": null,
+      "C": {
+        "n": 2,
+        "insights_avg": 5.0,
+        "pain_avg": 1.0,
+        "insights_ge5": 2,
+        "products_with_price_avg": 1.0,
+        "outline_avg": 5.0,
+        "content_gaps_avg": 2.0,
+        "g2_before_avg": 100.0,
+        "g2_after_min": 100.0,
+        "cost_avg": 0.01665,
+        "elapsed_avg": 73.1525
+      },
+      "D": null,
+      "E": {
+        "n": 1,
+        "insights_avg": 4.0,
+        "pain_avg": 2.0,
+        "insights_ge5": 0,
+        "products_with_price_avg": 1.0,
+        "outline_avg": 4.0,
+        "content_gaps_avg": 1.0,
+        "g2_before_avg": 100.0,
+        "g2_after_min": 100.0,
+        "cost_avg": 0.015696,
+        "elapsed_avg": 57.596
+      }
+    },
+    "by_mode_all": {
+      "A": {
+        "n": 3,
+        "insights_avg": 3.6667,
+        "pain_avg": 1.3333,
+        "insights_ge5": 0,
+        "products_with_price_avg": 0.6667,
+        "outline_avg": 3.0,
+        "content_gaps_avg": 0.0,
+        "g2_before_avg": 91.6667,
+        "g2_after_min": 100.0,
+        "cost_avg": 0.003511,
+        "elapsed_avg": 9.5143
+      },
+      "B": {
+        "n": 3,
+        "insights_avg": 4.0,
+        "pain_avg": 2.0,
+        "insights_ge5": 0,
+        "products_with_price_avg": 0.0,
+        "outline_avg": 3.0,
+        "content_gaps_avg": 2.0,
+        "g2_before_avg": 85.71,
+        "g2_after_min": 100.0,
+        "cost_avg": 0.0,
+        "elapsed_avg": 0.0747
+      },
+      "C": {
+        "n": 8,
+        "insights_avg": 1.25,
+        "pain_avg": 0.25,
+        "insights_ge5": 2,
+        "products_with_price_avg": 0.25,
+        "outline_avg": 2.0,
+        "content_gaps_avg": 2.0,
+        "g2_before_avg": 62.5,
+        "g2_after_min": 100.0,
+        "cost_avg": 0.004162,
+        "elapsed_avg": 18.5789
+      },
+      "D": {
+        "n": 2,
+        "insights_avg": 4.0,
+        "pain_avg": 2.0,
+        "insights_ge5": 0,
+        "products_with_price_avg": 1.5,
+        "outline_avg": 3.0,
+        "content_gaps_avg": 0.0,
+        "g2_before_avg": 89.445,
+        "g2_after_min": 100.0,
+        "cost_avg": 0.0,
+        "elapsed_avg": 0.4915
+      },
+      "E": {
+        "n": 6,
+        "insights_avg": 4.0,
+        "pain_avg": 2.0,
+        "insights_ge5": 0,
+        "products_with_price_avg": 0.6667,
+        "outline_avg": 3.1667,
+        "content_gaps_avg": 2.5,
+        "g2_before_avg": 89.105,
+        "g2_after_min": 100.0,
+        "cost_avg": 0.002616,
+        "elapsed_avg": 9.7448
+      }
+    },
+    "all_passed": true,
+    "g2_all_100": true
+  },
+  "labels": [
+    {
+      "topic_id": "visfd_tap_1",
+      "file": "visfd_tap_1.json",
+      "reviews": 12,
+      "annotator": "nhóm tác giả UIT-ViSFD (gán tay, KSEM 2021)",
+      "source_note": "UIT-ViSFD (Luc Phan và cs., KSEM 2021) — nhận xét điện thoại thật trên sàn TMĐT Việt Nam, nhãn khía cạnh gán tay; tập Test, chọn ngẫu nhiên seed=2026",
+      "run": {
+        "llm_mode": "live",
+        "cost_usd": 0.0061736,
+        "projected_cost_usd": 0.0061736,
+        "elapsed_s": 18.85,
+        "g2_after": 100.0,
+        "ev_mapped": 12,
+        "unmapped_citations": []
+      },
+      "score": {
+        "recall_by_type": {
+          "pain": {
+            "labels": 6,
+            "matched": 4
+          },
+          "desire": {
+            "labels": 7,
+            "matched": 2
+          }
+        },
+        "labels": 13,
+        "system_insights": 7,
+        "matched": 6,
+        "precision": 0.857,
+        "recall": 0.462,
+        "f1": 0.6,
+        "type_accuracy": 0.833,
+        "polarity_accuracy": 1.0,
+        "evidence_precision": 0.861,
+        "pairs": [
+          {
+            "label": "A1",
+            "label_text": "pin kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Thời lượng pin thực tế rất yếu, không đủ dùng trong một ngày hoặc tụt nhanh chóng khiến người dùng phải sạc liên tục.",
+            "system_type": "pain",
+            "coverage": 1.0,
+            "system_reviews": [
+              9
+            ],
+            "label_reviews": [
+              9
+            ]
+          },
+          {
+            "label": "A2",
+            "label_text": "pin tốt / được khen",
+            "label_type": "desire",
+            "system_text": "Mong muốn sở hữu chiếc điện thoại có hiệu năng chiến game tốt, tác vụ mượt mà và thời lượng pin trâu trong tầm giá.",
+            "system_type": "desire",
+            "coverage": 1.0,
+            "system_reviews": [
+              1,
+              8,
+              12
+            ],
+            "label_reviews": [
+              5,
+              7,
+              8,
+              12
+            ]
+          },
+          {
+            "label": "A4",
+            "label_text": "tính năng kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Kết nối bluetooth bị lỗi chập chờn khiến âm thanh nghe nhạc bị gián đoạn liên tục cùng với cảm ứng không chuẩn xác.",
+            "system_type": "pain",
+            "coverage": 1.0,
+            "system_reviews": [
+              4
+            ],
+            "label_reviews": [
+              2,
+              4
+            ]
+          },
+          {
+            "label": "A5",
+            "label_text": "tính năng tốt / được khen",
+            "label_type": "desire",
+            "system_text": "Tìm kiếm sản phẩm có màn hình hiển thị đẹp, sắc nét kèm theo tính năng sạc nhanh và cảm biến vân tay nhạy.",
+            "system_type": "desire",
+            "coverage": 1.0,
+            "system_reviews": [
+              7,
+              12
+            ],
+            "label_reviews": [
+              7
+            ]
+          },
+          {
+            "label": "A6",
+            "label_text": "hiệu năng kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Máy bị hiện tượng nóng lên khi mới mua sử dụng khiến người dùng lo lắng về độ bền lâu dài.",
+            "system_type": "pain",
+            "coverage": 1.0,
+            "system_reviews": [
+              6
+            ],
+            "label_reviews": [
+              2,
+              6,
+              11
+            ]
+          },
+          {
+            "label": "A8",
+            "label_text": "giá kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Người mua cảm thấy tiếc nuối và hụt hẫng khi giá sản phẩm giảm ngay sau khi vừa mới mua vài ngày.",
+            "system_type": "objection",
+            "coverage": 1.0,
+            "system_reviews": [
+              8
+            ],
+            "label_reviews": [
+              3,
+              8
+            ]
+          }
+        ],
+        "missed": [
+          {
+            "label": "A3",
+            "type": "desire",
+            "text": "camera tốt / được khen"
+          },
+          {
+            "label": "A7",
+            "type": "desire",
+            "text": "hiệu năng tốt / được khen"
+          },
+          {
+            "label": "A9",
+            "type": "desire",
+            "text": "giá tốt / được khen"
+          },
+          {
+            "label": "A10",
+            "type": "pain",
+            "text": "màn hình kém / bị chê"
+          },
+          {
+            "label": "A11",
+            "type": "desire",
+            "text": "màn hình tốt / được khen"
+          },
+          {
+            "label": "A12",
+            "type": "pain",
+            "text": "dịch vụ và phụ kiện kém / bị chê"
+          },
+          {
+            "label": "A13",
+            "type": "desire",
+            "text": "dịch vụ và phụ kiện tốt / được khen"
+          }
+        ],
+        "unmatched_system": [
+          {
+            "type": "pain",
+            "text": "Máy bị lỗi phần mềm nghiêm trọng như đơ, tự tắt nguồn, tự khởi động lại liên tục và màn hình nhảy lung tung gây mất phí đổi trả hoặc không thể sử dụng cho công việc.",
+            "reviews": [
+              2,
+              11
+            ]
+          }
+        ]
+      },
+      "system_insights": [
+        {
+          "type": "pain",
+          "text": "Thời lượng pin thực tế rất yếu, không đủ dùng trong một ngày hoặc tụt nhanh chóng khiến người dùng phải sạc liên tục.",
+          "evidence_reviews": [
+            9
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "desire",
+          "text": "Mong muốn sở hữu chiếc điện thoại có hiệu năng chiến game tốt, tác vụ mượt mà và thời lượng pin trâu trong tầm giá.",
+          "evidence_reviews": [
+            1,
+            8,
+            12
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "pain",
+          "text": "Kết nối bluetooth bị lỗi chập chờn khiến âm thanh nghe nhạc bị gián đoạn liên tục cùng với cảm ứng không chuẩn xác.",
+          "evidence_reviews": [
+            4
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "desire",
+          "text": "Tìm kiếm sản phẩm có màn hình hiển thị đẹp, sắc nét kèm theo tính năng sạc nhanh và cảm biến vân tay nhạy.",
+          "evidence_reviews": [
+            7,
+            12
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "pain",
+          "text": "Máy bị hiện tượng nóng lên khi mới mua sử dụng khiến người dùng lo lắng về độ bền lâu dài.",
+          "evidence_reviews": [
+            6
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "objection",
+          "text": "Người mua cảm thấy tiếc nuối và hụt hẫng khi giá sản phẩm giảm ngay sau khi vừa mới mua vài ngày.",
+          "evidence_reviews": [
+            8
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "pain",
+          "text": "Máy bị lỗi phần mềm nghiêm trọng như đơ, tự tắt nguồn, tự khởi động lại liên tục và màn hình nhảy lung tung gây mất phí đổi trả hoặc không thể sử dụng cho công việc.",
+          "evidence_reviews": [
+            2,
+            11
+          ],
+          "evidence_raw": []
+        }
+      ]
+    },
+    {
+      "topic_id": "visfd_tap_2",
+      "file": "visfd_tap_2.json",
+      "reviews": 12,
+      "annotator": "nhóm tác giả UIT-ViSFD (gán tay, KSEM 2021)",
+      "source_note": "UIT-ViSFD (Luc Phan và cs., KSEM 2021) — nhận xét điện thoại thật trên sàn TMĐT Việt Nam, nhãn khía cạnh gán tay; tập Test, chọn ngẫu nhiên seed=2026",
+      "run": {
+        "llm_mode": "live",
+        "cost_usd": 0.0059463,
+        "projected_cost_usd": 0.0059463,
+        "elapsed_s": 15.03,
+        "g2_after": 100.0,
+        "ev_mapped": 12,
+        "unmapped_citations": []
+      },
+      "score": {
+        "recall_by_type": {
+          "pain": {
+            "labels": 3,
+            "matched": 3
+          },
+          "desire": {
+            "labels": 6,
+            "matched": 0
+          }
+        },
+        "labels": 9,
+        "system_insights": 6,
+        "matched": 3,
+        "precision": 0.5,
+        "recall": 0.333,
+        "f1": 0.4,
+        "type_accuracy": 1.0,
+        "polarity_accuracy": 1.0,
+        "evidence_precision": 0.889,
+        "pairs": [
+          {
+            "label": "A1",
+            "label_text": "pin kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Điện thoại bị lỗi sạc nóng, thời lượng pin tụt nhanh hoặc dung lượng pin chỉ ở mức chấp nhận được.",
+            "system_type": "pain",
+            "coverage": 1.0,
+            "system_reviews": [
+              1,
+              11,
+              12
+            ],
+            "label_reviews": [
+              1,
+              11
+            ]
+          },
+          {
+            "label": "A4",
+            "label_text": "tính năng kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Thiết bị gặp tình trạng kết nối mạng kém với sóng di động yếu và wifi không ổn định, hay bị ngắt kết nối.",
+            "system_type": "pain",
+            "coverage": 1.0,
+            "system_reviews": [
+              1,
+              4,
+              6,
+              7
+            ],
+            "label_reviews": [
+              1,
+              3,
+              4,
+              6,
+              7,
+              10
+            ]
+          },
+          {
+            "label": "A6",
+            "label_text": "hiệu năng kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Hiệu năng khi chơi game bị giật lag, cảm ứng không nhạy và máy hay bị đơ chậm.",
+            "system_type": "pain",
+            "coverage": 1.0,
+            "system_reviews": [
+              4,
+              10
+            ],
+            "label_reviews": [
+              4,
+              7,
+              10
+            ]
+          }
+        ],
+        "missed": [
+          {
+            "label": "A2",
+            "type": "desire",
+            "text": "pin tốt / được khen"
+          },
+          {
+            "label": "A3",
+            "type": "desire",
+            "text": "thiết kế tốt / được khen"
+          },
+          {
+            "label": "A5",
+            "type": "desire",
+            "text": "tính năng tốt / được khen"
+          },
+          {
+            "label": "A7",
+            "type": "desire",
+            "text": "hiệu năng tốt / được khen"
+          },
+          {
+            "label": "A8",
+            "type": "desire",
+            "text": "màn hình tốt / được khen"
+          },
+          {
+            "label": "A9",
+            "type": "desire",
+            "text": "dịch vụ và phụ kiện tốt / được khen"
+          }
+        ],
+        "unmatched_system": [
+          {
+            "type": "pain",
+            "text": "Các tính năng bảo mật sinh học như nhận diện khuôn mặt và vân tay hoạt động còn chậm.",
+            "reviews": [
+              3,
+              7
+            ]
+          },
+          {
+            "type": "desire",
+            "text": "Mong muốn nhà sản xuất sớm phát hành bản cập nhật phần mềm để khắc phục lỗi wifi và tối ưu hóa hệ điều hành.",
+            "reviews": [
+              7
+            ]
+          },
+          {
+            "type": "objection",
+            "text": "Người dùng đắn đo về chất lượng sóng và khả năng kết nối tại khu vực sinh sống trước khi quyết định mua.",
+            "reviews": [
+              6
+            ]
+          }
+        ]
+      },
+      "system_insights": [
+        {
+          "type": "pain",
+          "text": "Điện thoại bị lỗi sạc nóng, thời lượng pin tụt nhanh hoặc dung lượng pin chỉ ở mức chấp nhận được.",
+          "evidence_reviews": [
+            1,
+            11,
+            12
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "pain",
+          "text": "Thiết bị gặp tình trạng kết nối mạng kém với sóng di động yếu và wifi không ổn định, hay bị ngắt kết nối.",
+          "evidence_reviews": [
+            1,
+            4,
+            6,
+            7
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "pain",
+          "text": "Hiệu năng khi chơi game bị giật lag, cảm ứng không nhạy và máy hay bị đơ chậm.",
+          "evidence_reviews": [
+            4,
+            10
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "pain",
+          "text": "Các tính năng bảo mật sinh học như nhận diện khuôn mặt và vân tay hoạt động còn chậm.",
+          "evidence_reviews": [
+            3,
+            7
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "desire",
+          "text": "Mong muốn nhà sản xuất sớm phát hành bản cập nhật phần mềm để khắc phục lỗi wifi và tối ưu hóa hệ điều hành.",
+          "evidence_reviews": [
+            7
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "objection",
+          "text": "Người dùng đắn đo về chất lượng sóng và khả năng kết nối tại khu vực sinh sống trước khi quyết định mua.",
+          "evidence_reviews": [
+            6
+          ],
+          "evidence_raw": []
+        }
+      ]
+    },
+    {
+      "topic_id": "visfd_tap_3",
+      "file": "visfd_tap_3.json",
+      "reviews": 12,
+      "annotator": "nhóm tác giả UIT-ViSFD (gán tay, KSEM 2021)",
+      "source_note": "UIT-ViSFD (Luc Phan và cs., KSEM 2021) — nhận xét điện thoại thật trên sàn TMĐT Việt Nam, nhãn khía cạnh gán tay; tập Test, chọn ngẫu nhiên seed=2026",
+      "run": {
+        "llm_mode": "live",
+        "cost_usd": 0.0066793,
+        "projected_cost_usd": 0.0066793,
+        "elapsed_s": 13.28,
+        "g2_after": 100.0,
+        "ev_mapped": 12,
+        "unmapped_citations": []
+      },
+      "score": {
+        "recall_by_type": {
+          "pain": {
+            "labels": 6,
+            "matched": 3
+          },
+          "desire": {
+            "labels": 7,
+            "matched": 2
+          }
+        },
+        "labels": 13,
+        "system_insights": 8,
+        "matched": 5,
+        "precision": 0.625,
+        "recall": 0.385,
+        "f1": 0.476,
+        "type_accuracy": 1.0,
+        "polarity_accuracy": 1.0,
+        "evidence_precision": 0.9,
+        "pairs": [
+          {
+            "label": "A1",
+            "label_text": "pin kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Thời lượng pin thực tế rất kém, hao pin nhanh dù thông số dung lượng cao.",
+            "system_type": "pain",
+            "coverage": 1.0,
+            "system_reviews": [
+              1,
+              5,
+              11
+            ],
+            "label_reviews": [
+              1,
+              5,
+              11
+            ]
+          },
+          {
+            "label": "A3",
+            "label_text": "camera kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Chất lượng hiển thị kém, màn hình tối, xem phim hoặc chụp ảnh bị mờ và xấu.",
+            "system_type": "pain",
+            "coverage": 1.0,
+            "system_reviews": [
+              2,
+              11
+            ],
+            "label_reviews": [
+              11
+            ]
+          },
+          {
+            "label": "A6",
+            "label_text": "tính năng kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Lỗi kết nối mạng di động, sóng yếu hoặc nhận sim chập chờn.",
+            "system_type": "pain",
+            "coverage": 1.0,
+            "system_reviews": [
+              1,
+              7
+            ],
+            "label_reviews": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "label": "A7",
+            "label_text": "tính năng tốt / được khen",
+            "label_type": "desire",
+            "system_text": "Mong muốn trải nghiệm âm thanh sống động và loa có âm lượng lớn.",
+            "system_type": "desire",
+            "coverage": 1.0,
+            "system_reviews": [
+              3,
+              8
+            ],
+            "label_reviews": [
+              3,
+              8
+            ]
+          },
+          {
+            "label": "A9",
+            "label_text": "hiệu năng tốt / được khen",
+            "label_type": "desire",
+            "system_text": "Mong muốn thiết bị hoạt động mượt mà, chơi game tốt và cấu hình mạnh.",
+            "system_type": "desire",
+            "coverage": 1.0,
+            "system_reviews": [
+              2,
+              3,
+              9,
+              12
+            ],
+            "label_reviews": [
+              2,
+              3,
+              5,
+              9,
+              12
+            ]
+          }
+        ],
+        "missed": [
+          {
+            "label": "A2",
+            "type": "desire",
+            "text": "pin tốt / được khen"
+          },
+          {
+            "label": "A4",
+            "type": "desire",
+            "text": "camera tốt / được khen"
+          },
+          {
+            "label": "A5",
+            "type": "desire",
+            "text": "thiết kế tốt / được khen"
+          },
+          {
+            "label": "A8",
+            "type": "pain",
+            "text": "hiệu năng kém / bị chê"
+          },
+          {
+            "label": "A10",
+            "type": "desire",
+            "text": "giá tốt / được khen"
+          },
+          {
+            "label": "A11",
+            "type": "pain",
+            "text": "màn hình kém / bị chê"
+          },
+          {
+            "label": "A12",
+            "type": "pain",
+            "text": "dịch vụ và phụ kiện kém / bị chê"
+          },
+          {
+            "label": "A13",
+            "type": "desire",
+            "text": "dịch vụ và phụ kiện tốt / được khen"
+          }
+        ],
+        "unmatched_system": [
+          {
+            "type": "pain",
+            "text": "Cảm ứng bị đơ hoặc ứng dụng tự động văng khi đang sử dụng.",
+            "reviews": [
+              1,
+              10
+            ]
+          },
+          {
+            "type": "pain",
+            "text": "Kết nối wifi rất chậm, thường xuyên bị rớt mạng.",
+            "reviews": [
+              4
+            ]
+          },
+          {
+            "type": "objection",
+            "text": "Lo lắng về chất lượng thực tế không đúng như thông số quảng cáo và e ngại chính sách bảo hành.",
+            "reviews": [
+              1
+            ]
+          }
+        ]
+      },
+      "system_insights": [
+        {
+          "type": "pain",
+          "text": "Thời lượng pin thực tế rất kém, hao pin nhanh dù thông số dung lượng cao.",
+          "evidence_reviews": [
+            1,
+            5,
+            11
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "pain",
+          "text": "Chất lượng hiển thị kém, màn hình tối, xem phim hoặc chụp ảnh bị mờ và xấu.",
+          "evidence_reviews": [
+            2,
+            11
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "desire",
+          "text": "Mong muốn thiết bị hoạt động mượt mà, chơi game tốt và cấu hình mạnh.",
+          "evidence_reviews": [
+            2,
+            3,
+            9,
+            12
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "pain",
+          "text": "Lỗi kết nối mạng di động, sóng yếu hoặc nhận sim chập chờn.",
+          "evidence_reviews": [
+            1,
+            7
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "desire",
+          "text": "Mong muốn trải nghiệm âm thanh sống động và loa có âm lượng lớn.",
+          "evidence_reviews": [
+            3,
+            8
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "pain",
+          "text": "Cảm ứng bị đơ hoặc ứng dụng tự động văng khi đang sử dụng.",
+          "evidence_reviews": [
+            1,
+            10
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "pain",
+          "text": "Kết nối wifi rất chậm, thường xuyên bị rớt mạng.",
+          "evidence_reviews": [
+            4
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "objection",
+          "text": "Lo lắng về chất lượng thực tế không đúng như thông số quảng cáo và e ngại chính sách bảo hành.",
+          "evidence_reviews": [
+            1
+          ],
+          "evidence_raw": []
+        }
+      ]
+    },
+    {
+      "topic_id": "visfd_tap_4",
+      "file": "visfd_tap_4.json",
+      "reviews": 12,
+      "annotator": "nhóm tác giả UIT-ViSFD (gán tay, KSEM 2021)",
+      "source_note": "UIT-ViSFD (Luc Phan và cs., KSEM 2021) — nhận xét điện thoại thật trên sàn TMĐT Việt Nam, nhãn khía cạnh gán tay; tập Test, chọn ngẫu nhiên seed=2026",
+      "run": {
+        "llm_mode": "live",
+        "cost_usd": 0.0064089,
+        "projected_cost_usd": 0.0064089,
+        "elapsed_s": 16.97,
+        "g2_after": 100.0,
+        "ev_mapped": 12,
+        "unmapped_citations": []
+      },
+      "score": {
+        "recall_by_type": {
+          "pain": {
+            "labels": 5,
+            "matched": 3
+          },
+          "desire": {
+            "labels": 8,
+            "matched": 3
+          }
+        },
+        "labels": 13,
+        "system_insights": 8,
+        "matched": 6,
+        "precision": 0.75,
+        "recall": 0.462,
+        "f1": 0.572,
+        "type_accuracy": 1.0,
+        "polarity_accuracy": 1.0,
+        "evidence_precision": 0.861,
+        "pairs": [
+          {
+            "label": "A1",
+            "label_text": "pin kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Thời lượng pin sử dụng nhanh hết và tụt pin nhanh khi lướt mạng xã hội",
+            "system_type": "pain",
+            "coverage": 1.0,
+            "system_reviews": [
+              4,
+              8
+            ],
+            "label_reviews": [
+              4,
+              8
+            ]
+          },
+          {
+            "label": "A3",
+            "label_text": "camera kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Camera chụp ảnh không rõ nét, bị nhòe và kém chất lượng khi chụp xa",
+            "system_type": "pain",
+            "coverage": 1.0,
+            "system_reviews": [
+              9
+            ],
+            "label_reviews": [
+              5,
+              9
+            ]
+          },
+          {
+            "label": "A5",
+            "label_text": "thiết kế tốt / được khen",
+            "label_type": "desire",
+            "system_text": "Mong muốn thiết kế máy đẹp mắt, sang trọng cùng màn hình cong ấn tượng",
+            "system_type": "desire",
+            "coverage": 1.0,
+            "system_reviews": [
+              1,
+              6,
+              7,
+              11
+            ],
+            "label_reviews": [
+              1,
+              6,
+              7,
+              10,
+              11
+            ]
+          },
+          {
+            "label": "A6",
+            "label_text": "tính năng kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Chất lượng kết nối mạng wifi và 4G kém, thường xuyên bị rớt mạng",
+            "system_type": "pain",
+            "coverage": 1.0,
+            "system_reviews": [
+              9
+            ],
+            "label_reviews": [
+              2,
+              3,
+              8,
+              9
+            ]
+          },
+          {
+            "label": "A7",
+            "label_text": "tính năng tốt / được khen",
+            "label_type": "desire",
+            "system_text": "Mong muốn hệ thống âm thanh loa kép nghe nhạc chất lượng và sống động",
+            "system_type": "desire",
+            "coverage": 1.0,
+            "system_reviews": [
+              7,
+              8
+            ],
+            "label_reviews": [
+              5,
+              7
+            ]
+          },
+          {
+            "label": "A8",
+            "label_text": "hiệu năng tốt / được khen",
+            "label_type": "desire",
+            "system_text": "Mong muốn trải nghiệm hiệu năng mạnh mẽ, chơi game mượt mà và không bị giật lag",
+            "system_type": "desire",
+            "coverage": 1.0,
+            "system_reviews": [
+              6,
+              7,
+              8
+            ],
+            "label_reviews": [
+              7,
+              8,
+              10,
+              12
+            ]
+          }
+        ],
+        "missed": [
+          {
+            "label": "A2",
+            "type": "desire",
+            "text": "pin tốt / được khen"
+          },
+          {
+            "label": "A4",
+            "type": "desire",
+            "text": "camera tốt / được khen"
+          },
+          {
+            "label": "A9",
+            "type": "pain",
+            "text": "giá kém / bị chê"
+          },
+          {
+            "label": "A10",
+            "type": "desire",
+            "text": "giá tốt / được khen"
+          },
+          {
+            "label": "A11",
+            "type": "pain",
+            "text": "dịch vụ và phụ kiện kém / bị chê"
+          },
+          {
+            "label": "A12",
+            "type": "desire",
+            "text": "dịch vụ và phụ kiện tốt / được khen"
+          },
+          {
+            "label": "A13",
+            "type": "desire",
+            "text": "bộ nhớ tốt / được khen"
+          }
+        ],
+        "unmatched_system": [
+          {
+            "type": "pain",
+            "text": "Điện thoại gặp lỗi màn hình bị đơ, loạn cảm ứng và tự nhảy lung tung gây khó chịu khi sử dụng",
+            "reviews": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "objection",
+            "text": "Chất lượng chụp ảnh của camera chưa được đẹp và rực rỡ như kỳ vọng",
+            "reviews": [
+              5,
+              9
+            ]
+          }
+        ]
+      },
+      "system_insights": [
+        {
+          "type": "pain",
+          "text": "Thời lượng pin sử dụng nhanh hết và tụt pin nhanh khi lướt mạng xã hội",
+          "evidence_reviews": [
+            4,
+            8
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "pain",
+          "text": "Camera chụp ảnh không rõ nét, bị nhòe và kém chất lượng khi chụp xa",
+          "evidence_reviews": [
+            9
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "desire",
+          "text": "Mong muốn thiết kế máy đẹp mắt, sang trọng cùng màn hình cong ấn tượng",
+          "evidence_reviews": [
+            1,
+            6,
+            7,
+            11
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "pain",
+          "text": "Chất lượng kết nối mạng wifi và 4G kém, thường xuyên bị rớt mạng",
+          "evidence_reviews": [
+            9
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "desire",
+          "text": "Mong muốn hệ thống âm thanh loa kép nghe nhạc chất lượng và sống động",
+          "evidence_reviews": [
+            7,
+            8
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "desire",
+          "text": "Mong muốn trải nghiệm hiệu năng mạnh mẽ, chơi game mượt mà và không bị giật lag",
+          "evidence_reviews": [
+            6,
+            7,
+            8
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "pain",
+          "text": "Điện thoại gặp lỗi màn hình bị đơ, loạn cảm ứng và tự nhảy lung tung gây khó chịu khi sử dụng",
+          "evidence_reviews": [
+            2,
+            3
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "objection",
+          "text": "Chất lượng chụp ảnh của camera chưa được đẹp và rực rỡ như kỳ vọng",
+          "evidence_reviews": [
+            5,
+            9
+          ],
+          "evidence_raw": []
+        }
+      ]
+    },
+    {
+      "topic_id": "visfd_tap_5",
+      "file": "visfd_tap_5.json",
+      "reviews": 12,
+      "annotator": "nhóm tác giả UIT-ViSFD (gán tay, KSEM 2021)",
+      "source_note": "UIT-ViSFD (Luc Phan và cs., KSEM 2021) — nhận xét điện thoại thật trên sàn TMĐT Việt Nam, nhãn khía cạnh gán tay; tập Test, chọn ngẫu nhiên seed=2026",
+      "run": {
+        "llm_mode": "live",
+        "cost_usd": 0.0067553,
+        "projected_cost_usd": 0.0067553,
+        "elapsed_s": 15.02,
+        "g2_after": 100.0,
+        "ev_mapped": 12,
+        "unmapped_citations": []
+      },
+      "score": {
+        "recall_by_type": {
+          "pain": {
+            "labels": 6,
+            "matched": 4
+          },
+          "desire": {
+            "labels": 7,
+            "matched": 2
+          }
+        },
+        "labels": 13,
+        "system_insights": 7,
+        "matched": 6,
+        "precision": 0.857,
+        "recall": 0.462,
+        "f1": 0.6,
+        "type_accuracy": 1.0,
+        "polarity_accuracy": 1.0,
+        "evidence_precision": 0.861,
+        "pairs": [
+          {
+            "label": "A1",
+            "label_text": "pin kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Điện thoại nhanh tụt pin sau một thời gian ngắn sử dụng hoặc bị nóng và giật lag khi chơi game nặng như PUBG.",
+            "system_type": "pain",
+            "coverage": 1.0,
+            "system_reviews": [
+              7,
+              8
+            ],
+            "label_reviews": [
+              7
+            ]
+          },
+          {
+            "label": "A2",
+            "label_text": "pin tốt / được khen",
+            "label_type": "desire",
+            "system_text": "Kỳ vọng sản phẩm có cấu hình mượt mà, pin trâu và hỗ trợ sạc nhanh để phục vụ tốt nhu cầu giải trí và chơi game.",
+            "system_type": "desire",
+            "coverage": 1.0,
+            "system_reviews": [
+              3,
+              4
+            ],
+            "label_reviews": [
+              3,
+              4,
+              6,
+              8
+            ]
+          },
+          {
+            "label": "A3",
+            "label_text": "camera kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Camera trước chụp ảnh hoặc gọi video call trong điều kiện thiếu sáng rất tối.",
+            "system_type": "pain",
+            "coverage": 1.0,
+            "system_reviews": [
+              9
+            ],
+            "label_reviews": [
+              9
+            ]
+          },
+          {
+            "label": "A5",
+            "label_text": "thiết kế kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Chất lượng phần cứng kém với thiết kế thân máy dày, khay sim và nắp lưng lỏng lẻo.",
+            "system_type": "pain",
+            "coverage": 1.0,
+            "system_reviews": [
+              8,
+              10,
+              11
+            ],
+            "label_reviews": [
+              8,
+              10,
+              11
+            ]
+          },
+          {
+            "label": "A8",
+            "label_text": "hiệu năng kém / bị chê",
+            "label_type": "pain",
+            "system_text": "Máy gặp tình trạng đơ cảm ứng, giật lag nặng và bị văng ứng dụng liên tục trong quá trình sử dụng.",
+            "system_type": "pain",
+            "coverage": 1.0,
+            "system_reviews": [
+              2,
+              10,
+              12
+            ],
+            "label_reviews": [
+              10,
+              12
+            ]
+          },
+          {
+            "label": "A10",
+            "label_text": "giá tốt / được khen",
+            "label_type": "desire",
+            "system_text": "Mong muốn sở hữu chiếc điện thoại có giá thành rẻ nhưng đáp ứng tốt các tác vụ cơ bản và xem video ổn định.",
+            "system_type": "desire",
+            "coverage": 1.0,
+            "system_reviews": [
+              1
+            ],
+            "label_reviews": [
+              1
+            ]
+          }
+        ],
+        "missed": [
+          {
+            "label": "A4",
+            "type": "desire",
+            "text": "camera tốt / được khen"
+          },
+          {
+            "label": "A6",
+            "type": "desire",
+            "text": "thiết kế tốt / được khen"
+          },
+          {
+            "label": "A7",
+            "type": "pain",
+            "text": "tính năng kém / bị chê"
+          },
+          {
+            "label": "A9",
+            "type": "desire",
+            "text": "hiệu năng tốt / được khen"
+          },
+          {
+            "label": "A11",
+            "type": "desire",
+            "text": "màn hình tốt / được khen"
+          },
+          {
+            "label": "A12",
+            "type": "pain",
+            "text": "dịch vụ và phụ kiện kém / bị chê"
+          },
+          {
+            "label": "A13",
+            "type": "desire",
+            "text": "dịch vụ và phụ kiện tốt / được khen"
+          }
+        ],
+        "unmatched_system": [
+          {
+            "type": "objection",
+            "text": "Lo ngại về độ bền và chất lượng thực tế của sản phẩm không tương xứng với kỳ vọng.",
+            "reviews": [
+              2,
+              10
+            ]
+          }
+        ]
+      },
+      "system_insights": [
+        {
+          "type": "pain",
+          "text": "Điện thoại nhanh tụt pin sau một thời gian ngắn sử dụng hoặc bị nóng và giật lag khi chơi game nặng như PUBG.",
+          "evidence_reviews": [
+            7,
+            8
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "desire",
+          "text": "Kỳ vọng sản phẩm có cấu hình mượt mà, pin trâu và hỗ trợ sạc nhanh để phục vụ tốt nhu cầu giải trí và chơi game.",
+          "evidence_reviews": [
+            3,
+            4
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "pain",
+          "text": "Camera trước chụp ảnh hoặc gọi video call trong điều kiện thiếu sáng rất tối.",
+          "evidence_reviews": [
+            9
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "pain",
+          "text": "Máy gặp tình trạng đơ cảm ứng, giật lag nặng và bị văng ứng dụng liên tục trong quá trình sử dụng.",
+          "evidence_reviews": [
+            2,
+            10,
+            12
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "desire",
+          "text": "Mong muốn sở hữu chiếc điện thoại có giá thành rẻ nhưng đáp ứng tốt các tác vụ cơ bản và xem video ổn định.",
+          "evidence_reviews": [
+            1
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "pain",
+          "text": "Chất lượng phần cứng kém với thiết kế thân máy dày, khay sim và nắp lưng lỏng lẻo.",
+          "evidence_reviews": [
+            8,
+            10,
+            11
+          ],
+          "evidence_raw": []
+        },
+        {
+          "type": "objection",
+          "text": "Lo ngại về độ bền và chất lượng thực tế của sản phẩm không tương xứng với kỳ vọng.",
+          "evidence_reviews": [
+            2,
+            10
+          ],
+          "evidence_raw": []
+        }
+      ]
+    }
+  ],
+  "pending_label_files": [
+    "dien-thoai-pin-trau.json",
+    "ghe-cong-thai-hoc.json",
+    "noi-com-dien-tu.json",
+    "robot-hut-bui.json",
+    "tai-nghe-chong-on.json"
+  ],
+  "label_errors": [],
+  "rescored_at": "2026-11-27T09:47:19.888800+00:00"
+}

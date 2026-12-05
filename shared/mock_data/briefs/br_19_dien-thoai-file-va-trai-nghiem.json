@@ -1,0 +1,885 @@
+{
+  "schema_version": "brief.v2",
+  "brief_id": "br_649c33fe",
+  "research_id": "rq_sample_19",
+  "topic": "[MOCK] Hướng dẫn chọn mua dựa trên dữ liệu đã thu thập",
+  "audience": {
+    "persona": "[MOCK] Người mua đang so sánh lựa chọn",
+    "intent": "commercial investigation"
+  },
+  "pain_points": [
+    {
+      "text": "[MOCK] Sản phẩm xuống chất lượng sau vài tháng sử dụng",
+      "evidence": [
+        "review:1",
+        "user_experience:1",
+        "user_file:1"
+      ],
+      "weight": 0.83
+    },
+    {
+      "text": "[MOCK] Thông tin bảo hành không rõ ràng khi mua online",
+      "evidence": [
+        "user_experience:1"
+      ],
+      "weight": 0.49
+    }
+  ],
+  "audience_insights": {
+    "summary": "[MOCK] Người mua quan tâm độ bền và chính sách bảo hành",
+    "desires": [
+      {
+        "text": "[MOCK] Muốn sản phẩm dùng được cả ngày mà không phải bảo trì",
+        "evidence": [
+          "user_experience:1"
+        ],
+        "weight": 0.38,
+        "severity": 2,
+        "frequency": 1
+      }
+    ],
+    "objections": [
+      {
+        "text": "[MOCK] Lo ngại hàng không giống mô tả khi mua online",
+        "evidence": [
+          "review:10"
+        ],
+        "weight": 0.44,
+        "severity": 3,
+        "frequency": 1
+      }
+    ]
+  },
+  "products": [
+    {
+      "name": "Điện thoại iPhone 16 128GB",
+      "affiliate_url": "https://www.thegioididong.com/dtdd/iphone-16",
+      "facts": {
+        "price": "24.490.000",
+        "weight": "Khối lượng 170g - Dày 7.8 mm -",
+        "material": "Khung nhôm & Mặt lưng kính cường lực",
+        "battery": "22 giờ",
+        "screen": "OLED",
+        "cpu": "Hãng không công bố",
+        "warranty": "12 tháng"
+      },
+      "fact_sources": [
+        "product_page:1"
+      ]
+    },
+    {
+      "name": "Điện thoại Samsung Galaxy S25 5G 12GB/256GB",
+      "affiliate_url": "https://www.thegioididong.com/dtdd/samsung-galaxy-s25",
+      "facts": {
+        "weight": "Khối lượng 162g - Dày 7 mm - D",
+        "material": "Khung nhôm & Mặt lưng kính cường lực",
+        "dimensions": " 6.7\"",
+        "battery": "4000 mAh",
+        "screen": "Dynamic AMOLED 2X",
+        "cpu": "4.47 GHz",
+        "warranty": "12 tháng"
+      },
+      "fact_sources": [
+        "product_page:2"
+      ]
+    },
+    {
+      "name": "Ghế công thái học ErgoMax Pro",
+      "affiliate_url": "https://www.thegioididong.com/dtdd/xiaomi-15",
+      "facts": {
+        "price": "4.890.000",
+        "warranty": "36 tháng",
+        "weight": "15.5 kg",
+        "material": "Lưới mesh cao cấp",
+        "dimensions": "68 x 65 x 115-125 cm"
+      },
+      "fact_sources": [
+        "product_page:3"
+      ]
+    }
+  ],
+  "angle": "[MOCK] So sánh dựa trên trải nghiệm thật và thông số có nguồn",
+  "outline": [
+    {
+      "h2": "[MOCK] Vấn đề người dùng đang gặp",
+      "points": [
+        "Nêu các vấn đề đã gom cụm được"
+      ],
+      "evidence": [
+        "review:1",
+        "user_experience:1"
+      ],
+      "h3": [
+        "Biểu hiện thường thấy"
+      ]
+    },
+    {
+      "h2": "[MOCK] Thông tin xác minh được của sản phẩm",
+      "points": [
+        "Liệt kê thông số có nguồn"
+      ],
+      "evidence": [
+        "product_page:1",
+        "product_page:2"
+      ],
+      "h3": []
+    },
+    {
+      "h2": "[MOCK] Lưu ý trước khi mua",
+      "points": [
+        "Đối chiếu chính sách bảo hành trước khi quyết định"
+      ],
+      "evidence": [],
+      "h3": []
+    }
+  ],
+  "formats": [
+    "blog",
+    "video_script"
+  ],
+  "eeat_requirements": [
+    "Dẫn nguồn cho mọi thông số sản phẩm",
+    "Nêu rõ trải nghiệm thực tế đến từ người dùng, không phải từ AI",
+    "Công bố minh bạch liên kết affiliate"
+  ],
+  "gaps": [
+    "Chưa lấy được nhận xét người mua từ https://www.thegioididong.com/dtdd/iphone-16",
+    "Chưa lấy được nhận xét người mua từ https://www.thegioididong.com/dtdd/samsung-galaxy-s25",
+    "Loại 1 insight do LLM không chỉ ra được nguồn hợp lệ",
+    "Chỉ có 4 insight có nguồn (2 vấn đề, 1 mong muốn, 1 phản đối), cần ít nhất 5",
+    "Câu hỏi bài viết cần trả lời: [MOCK] giá trị mẫu cho 'question'",
+    "Đã gỡ 'price' của Điện thoại Samsung Galaxy S25 5G 12GB/256GB: con số nằm trong khối giảm giá, khuyến mãi, phiếu mua hàng, không phải giá bán của sản phẩm",
+    "Đã gỡ 'battery' của Ghế công thái học ErgoMax Pro vì không tìm thấy trong nguồn — cần kiểm lại",
+    "Đã gỡ 'screen' của Ghế công thái học ErgoMax Pro vì không tìm thấy trong nguồn — cần kiểm lại",
+    "Đã gỡ 'cpu' của Ghế công thái học ErgoMax Pro vì không tìm thấy trong nguồn — cần kiểm lại"
+  ],
+  "lang": "vi",
+  "metadata": {
+    "request_id": "rq_sample_19",
+    "elapsed_s": 0.145,
+    "steps_executed": 50,
+    "evidence_count": 23,
+    "evidence_by_kind": {
+      "user_experience": 1,
+      "user_file": 1,
+      "product_page": 3,
+      "review": 10,
+      "keyword": 1,
+      "search_result": 4,
+      "competitor_article": 3
+    },
+    "pain_points": 2,
+    "products": 3,
+    "gaps": 9,
+    "todo_progress": {
+      "pending": 0,
+      "in_progress": 0,
+      "done": 14,
+      "skipped": 0
+    },
+    "validation_errors": 12,
+    "budget": {
+      "max_sources": 8,
+      "sources_used": 6,
+      "sources_remaining": 2,
+      "max_llm_cost_usd": 0.05,
+      "cost_used_usd": 0.0,
+      "cost_remaining_usd": 0.05,
+      "max_rounds": 3,
+      "rounds_used": 1,
+      "stop_reason": "no_new_source_found",
+      "stop_reasons": [
+        "no_new_source_found"
+      ]
+    },
+    "usage": {
+      "label": "rq_sample_19",
+      "llm_calls": 8,
+      "prompt_tokens": 17233,
+      "completion_tokens": 1869,
+      "total_tokens": 19102,
+      "cost_usd": 0.0,
+      "projected_cost_usd": 0.010471,
+      "llm_latency_s": 0.0,
+      "price_estimated": false,
+      "by_tier": {
+        "cheap": {
+          "calls": 7,
+          "tokens": 16637,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0081085
+        },
+        "strong": {
+          "calls": 1,
+          "tokens": 2465,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0023625
+        }
+      },
+      "by_agent": {
+        "plan": {
+          "calls": 1,
+          "tokens": 771,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0005019
+        },
+        "fact_collector": {
+          "calls": 3,
+          "tokens": 10928,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0044004
+        },
+        "pain_point": {
+          "calls": 1,
+          "tokens": 1998,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0013738
+        },
+        "serp": {
+          "calls": 1,
+          "tokens": 2039,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0011573
+        },
+        "gap_filling": {
+          "calls": 1,
+          "tokens": 901,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0006751
+        },
+        "synthesizer": {
+          "calls": 1,
+          "tokens": 2465,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0023625
+        }
+      }
+    },
+    "plan": {
+      "graph_version": "research_graph.v1",
+      "prompt_version": "planner.v1",
+      "planned_nodes": [
+        "plan",
+        "fact",
+        "pain",
+        "serp",
+        "gap",
+        "synthesize",
+        "finalize"
+      ],
+      "skipped_nodes": {},
+      "research_questions": [
+        {
+          "question": "[MOCK] giá trị mẫu cho 'question'",
+          "why": "[MOCK] giá trị mẫu cho 'why'",
+          "evidence_needed": "url:1"
+        },
+        {
+          "question": "[MOCK] giá trị mẫu cho 'question'",
+          "why": "[MOCK] giá trị mẫu cho 'why'",
+          "evidence_needed": "url:1"
+        }
+      ],
+      "todo_ids": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ]
+    },
+    "fact_collector": {
+      "engine_default": "auto",
+      "urls_processed": 0,
+      "httpx_pages": 0,
+      "openclaw_pages": 0,
+      "escalated_to_openclaw": 1,
+      "cache_hits": 4,
+      "errors": 0,
+      "blocked_by_robots": 0,
+      "cache_size": 40,
+      "fetch_policy": {
+        "respect_robots": false,
+        "delay_s": 0.0,
+        "on_error": "allow",
+        "domains_checked": 0,
+        "checks": 52,
+        "allowed": 52,
+        "blocked_by_robots": 0,
+        "robots_fetched": 0,
+        "robots_missing": 0,
+        "robots_unknown": 0,
+        "waits": 0,
+        "total_wait_s": 0.0
+      },
+      "text_only_sources": 0
+    },
+    "audience_insights": {
+      "prompt_version": "pain_point.v1",
+      "summary": "[MOCK] Người mua quan tâm độ bền và chính sách bảo hành",
+      "desires": [
+        {
+          "text": "[MOCK] Muốn sản phẩm dùng được cả ngày mà không phải bảo trì",
+          "evidence": [
+            "user_experience:1"
+          ],
+          "severity": 2,
+          "frequency": 1,
+          "weight": 0.38
+        }
+      ],
+      "objections": [
+        {
+          "text": "[MOCK] Lo ngại hàng không giống mô tả khi mua online",
+          "evidence": [
+            "review:10"
+          ],
+          "severity": 3,
+          "frequency": 1,
+          "weight": 0.44
+        }
+      ],
+      "counts": {
+        "pain": 2,
+        "desire": 1,
+        "objection": 1
+      },
+      "rejected_no_evidence": [
+        "pain: [MOCK] Insight bịa nguồn, phải bị loại"
+      ],
+      "note": "desire/objection để ở metadata vì brief.v1 chỉ có trường pain_points — cần bàn với nhóm Module 2 nếu muốn nâng brief.v2"
+    },
+    "serp": {
+      "prompt_version": "serp.v1",
+      "search": {
+        "provider": "mock",
+        "queries": 1,
+        "cache_hits": 0,
+        "errors": 0,
+        "results": 4,
+        "cache_size": 1
+      },
+      "keywords_analysed": [
+        "So sánh bàn chải điện cho người niềng răng"
+      ],
+      "user_provided_competitors": [],
+      "insights": [
+        {
+          "keyword": "So sánh bàn chải điện cho người niềng răng",
+          "serp_intent": "commercial investigation",
+          "covered_topics": [
+            "[MOCK] Danh sách top sản phẩm theo tầm giá",
+            "[MOCK] So sánh thông số cơ bản"
+          ],
+          "content_gaps": [
+            "[MOCK] Không bài nào nói về chi phí sửa chữa sau hết bảo hành",
+            "[MOCK] Thiếu trải nghiệm thực tế sau 6 tháng sử dụng"
+          ],
+          "gap_details": [
+            {
+              "text": "[MOCK] Không bài nào nói về chi phí sửa chữa sau hết bảo hành",
+              "why": "Người mua cần biết tổng chi phí sở hữu, không chỉ giá mua",
+              "evidence_ids": [
+                "competitor_article:1",
+                "competitor_article:2",
+                "competitor_article:3"
+              ]
+            },
+            {
+              "text": "[MOCK] Thiếu trải nghiệm thực tế sau 6 tháng sử dụng",
+              "why": "Các bài chỉ dựa trên thông số, không có người dùng thật",
+              "evidence_ids": [
+                "competitor_article:1",
+                "competitor_article:2",
+                "competitor_article:3"
+              ]
+            }
+          ],
+          "suggested_angle": "[MOCK] So sánh dựa trên trải nghiệm thật và tổng chi phí sở hữu",
+          "evidence_ids": [
+            "competitor_article:1",
+            "competitor_article:2",
+            "competitor_article:3"
+          ],
+          "competitors_examined": 3
+        }
+      ]
+    },
+    "gap_filling": {
+      "prompt_version": "gap_filling.v1",
+      "criteria": {
+        "min_insights": 5,
+        "min_reviews": 3,
+        "required_product_facts": [
+          "price",
+          "warranty"
+        ]
+      },
+      "rounds_used": 1,
+      "max_rounds": 3,
+      "stop_reason": "no_new_source_found",
+      "queries_used": [
+        "So sánh bàn chải điện cho người niềng răng review nhược điểm site:reddit.com",
+        "So sánh bàn chải điện cho người niềng răng đánh giá sau 6 tháng sử dụng",
+        "So sánh bàn chải điện cho người niềng răng có nên mua không site:voz.vn"
+      ],
+      "sources_rejected_as_irrelevant": 0,
+      "rounds": [
+        {
+          "round": 1,
+          "audit": {
+            "sufficient": false,
+            "missing": [
+              "Chỉ có 4 insight có nguồn (2 vấn đề, 1 mong muốn, 1 phản đối), cần ít nhất 5"
+            ],
+            "products_missing_facts": {},
+            "pain_points": 2,
+            "desires": 1,
+            "objections": 1,
+            "total_insights": 4,
+            "reviews": 10,
+            "has_user_experience": true,
+            "has_competitor_analysis": true
+          },
+          "queries": [
+            "So sánh bàn chải điện cho người niềng răng review nhược điểm site:reddit.com",
+            "So sánh bàn chải điện cho người niềng răng đánh giá sau 6 tháng sử dụng",
+            "So sánh bàn chải điện cho người niềng răng có nên mua không site:voz.vn"
+          ],
+          "new_sources": 0,
+          "action": "searched"
+        }
+      ],
+      "final_audit": {
+        "sufficient": false,
+        "missing": [
+          "Chỉ có 4 insight có nguồn (2 vấn đề, 1 mong muốn, 1 phản đối), cần ít nhất 5"
+        ],
+        "products_missing_facts": {},
+        "pain_points": 2,
+        "desires": 1,
+        "objections": 1,
+        "total_insights": 4,
+        "reviews": 10,
+        "has_user_experience": true,
+        "has_competitor_analysis": true
+      }
+    },
+    "synthesis": {
+      "prompt_version": "synthesizer.v1",
+      "model_tier": "strong",
+      "topic": "[MOCK] Hướng dẫn chọn mua dựa trên dữ liệu đã thu thập",
+      "audience": {
+        "persona": "[MOCK] Người mua đang so sánh lựa chọn",
+        "intent": "commercial investigation"
+      },
+      "angle": "[MOCK] So sánh dựa trên trải nghiệm thật và thông số có nguồn",
+      "outline": [
+        {
+          "h2": "[MOCK] Vấn đề người dùng đang gặp",
+          "h3": [
+            "Biểu hiện thường thấy"
+          ],
+          "points": [
+            "Nêu các vấn đề đã gom cụm được"
+          ],
+          "evidence": [
+            "review:1",
+            "user_experience:1"
+          ]
+        },
+        {
+          "h2": "[MOCK] Thông tin xác minh được của sản phẩm",
+          "h3": [],
+          "points": [
+            "Liệt kê thông số có nguồn"
+          ],
+          "evidence": [
+            "product_page:1",
+            "product_page:2"
+          ]
+        },
+        {
+          "h2": "[MOCK] Lưu ý trước khi mua",
+          "h3": [],
+          "points": [
+            "Đối chiếu chính sách bảo hành trước khi quyết định"
+          ],
+          "evidence": []
+        }
+      ],
+      "eeat_requirements": [
+        "Dẫn nguồn cho mọi thông số sản phẩm",
+        "Nêu rõ trải nghiệm thực tế đến từ người dùng, không phải từ AI",
+        "Công bố minh bạch liên kết affiliate"
+      ],
+      "sections_dropped": [
+        "[MOCK] Mục bịa nguồn, phải bị loại"
+      ]
+    },
+    "graph": {
+      "version": "research_graph.v1",
+      "visited": [
+        "plan",
+        "fact",
+        "pain",
+        "serp",
+        "gap",
+        "synthesize",
+        "finalize"
+      ],
+      "skipped": [],
+      "stop_reason": "no_new_source_found",
+      "checkpointer": "MemorySaver"
+    },
+    "pending_steps": {},
+    "pain_points_source": "Pain-point Analyst (gom cụm bằng LLM, xếp hạng theo severity + frequency)",
+    "outline_source": "Insight Synthesizer, LLM tier strong (synthesizer.v1)",
+    "validation": {
+      "validator_version": "validator.v1",
+      "passed": true,
+      "total_claims": 10,
+      "sourced_claims": 9,
+      "removed_claims": 0,
+      "exempted_claims": 1,
+      "coverage_before_pct": 90.0,
+      "coverage_after_pct": 100.0,
+      "evidence_ids": {
+        "checked": 13,
+        "invalid": 0,
+        "invalid_list": []
+      },
+      "product_facts": {
+        "checked": 23,
+        "absent_from_source": 3,
+        "far_from_product_name": 0,
+        "promo_block_not_a_price": 1,
+        "unverifiable": 0
+      },
+      "products_merged": 0,
+      "by_kind": {
+        "pain_point": {
+          "total": 2,
+          "sourced": 2,
+          "removed": 0,
+          "exempted": 0
+        },
+        "desire": {
+          "total": 1,
+          "sourced": 1,
+          "removed": 0,
+          "exempted": 0
+        },
+        "objection": {
+          "total": 1,
+          "sourced": 1,
+          "removed": 0,
+          "exempted": 0
+        },
+        "product": {
+          "total": 3,
+          "sourced": 3,
+          "removed": 0,
+          "exempted": 0
+        },
+        "outline_section": {
+          "total": 3,
+          "sourced": 2,
+          "removed": 0,
+          "exempted": 1
+        }
+      },
+      "issues": [
+        {
+          "claim_kind": "product",
+          "target": "Điện thoại Samsung Galaxy S25 5G 12GB/256GB · price=3,890,000",
+          "reason": "con số chỉ xuất hiện trong khối khuyến mãi/trả góp (dấu hiệu: giảm giá, khuyến mãi, phiếu mua hàng) — không phải giá bán",
+          "action": "fact_removed"
+        },
+        {
+          "claim_kind": "product",
+          "target": "Ghế công thái học ErgoMax Pro · battery=5240",
+          "reason": "giá trị không xuất hiện trong nội dung nguồn đã trích dẫn",
+          "action": "fact_removed"
+        },
+        {
+          "claim_kind": "product",
+          "target": "Ghế công thái học ErgoMax Pro · screen=AMOLED",
+          "reason": "giá trị không xuất hiện trong nội dung nguồn đã trích dẫn",
+          "action": "fact_removed"
+        },
+        {
+          "claim_kind": "product",
+          "target": "Ghế công thái học ErgoMax Pro · cpu=2 nhân 4.32 GHz & 6 nhân 3.53 GHz",
+          "reason": "giá trị không xuất hiện trong nội dung nguồn đã trích dẫn",
+          "action": "fact_removed"
+        },
+        {
+          "claim_kind": "outline_section",
+          "target": "[MOCK] Lưu ý trước khi mua",
+          "reason": "mục kết luận không nêu con số nên được miễn yêu cầu nguồn",
+          "action": "exempted"
+        }
+      ],
+      "issues_total": 5
+    },
+    "orchestrator": "langgraph",
+    "normalizer": {
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "mode_label": "E. Kết hợp (A. URL + B. Văn bản + C. Từ khoá + D. File dữ liệu)",
+      "items_in": 2,
+      "items_out": 9,
+      "duplicates_removed": 0,
+      "files_parsed": 1,
+      "files_failed": 0,
+      "products_from_files": 3,
+      "reviews_from_files": 3,
+      "urls_from_files": 3,
+      "llm_calls": 1,
+      "extracted": [
+        {
+          "prompt_version": "text_extract.v1",
+          "topic": "So sánh bàn chải điện cho người niềng răng",
+          "products_mentioned": [
+            "Bàn chải sóng âm SonicCare X5",
+            "Bàn chải sóng âm SonicCare X5"
+          ],
+          "claims": [
+            "[MOCK] giá trị mẫu cho 'claims'",
+            "[MOCK] giá trị mẫu cho 'claims'"
+          ],
+          "open_questions": [
+            "[MOCK] giá trị mẫu cho 'open_questions'",
+            "[MOCK] giá trị mẫu cho 'open_questions'"
+          ],
+          "is_personal_experience": true,
+          "text_chars": 505
+        }
+      ],
+      "warnings": [],
+      "llm": {
+        "label": "llm",
+        "llm_calls": 1,
+        "prompt_tokens": 813,
+        "completion_tokens": 137,
+        "total_tokens": 950,
+        "cost_usd": 0.0,
+        "projected_cost_usd": 0.0005864,
+        "llm_latency_s": 0.0,
+        "price_estimated": false,
+        "by_tier": {
+          "cheap": {
+            "calls": 1,
+            "tokens": 950,
+            "cost_usd": 0.0,
+            "projected_cost_usd": 0.0005864
+          }
+        },
+        "by_agent": {
+          "normalizer": {
+            "calls": 1,
+            "tokens": 950,
+            "cost_usd": 0.0,
+            "projected_cost_usd": 0.0005864
+          }
+        },
+        "llm_mode": "mock",
+        "llm_provider": "gemini",
+        "model_cheap": "gemini-3.5-flash-lite",
+        "model_strong": "gemini-3-flash-preview"
+      }
+    },
+    "todos": [
+      {
+        "id": "t1",
+        "task": "Lập kế hoạch nghiên cứu",
+        "status": "done",
+        "note": "7 bước sẽ chạy"
+      },
+      {
+        "id": "t2",
+        "task": "Thu thập thông số sản phẩm từ các URL",
+        "status": "done",
+        "note": "3 sản phẩm"
+      },
+      {
+        "id": "t3",
+        "task": "Gom cụm pain point, mong muốn và phản đối",
+        "status": "done",
+        "note": "2 pain point"
+      },
+      {
+        "id": "t4",
+        "task": "Phân tích đối thủ, tìm khoảng trống nội dung",
+        "status": "done",
+        "note": "2 khoảng trống nội dung"
+      },
+      {
+        "id": "t5",
+        "task": "Tự tìm thêm nguồn khi còn thiếu bằng chứng",
+        "status": "done",
+        "note": "no_new_source_found"
+      },
+      {
+        "id": "t6",
+        "task": "Tổng hợp brief (LLM tier strong)",
+        "status": "done",
+        "note": "3 mục outline"
+      },
+      {
+        "id": "t7",
+        "task": "Kiểm chứng bằng chứng và xuất brief",
+        "status": "done",
+        "note": ""
+      },
+      {
+        "id": "t8",
+        "task": "Thu thập thông số, giá, bảo hành và review từ trang sản phẩm (OpenClaw + httpx)",
+        "status": "done",
+        "note": "0.04s, $0.000000"
+      },
+      {
+        "id": "t9",
+        "task": "Gom cụm pain point, mong muốn và phản đối từ review và trải nghiệm người dùng",
+        "status": "done",
+        "note": "0.00s, $0.000000"
+      },
+      {
+        "id": "t10",
+        "task": "Phân tích bài đối thủ đang xếp hạng, tìm khoảng trống nội dung",
+        "status": "done",
+        "note": "0.05s, $0.000000"
+      },
+      {
+        "id": "t11",
+        "task": "Đánh giá độ đủ bằng chứng, tự tìm thêm nguồn khi thiếu, dừng sớm khi đủ",
+        "status": "done",
+        "note": "0.00s, $0.000000"
+      },
+      {
+        "id": "t12",
+        "task": "Tổng hợp thành topic, audience, angle, outline (LLM tier strong)",
+        "status": "done",
+        "note": "0.00s, $0.000000"
+      },
+      {
+        "id": "t13",
+        "task": "Tổng hợp content brief (brief.v1)",
+        "status": "done",
+        "note": "br_649c33fe"
+      },
+      {
+        "id": "t14",
+        "task": "Kiểm chứng bằng chứng toàn brief (B2.2)",
+        "status": "done",
+        "note": "G2 sau khi dọn: 100.0% (10 claim)"
+      }
+    ],
+    "todos_langchain": [
+      {
+        "content": "Lập kế hoạch nghiên cứu",
+        "status": "completed"
+      },
+      {
+        "content": "Thu thập thông số sản phẩm từ các URL",
+        "status": "completed"
+      },
+      {
+        "content": "Gom cụm pain point, mong muốn và phản đối",
+        "status": "completed"
+      },
+      {
+        "content": "Phân tích đối thủ, tìm khoảng trống nội dung",
+        "status": "completed"
+      },
+      {
+        "content": "Tự tìm thêm nguồn khi còn thiếu bằng chứng",
+        "status": "completed"
+      },
+      {
+        "content": "Tổng hợp brief (LLM tier strong)",
+        "status": "completed"
+      },
+      {
+        "content": "Kiểm chứng bằng chứng và xuất brief",
+        "status": "completed"
+      }
+    ],
+    "status": "COMPLETED",
+    "llm": {
+      "label": "rq_sample_19",
+      "llm_calls": 8,
+      "prompt_tokens": 17233,
+      "completion_tokens": 1869,
+      "total_tokens": 19102,
+      "cost_usd": 0.0,
+      "projected_cost_usd": 0.010471,
+      "llm_latency_s": 0.0,
+      "price_estimated": false,
+      "by_tier": {
+        "cheap": {
+          "calls": 7,
+          "tokens": 16637,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0081085
+        },
+        "strong": {
+          "calls": 1,
+          "tokens": 2465,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0023625
+        }
+      },
+      "by_agent": {
+        "plan": {
+          "calls": 1,
+          "tokens": 771,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0005019
+        },
+        "fact_collector": {
+          "calls": 3,
+          "tokens": 10928,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0044004
+        },
+        "pain_point": {
+          "calls": 1,
+          "tokens": 1998,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0013738
+        },
+        "serp": {
+          "calls": 1,
+          "tokens": 2039,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0011573
+        },
+        "gap_filling": {
+          "calls": 1,
+          "tokens": 901,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0006751
+        },
+        "synthesizer": {
+          "calls": 1,
+          "tokens": 2465,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0023625
+        }
+      },
+      "llm_mode": "mock",
+      "llm_provider": "gemini",
+      "model_cheap": "gemini-3.5-flash-lite",
+      "model_strong": "gemini-3-flash-preview"
+    }
+  }
+}

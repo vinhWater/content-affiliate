@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 — Duyệt brief</title>
+<!--
+  Dashboard duyệt brief — bước B3.4
+  ==================================
+  Mở tại:  http://localhost:8000/dashboard
+  Chạy:    uvicorn module_1.main:app --reload
+
+  KHÁC VỚI prototype_mockup.html: file này gọi API THẬT. Bản mockup trong cùng
+  thư mục mô phỏng toàn bộ bằng setTimeout và không gọi một endpoint nào — nó là
+  bản vẽ giao diện làm lúc viết đề cương, giữ lại để đối chiếu.
+
+  Ba quyết định khi làm:
+
+  1. KHÔNG dùng framework và KHÔNG tải gì từ CDN. Máy hội đồng có thể không có
+     mạng, và một dashboard trắng trang vì CDN chết là cách tệ nhất để mất điểm
+     demo. Đổi lại phải tự viết phần dựng DOM, nên file dài hơn.
+
+  2. Phục vụ từ chính API (/dashboard) thay vì mở bằng file://. Mở bằng file://
+     thì trang ở origin "null" và mọi fetch bị chặn; cách sửa thường thấy là bật
+     CORS cho mọi origin, nhưng như vậy là mở API cho bất kỳ trang nào người
+     dùng đang mở cùng lúc. Cùng origin thì không cần CORS.
+
+  3. Mọi giá trị từ API đều chèn bằng textContent, KHÔNG phải innerHTML. Nội
+     dung brief đến từ trang web do agent cào về — tức là dữ liệu KHÔNG đáng tin.
+     Một tiêu đề sản phẩm chứa <img onerror=...> sẽ chạy được nếu dùng
+     innerHTML. Chỗ duy nhất dùng innerHTML là khung HTML tĩnh do file này tự
+     viết.
+-->
+<style>
+  :root{
+    --bg:#f5f6f8; --panel:#fff; --ink:#1d2433; --muted:#6b7385; --line:#e3e6ec;
+    --accent:#2f5bea; --accent-soft:#e8eefe; --ok:#1f9d63; --ok-soft:#e5f6ee;
+    --warn:#c77a06; --warn-soft:#fdf3e1; --bad:#d23c3c; --bad-soft:#fde9e9;
+    --side:#141a29; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+       background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+  .app{display:grid;grid-template-columns:330px 1fr;min-height:100vh}
+
+  /* ---------- cột trái: danh sách task ---------- */
+  aside{background:var(--side);color:#cfd5e3;height:100vh;position:sticky;top:0;
+        display:flex;flex-direction:column}
+  aside .head{padding:16px 16px 12px;border-bottom:1px solid #222a3d}
+  aside h1{font-size:15px;color:#fff;margin:0 0 2px}
+  aside .sub{font-size:11.5px;color:#8a93a8}
+  aside .filters{padding:10px 16px;border-bottom:1px solid #222a3d;display:flex;
+                 gap:6px;flex-wrap:wrap}
+  aside .chip{border:1px solid #333d55;background:#1b2234;
+              color:#aeb8cc;border-radius:20px;padding:3px 10px;font-size:11.5px;
+              cursor:pointer;user-select:none}
+  aside .chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  aside .list{flex:1;overflow:auto;padding:8px}
+  aside .empty{padding:24px 16px;font-size:12.5px;color:#7d869b;text-align:center}
+  .task{background:#1b2234;border:1px solid #262f45;border-radius:8px;padding:9px 11px;
+        margin-bottom:6px;cursor:pointer}
+  .task:hover{border-color:#3a4765}
+  .task.sel{border-color:var(--accent);background:#1f2a46}
+  .task .t{font-size:12.8px;color:#e7ecf6;font-weight:600;margin-bottom:3px;
+           overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .task .id{font-family:var(--mono);font-size:10.5px;color:#7d869b}
+  .task .meta{display:flex;gap:6px;align-items:center;margin-top:5px;flex-wrap:wrap}
+  .bar{height:4px;background:#2a3348;border-radius:4px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+  aside .foot{padding:9px 16px;border-top:1px solid #222a3d;font-size:11px;color:#7d869b;
+              display:flex;gap:8px;align-items:center}
+
+  /* ---------- cột phải ---------- */
+  main{padding:20px 26px 60px;max-width:1100px;overflow:auto}
+  h2{font-size:20px;margin:0 0 3px}
+  h3{font-size:14.5px;margin:0 0 10px}
+  .lead{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+        padding:16px 18px;margin-bottom:14px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .kpi{background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+  .kpi b{display:block;font-size:18px;line-height:1.3}
+  .kpi span{font-size:11.5px;color:var(--muted)}
+  .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+  .spacer{flex:1}
+  .tag{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11.3px;
+       font-weight:600;background:#eef0f4;color:#475066;white-space:nowrap}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag.warn{background:var(--warn-soft);color:var(--warn)}
+  .tag.bad{background:var(--bad-soft);color:var(--bad)}
+  .tag.acc{background:var(--accent-soft);color:var(--accent)}
+  .tag.dark{background:#2a3348;color:#aeb8cc}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 13px;
+       font:inherit;font-weight:600;cursor:pointer}
+  .btn:hover{background:#f0f2f6}
+  .btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  .btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+  .btn.sm{padding:4px 10px;font-size:12.5px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:7px;
+       padding:8px 10px;font:inherit;background:#fff}
+  textarea{min-height:58px;resize:vertical}
+  .muted{color:var(--muted)} .small{font-size:12.5px}
+  .mono{font-family:var(--mono);font-size:12px}
+  pre{background:#0f1422;color:#d6deef;border-radius:8px;padding:11px 13px;overflow:auto;
+      max-height:360px;margin:0;font-family:var(--mono);font-size:12px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;color:var(--muted);font-weight:600;background:#fafbfc}
+  .todo{padding:0;margin:0}
+  .todo li{list-style:none;padding:5px 0;display:flex;gap:9px;align-items:center;
+           border-bottom:1px dashed var(--line);font-size:13px}
+  .dot{width:14px;height:14px;border-radius:50%;border:2px solid #c5cad6;flex:none}
+  .dot.run{border-color:var(--accent);border-top-color:transparent;animation:spin .8s linear infinite}
+  .dot.done{background:var(--ok);border-color:var(--ok)}
+  .dot.skip{background:var(--warn);border-color:var(--warn)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .log{background:#0f1422;color:#c3cce0;font-family:var(--mono);font-size:11.5px;
+       border-radius:8px;padding:9px 11px;max-height:260px;overflow:auto}
+  .log div{white-space:pre-wrap;margin-bottom:1px}
+
+  /* ---------- phần quan trọng nhất của B3.4: tô đậm chỗ có vấn đề ---------- */
+  .claim{border-left:3px solid var(--ok);background:#fafbfc;padding:7px 11px;
+         border-radius:0 7px 7px 0;margin-bottom:7px}
+  .claim.unsourced{border-left-color:var(--bad);background:var(--bad-soft)}
+  .claim.exempt{border-left-color:var(--warn);background:var(--warn-soft)}
+  .claim .src{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:3px}
+  .claim.unsourced .src{color:var(--bad);font-weight:600}
+  .gap{border-left:3px solid var(--warn);background:var(--warn-soft);padding:7px 11px;
+       border-radius:0 7px 7px 0;margin-bottom:6px;font-size:13px}
+  .gap.question{border-left-color:var(--accent);background:var(--accent-soft)}
+  .banner{border-radius:8px;padding:10px 13px;margin-bottom:14px;font-size:13px}
+  .banner.bad{background:var(--bad-soft);border:1px solid #f2c4c4;color:#8e2020}
+  .banner.ok{background:var(--ok-soft);border:1px solid #bfe6d2;color:#14603d}
+  .banner.warn{background:var(--warn-soft);border:1px solid #f0dcb4;color:#7a4c04}
+  .hidden{display:none}
+  #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(80px);
+         background:#1d2433;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;
+         transition:transform .25s;z-index:50;max-width:70vw}
+  #toast.show{transform:translateX(-50%) translateY(0)}
+  #toast.bad{background:var(--bad)} #toast.ok{background:var(--ok)}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ======================= CỘT TRÁI ======================= -->
+  <aside>
+    <div class="head">
+      <h1>Module 1 — Duyệt brief</h1>
+      <div class="sub" id="svcInfo">đang kết nối…</div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="list" id="taskList">
+      <div class="empty">đang tải…</div>
+    </div>
+    <div class="foot">
+      <span id="pollState">—</span>
+      <span class="spacer"></span>
+      <button class="btn sm" id="btnReload" style="background:#1b2234;border-color:#333d55;color:#aeb8cc">Tải lại</button>
+    </div>
+  </aside>
+
+  <!-- ======================= CỘT PHẢI ======================= -->
+  <main>
+    <div id="welcome">
+      <h2>Duyệt brief trước khi giao Module 2</h2>
+      <p class="lead">Chọn một yêu cầu ở cột bên trái.</p>
+      <div class="card">
+        <h3>Dashboard này làm gì</h3>
+        <ul class="small" style="margin:0;padding-left:20px;color:var(--muted)">
+          <li>Xem danh sách yêu cầu và tiến độ todo list <b>trong lúc agent đang chạy</b></li>
+          <li>Đọc brief với <b>claim thiếu nguồn tô đỏ</b> và <b>gaps tô vàng</b></li>
+          <li>Duyệt / từ chối — chỉ brief đã duyệt mới chảy sang Module 2</li>
+          <li>Xem chi phí LLM của từng brief và nhật ký gửi webhook</li>
+        </ul>
+      </div>
+      <div class="card" id="healthCard">
+        <h3>Trạng thái dịch vụ</h3>
+        <div id="healthBody" class="small muted">đang tải…</div>
+      </div>
+    </div>
+
+    <div id="detail" class="hidden">
+      <div class="row">
+        <div style="min-width:0">
+          <h2 id="dTopic">—</h2>
+          <p class="lead mono" id="dId" style="margin-bottom:0">—</p>
+        </div>
+        <span class="spacer"></span>
+        <span class="tag" id="dStatus">—</span>
+        <span class="tag" id="dReview">—</span>
+      </div>
+
+      <div id="dBanner"></div>
+
+      <div class="grid4" style="margin:16px 0 14px">
+        <div class="kpi"><span>Chi phí LLM</span><b id="kCost">—</b></div>
+        <div class="kpi"><span>G2 (claim có nguồn)</span><b id="kG2">—</b></div>
+        <div class="kpi"><span>Nguồn đã dùng</span><b id="kSrc">—</b></div>
+        <div class="kpi"><span>Thời gian</span><b id="kTime">—</b></div>
+      </div>
+
+      <!-- Todo list: phần "xem agent đang làm gì" của B2.1 -->
+      <div class="card">
+        <div class="row"><h3 style="margin:0">Todo list của agent</h3>
+          <span class="spacer"></span>
+          <span class="tag dark" id="dNode">—</span>
+          <span class="tag" id="dProgress">—</span>
+        </div>
+        <ul class="todo" id="dTodos" style="margin-top:10px"></ul>
+      </div>
+
+      <!-- Duyệt / từ chối -->
+      <div class="card" id="reviewCard">
+        <h3>Duyệt brief</h3>
+        <div id="reviewState" class="small muted" style="margin-bottom:10px"></div>
+        <label class="small" style="font-weight:600;display:block;margin-bottom:4px">
+          Nhận xét <span class="muted" style="font-weight:400">— bắt buộc khi từ chối</span>
+        </label>
+        <textarea id="rvComment" placeholder="Ví dụ: giá của sản phẩm thứ 2 không khớp trang nguồn"></textarea>
+        <div class="row" style="margin-top:9px">
+          <input type="text" id="rvWho" placeholder="Tên người duyệt" style="max-width:190px">
+          <span class="spacer"></span>
+          <button class="btn bad" id="btnReject">Từ chối</button>
+          <button class="btn ok" id="btnApprove">Duyệt</button>
+        </div>
+        <div id="rvHistory" class="small" style="margin-top:12px"></div>
+      </div>
+
+      <!-- Nội dung brief -->
+      <div class="card" id="briefCard">
+        <div class="row"><h3 style="margin:0">Nội dung brief</h3>
+          <span class="spacer"></span>
+          <span class="tag" id="bSchema">—</span>
+          <button class="btn sm" id="btnRawToggle">Xem JSON gốc</button>
+        </div>
+        <div id="briefBody" style="margin-top:12px"></div>
+        <pre id="briefRaw" class="hidden" style="margin-top:12px"></pre>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>Nhật ký chạy</h3>
+          <div class="log" id="dLogs"></div>
+        </div>
+        <div class="card">
+          <h3>Webhook đã gửi</h3>
+          <div id="dHooks" class="small muted">—</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+
+/* ===================================================================
+   Nền tảng
+   =================================================================== */
+
+// Dashboard do CHÍNH API phục vụ, nên đường dẫn tương đối là đủ và không cần
+// CORS. Nếu server đặt API_KEY thì dán vào đây hoặc thêm ?key=... vào URL.
+const API_KEY = new URLSearchParams(location.search).get("key") || "";
+
+const $ = (id) => document.getElementById(id);
+
+let state = {
+  tasks: [],
+  filter: "",          // "" | PROCESSING | COMPLETED | FAILED
+  selected: null,      // request_id
+  detail: null,        // dữ liệu task đang xem
+  brief: null,
+  timer: null,
+  busy: false,
+};
+
+function toast(msg, kind) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = "show " + (kind || "");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { t.className = ""; }, 3600);
+}
+
+/** Gọi API. Trả về {ok, status, data}. KHÔNG bao giờ ném ra ngoài. */
+async function api(path, options) {
+  const opts = Object.assign({ headers: {} }, options || {});
+  if (API_KEY) opts.headers["X-API-Key"] = API_KEY;
+  if (opts.body) opts.headers["Content-Type"] = "application/json";
+  try {
+    const res = await fetch(path, opts);
+    let data = null;
+    const text = await res.text();
+    if (text) { try { data = JSON.parse(text); } catch (e) { data = { raw: text }; } }
+    return { ok: res.ok, status: res.status, data: data };
+  } catch (err) {
+    // Lỗi mạng: server chưa chạy, hoặc đang reload
+    return { ok: false, status: 0, data: { detail: String(err) } };
+  }
+}
+
+/** Thông điệp lỗi đọc được, thay vì "[object Object]". */
+function errText(res) {
+  const d = res.data || {};
+  if (res.status === 0) return "Không kết nối được API — server còn chạy không?";
+  if (res.status === 401) return "401: thiếu hoặc sai X-API-Key. Thêm ?key=... vào URL.";
+  let detail = d.detail;
+  // FastAPI trả 422 dạng danh sách lỗi theo từng trường
+  if (Array.isArray(detail)) {
+    detail = detail.map(e => (e.loc ? e.loc.join(".") + ": " : "") + e.msg).join(" · ");
+  }
+  if (detail && typeof detail === "object") detail = JSON.stringify(detail);
+  return res.status + ": " + (detail || "lỗi không rõ");
+}
+
+/* ---------- dựng DOM an toàn ----------
+   MỌI giá trị từ API đi qua textContent, không bao giờ qua innerHTML: nội dung
+   brief đến từ trang web do agent cào về, tức là dữ liệu KHÔNG đáng tin. Một
+   tiêu đề sản phẩm chứa <img onerror=...> sẽ chạy được nếu dùng innerHTML. */
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+function fmtMoney(v) {
+  if (v === null || v === undefined) return "—";
+  return "$" + Number(v).toFixed(6).replace(/0+$/, "").replace(/\.$/, "");
+}
+function fmtPct(v) { return (v === null || v === undefined) ? "—" : Number(v).toFixed(1) + "%"; }
+function fmtSecs(a, b) {
+  if (!a || !b) return "—";
+  const d = (new Date(b) - new Date(a)) / 1000;
+  return (d >= 0 && d < 86400) ? d.toFixed(1) + "s" : "—";
+}
+function shortTime(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return isNaN(d) ? "" : d.toLocaleString("vi-VN", { hour12: false });
+}
+
+const STATUS_TAG = { PROCESSING: "acc", COMPLETED: "ok", FAILED: "bad" };
+
+/** Chủ đề chỉ có khi đã có brief; trước đó nói rõ VÌ SAO chưa có. */
+function topicLabel(task) {
+  if (task.topic) return task.topic;
+  if (task.status === "FAILED") return "(thất bại — không có brief)";
+  if (task.status === "PROCESSING") return "(đang nghiên cứu…)";
+  return "(chưa có chủ đề)";
+}
+
+/** {"COMPLETED":2,"FAILED":1} -> "COMPLETED 2 · FAILED 1" */
+function fmtCounts(obj) {
+  const parts = Object.entries(obj || {}).map(([k, v]) => k + " " + v);
+  return parts.length ? parts.join(" · ") : "0";
+}
+const REVIEW_LABEL = {
+  pending_review: ["warn", "chờ duyệt"],
+  approved: ["ok", "đã duyệt"],
+  rejected: ["bad", "đã từ chối"],
+};
+
+/* ===================================================================
+   Cột trái: danh sách
+   =================================================================== */
+
+const FILTERS = [
+  ["", "Tất cả"], ["PROCESSING", "Đang chạy"],
+  ["COMPLETED", "Xong"], ["FAILED", "Lỗi"],
+];
+
+function renderFilters() {
+  const box = $("filters");
+  clear(box);
+  FILTERS.forEach(([value, label]) => {
+    const chip = el("div", "chip" + (state.filter === value ? " on" : ""), label);
+    chip.onclick = () => { state.filter = value; renderFilters(); loadTasks(); };
+    box.appendChild(chip);
+  });
+}
+
+async function loadTasks() {
+  const query = state.filter ? "?status=" + encodeURIComponent(state.filter) : "";
+  const res = await api("/v1/research" + query);
+  const box = $("taskList");
+
+  if (!res.ok) {
+    clear(box);
+    box.appendChild(el("div", "empty", errText(res)));
+    $("pollState").textContent = "mất kết nối";
+    return;
+  }
+
+  state.tasks = res.data.tasks || [];
+  const counts = res.data.by_status || {};
+  $("svcInfo").textContent =
+    (res.data.total || 0) + " yêu cầu · " +
+    (counts.PROCESSING || 0) + " đang chạy · " +
+    ((res.data.by_review_status || {}).pending_review || 0) + " chờ duyệt";
+
+  clear(box);
+  if (!state.tasks.length) {
+    box.appendChild(el("div", "empty",
+      state.filter ? "Không có yêu cầu nào ở trạng thái này."
+                   : "Chưa có yêu cầu nào. Gửi POST /v1/research để bắt đầu."));
+  }
+
+  state.tasks.forEach(task => {
+    const card = el("div", "task" + (task.request_id === state.selected ? " sel" : ""));
+    card.appendChild(el("div", "t", topicLabel(task)));
+    card.appendChild(el("div", "id", task.request_id));
+
+    const meta = el("div", "meta");
+    meta.appendChild(el("span", "tag " + (STATUS_TAG[task.status] || ""), task.status));
+    if (task.review_status) {
+      const [cls, label] = REVIEW_LABEL[task.review_status] || ["", task.review_status];
+      meta.appendChild(el("span", "tag " + cls, label));
+    }
+    if (task.cost_usd !== null && task.cost_usd !== undefined) {
+      meta.appendChild(el("span", "tag dark", fmtMoney(task.cost_usd)));
+    }
+    card.appendChild(meta);
+
+    if (task.status === "PROCESSING") {
+      const bar = el("div", "bar");
+      const fill = el("i");
+      fill.style.width = (task.progress || 0) + "%";
+      bar.appendChild(fill);
+      card.appendChild(bar);
+    }
+    card.onclick = () => selectTask(task.request_id);
+    box.appendChild(card);
+  });
+
+  schedulePoll(counts.PROCESSING > 0);
+}
+
+/* Chỉ poll khi CÓ task đang chạy.
+   Poll mãi là thứ webhook ở B3.3 sinh ra để tránh — nhưng trình duyệt không
+   nhận được webhook, nên dashboard vẫn phải poll. Khác biệt: nó chỉ poll khi
+   thật sự có việc đang chạy, và dừng ngay khi mọi task đã kết thúc. */
+function schedulePoll(running) {
+  clearTimeout(state.timer);
+  if (running) {
+    $("pollState").textContent = "tự cập nhật 2s";
+    state.timer = setTimeout(refreshAll, 2000);
+  } else {
+    $("pollState").textContent = "không có task đang chạy";
+  }
+}
+
+async function refreshAll() {
+  await loadTasks();
+  if (state.selected) await loadDetail(state.selected, true);
+}
+
+/* ===================================================================
+   Cột phải: chi tiết
+   =================================================================== */
+
+async function selectTask(id) {
+  state.selected = id;
+  if (decodeURIComponent(location.hash.replace(/^#/, "")) !== id) {
+    history.replaceState(null, "", "#" + encodeURIComponent(id));
+  }
+  renderTaskSelection();
+  $("welcome").classList.add("hidden");
+  $("detail").classList.remove("hidden");
+  await loadDetail(id, false);
+}
+
+function renderTaskSelection() {
+  document.querySelectorAll(".task").forEach(node => {
+    const idNode = node.querySelector(".id");
+    node.classList.toggle("sel", idNode && idNode.textContent === state.selected);
+  });
+}
+
+async function loadDetail(id, quiet) {
+  const res = await api("/v1/research/" + encodeURIComponent(id));
+  if (!res.ok) {
+    if (!quiet) toast(errText(res), "bad");
+    return;
+  }
+  // Lấy brief TRƯỚC khi vẽ: renderDetail đọc state.brief, nên vẽ trước thì nó
+  // dùng brief của yêu cầu đang xem lúc trước. Brief chỉ có khi task đã xong;
+  // task FAILED trả 409 — đúng thiết kế, không báo ồn.
+  if (res.data.status === "COMPLETED") {
+    const b = await api("/v1/research/" + encodeURIComponent(id) + "/brief");
+    state.brief = b.ok ? b.data : null;
+  } else {
+    state.brief = null;
+  }
+  state.detail = res.data;
+  renderDetail();
+  renderBrief();
+  loadReview(id);
+  loadHooks(id);
+}
+
+function renderDetail() {
+  const d = state.detail;
+  const task = state.tasks.find(t => t.request_id === d.research_id) || {};
+
+  $("dTopic").textContent = topicLabel(Object.assign({}, task, { status: d.status }));
+  $("dId").textContent = d.research_id;
+
+  const st = $("dStatus");
+  st.textContent = d.status;
+  st.className = "tag " + (STATUS_TAG[d.status] || "");
+
+  const rv = $("dReview");
+  if (task.review_status) {
+    const [cls, label] = REVIEW_LABEL[task.review_status] || ["", task.review_status];
+    rv.textContent = label;
+    rv.className = "tag " + cls;
+    rv.classList.remove("hidden");
+  } else {
+    rv.classList.add("hidden");
+  }
+
+  // Banner: trạng thái cần người đọc để ý
+  const banner = $("dBanner");
+  clear(banner);
+  if (d.status === "FAILED") {
+    const box = el("div", "banner bad");
+    box.appendChild(el("b", null, "Yêu cầu thất bại. "));
+    box.appendChild(el("span", null, d.error || "không rõ lý do"));
+    banner.appendChild(box);
+  }
+
+  const m = d.metrics || {};
+  $("kCost").textContent = fmtMoney(m.cost_usd !== undefined ? m.cost_usd : task.cost_usd);
+  $("kG2").textContent = fmtPct(task.g2_coverage);
+  // metrics chỉ có trong lúc đồ thị đang chạy; xong rồi thì số nguồn nằm ở
+  // brief.metadata.budget. Bản đầu chỉ đọc metrics nên ô này luôn hiện "—".
+  const budget = ((state.brief || {}).metadata || {}).budget || {};
+  const srcUsed = m.sources_used !== undefined ? m.sources_used : budget.sources_used;
+  $("kSrc").textContent = srcUsed === undefined ? "—"
+    : srcUsed + (budget.max_sources ? " / " + budget.max_sources : "");
+  $("kTime").textContent = fmtSecs(d.started_at, d.finished_at);
+
+  $("dNode").textContent = d.current_node ? "node: " + d.current_node : "—";
+  $("dNode").classList.toggle("hidden", !d.current_node);
+  const prog = $("dProgress");
+  // Task thất bại cũng có progress = 100 (đã KẾT THÚC), nhưng hiện "100%" màu
+  // xanh cạnh một yêu cầu thất bại là nói ngược với thực tế.
+  if (d.status === "FAILED") {
+    prog.textContent = "thất bại";
+    prog.className = "tag bad";
+  } else {
+    prog.textContent = (d.progress || 0) + "%";
+    prog.className = "tag " + (d.progress >= 100 ? "ok" : "acc");
+  }
+  // Không có brief thì không có gì để duyệt hay đọc — ẩn hai khung đó thay vì
+  // hiện ô nhập và hai nút bị khoá.
+  const hasBrief = d.status === "COMPLETED";
+  $("reviewCard").classList.toggle("hidden", !hasBrief);
+  $("briefCard").classList.toggle("hidden", !hasBrief && d.status !== "PROCESSING");
+
+  // Todo list — cập nhật theo thời gian thực trong lúc agent chạy (B2.1)
+  const list = $("dTodos");
+  clear(list);
+  const todos = d.todos || [];
+  if (!todos.length) list.appendChild(el("li", "muted small", "chưa có todo nào"));
+  todos.forEach(t => {
+    const li = el("li");
+    const cls = { done: "done", in_progress: "run", skipped: "skip" }[t.status] || "";
+    li.appendChild(el("div", "dot " + cls));
+    li.appendChild(el("span", null, t.task || t.content || ""));
+    if (t.note) {
+      const note = el("span", "muted small", "— " + t.note);
+      note.style.marginLeft = "4px";
+      li.appendChild(note);
+    }
+    list.appendChild(li);
+  });
+
+  // Nhật ký
+  const log = $("dLogs");
+  clear(log);
+  (d.logs || []).slice(-120).forEach(line => log.appendChild(el("div", null, line)));
+  if (!(d.logs || []).length) log.appendChild(el("div", null, "(chưa có log)"));
+  log.scrollTop = log.scrollHeight;
+}
+
+/* ===================================================================
+   Brief: tô đậm chỗ có vấn đề — phần cốt lõi của B3.4
+   =================================================================== */
+
+/** Một claim: tô ĐỎ nếu không có nguồn, VÀNG nếu được miễn trừ có chủ ý. */
+function claimNode(text, evidence, opts) {
+  const o = opts || {};
+  const sources = evidence || [];
+  const unsourced = sources.length === 0;
+  const exempt = unsourced && o.exemptIfEmpty;
+
+  const box = el("div", "claim" + (exempt ? " exempt" : (unsourced ? " unsourced" : "")));
+  box.appendChild(el("div", null, text));
+
+  if (o.sub) {
+    const sub = el("div", "small muted", o.sub);
+    sub.style.marginTop = "2px";
+    box.appendChild(sub);
+  }
+
+  const src = el("div", "src");
+  if (sources.length) {
+    src.textContent = "nguồn: " + sources.join(", ");
+  } else if (exempt) {
+    // Miễn trừ có chủ ý của B2.2: mục KẾT không nêu con số thì không đòi nguồn
+    src.textContent = "mục kết, không nêu số liệu — được miễn yêu cầu nguồn";
+  } else {
+    src.textContent = "THIẾU NGUỒN";
+  }
+  box.appendChild(src);
+  return box;
+}
+
+function section(title, count) {
+  const h = el("h3", null, title);
+  if (count !== undefined) {
+    const tag = el("span", "tag", count);
+    tag.style.marginLeft = "7px";
+    h.appendChild(tag);
+  }
+  h.style.marginTop = "18px";
+  return h;
+}
+
+function renderBrief() {
+  const body = $("briefBody");
+  clear(body);
+  $("briefRaw").textContent = "";
+
+  const b = state.brief;
+  if (!b) {
+    body.appendChild(el("div", "muted small",
+      state.detail && state.detail.status === "PROCESSING"
+        ? "Agent còn đang chạy, chưa có brief."
+        : "Chưa có brief cho yêu cầu này."));
+    $("bSchema").textContent = "—";
+    return;
+  }
+
+  $("bSchema").textContent = b.schema_version || "?";
+  $("briefRaw").textContent = JSON.stringify(b, null, 2);
+
+  const meta = b.metadata || {};
+  const val = meta.validation || {};
+
+  /* ---- Báo cáo kiểm chứng: đọc đúng hai tỉ lệ khác nhau ---- */
+  const vb = el("div", "banner " + (val.passed === false ? "bad" : "ok"));
+  vb.appendChild(el("b", null, val.passed === false
+    ? "Brief KHÔNG đạt kiểm chứng — không duyệt được. "
+    : "Brief đạt kiểm chứng bằng chứng. "));
+  vb.appendChild(el("span", null,
+    (val.sourced_claims || 0) + "/" + (val.total_claims || 0) + " claim có nguồn" +
+    " · G2 trước khi dọn " + fmtPct(val.coverage_before_pct) +
+    " · sau khi dọn " + fmtPct(val.coverage_after_pct) +
+    (val.removed_claims ? " · đã gỡ " + val.removed_claims + " claim bịa nguồn" : "") +
+    (val.exempted_claims ? " · miễn trừ " + val.exempted_claims : "")));
+  body.appendChild(vb);
+
+  // Miễn trừ là quyết định CÓ CHỦ Ý của validator, không phải vấn đề. Gộp
+  // chung thì một brief sạch hiện khung vàng "1 vấn đề" và người duyệt mất
+  // thời gian đi tìm lỗi không có.
+  const issueText = (issue) =>
+    (issue.claim_kind || "") + " · " + (issue.reason || "") +
+    (issue.target ? " — “" + issue.target + "”" : "");
+  const problems = (val.issues || []).filter(i => i.action !== "exempted");
+  const exempted = (val.issues || []).filter(i => i.action === "exempted");
+  if (problems.length) {
+    const box = el("div", "banner warn");
+    box.appendChild(el("b", null, "Validator đã xử lý " + problems.length + " claim: "));
+    const ul = el("ul");
+    ul.style.margin = "6px 0 0"; ul.style.paddingLeft = "20px";
+    problems.slice(0, 8).forEach(issue => {
+      ul.appendChild(el("li", "small", (issue.action || "") + " · " + issueText(issue)));
+    });
+    box.appendChild(ul);
+    body.appendChild(box);
+  }
+  if (exempted.length) {
+    const note = el("div", "small muted");
+    note.style.margin = "0 0 12px";
+    note.textContent = "Miễn yêu cầu nguồn có chủ ý: " +
+      exempted.map(issueText).join("; ");
+    body.appendChild(note);
+  }
+
+  /* ---- Góc viết & đối tượng ---- */
+  const head = el("div", "small");
+  const aud = b.audience || {};
+  head.appendChild(el("div", null, "Góc viết: " + (b.angle || "—")));
+  head.appendChild(el("div", "muted", "Đối tượng: " + (aud.persona || "—") +
+                                      " · intent: " + (aud.intent || "—")));
+  body.appendChild(head);
+
+  /* ---- Outline ---- */
+  body.appendChild(section("Outline", (b.outline || []).length + " mục"));
+  if (!(b.outline || []).length) {
+    body.appendChild(el("div", "muted small", "(trống)"));
+  }
+  // Mục nào được miễn nguồn thì HỎI VALIDATOR, không tự đoán theo vị trí.
+  // Bản đầu coi "mục cuối mà không có nguồn" là được miễn — nhưng validator
+  // chỉ miễn khi mục kết không nêu con số. Chụp màn hình thật cho thấy một mục
+  // bị gỡ vì thiếu nguồn vẫn hiện màu vàng "được miễn" (tìm ra 27/11/2026).
+  const exemptTargets = new Set(
+    (val.issues || [])
+      .filter(i => i.action === "exempted" && i.claim_kind === "outline_section")
+      .map(i => String(i.target || ""))
+  );
+  (b.outline || []).forEach((sec) => {
+    const node = claimNode(sec.h2, sec.evidence, {
+      sub: (sec.points || []).join(" · "),
+      exemptIfEmpty: exemptTargets.has(String(sec.h2)),
+    });
+    if ((sec.h3 || []).length) {
+      const h3 = el("div", "small muted", "H3: " + sec.h3.join(" | "));
+      h3.style.marginTop = "3px";
+      node.appendChild(h3);
+    }
+    body.appendChild(node);
+  });
+
+  /* ---- Pain point / desire / objection ---- */
+  const ai = b.audience_insights || {};
+  const insights = [
+    ["Pain point", b.pain_points || []],
+    ["Mong muốn (desire)", ai.desires || []],
+    ["Phản đối (objection)", ai.objections || []],
+  ];
+  const totalInsights = insights.reduce((n, [, arr]) => n + arr.length, 0);
+  body.appendChild(section("Insight người mua", totalInsights + " (tính cả 3 loại)"));
+  if (!totalInsights) body.appendChild(el("div", "muted small", "(trống)"));
+  insights.forEach(([label, arr]) => {
+    arr.forEach(item => {
+      body.appendChild(claimNode(item.text, item.evidence, {
+        sub: label + (item.weight !== undefined
+          ? " · weight " + Number(item.weight).toFixed(2) : ""),
+      }));
+    });
+  });
+
+  /* ---- Sản phẩm ---- */
+  body.appendChild(section("Sản phẩm", (b.products || []).length));
+  if (!(b.products || []).length) {
+    body.appendChild(el("div", "muted small",
+      "(trống — brief từ chế độ C chỉ có từ khoá thì thường không có sản phẩm)"));
+  }
+  (b.products || []).forEach(p => {
+    const facts = p.facts || {};
+    const keys = Object.keys(facts);
+    const node = claimNode(p.name, p.fact_sources, {
+      sub: keys.length
+        ? keys.map(k => k + ": " + facts[k]).join(" · ")
+        : "chưa đọc được fact nào",
+    });
+    if (!facts.price) {
+      const warn = el("div", "small", "thiếu giá — tiêu chí B1.4 đòi price + warranty");
+      warn.style.color = "var(--warn)";
+      node.appendChild(warn);
+    }
+    body.appendChild(node);
+  });
+
+  /* ---- Gaps: thứ Module 2 KHÔNG được viết như đã xác minh ---- */
+  const gaps = b.gaps || [];
+  body.appendChild(section("Gaps — chưa xác minh được", gaps.length));
+  if (!gaps.length) body.appendChild(el("div", "muted small", "(không có)"));
+  gaps.forEach(text => {
+    const isQuestion = text.indexOf("Câu hỏi bài viết cần trả lời") === 0;
+    const node = el("div", "gap" + (isQuestion ? " question" : ""), text);
+    body.appendChild(node);
+  });
+
+  /* ---- Chi phí bóc tách ---- */
+  const usage = meta.usage || {};
+  const budget = meta.budget || {};
+  body.appendChild(section("Chi phí & ngân sách"));
+  const table = el("table");
+  const rows = [
+    ["Chế độ LLM", (meta.llm || {}).llm_mode || "?"],
+    ["Số lượt gọi LLM", usage.llm_calls],
+    ["Token", (usage.total_tokens || 0).toLocaleString("vi-VN")],
+    ["Chi phí thật", fmtMoney(usage.cost_usd)],
+    ["Chi phí ước tính (mock)", fmtMoney(usage.projected_cost_usd)],
+    ["Nguồn đã dùng", (budget.sources_used || 0) + " / " + (budget.max_sources || "?")],
+    ["Số vòng bù bằng chứng", (budget.rounds_used || 0) + " / " + (budget.max_rounds || "?")],
+    ["Lý do dừng", budget.stop_reason || "—"],
+  ];
+  rows.forEach(([k, v]) => {
+    const tr = el("tr");
+    tr.appendChild(el("th", null, k));
+    tr.appendChild(el("td", null, v === undefined || v === null ? "—" : v));
+    table.appendChild(tr);
+  });
+  body.appendChild(table);
+
+  if (((meta.llm || {}).llm_mode) === "mock") {
+    const warn = el("div", "banner warn");
+    warn.style.marginTop = "14px";
+    warn.appendChild(el("b", null, "Brief này sinh ở chế độ mock. "));
+    warn.appendChild(el("span", null,
+      "Nội dung văn bản là dữ liệu giả lập có nhãn [MOCK]. Dùng được để tích " +
+      "hợp, KHÔNG dùng được để đánh giá chất lượng insight."));
+    body.appendChild(warn);
+  }
+}
+
+/* ===================================================================
+   Duyệt / từ chối
+   =================================================================== */
+
+async function loadReview(id) {
+  const box = $("reviewState");
+  const res = await api("/v1/research/" + encodeURIComponent(id) + "/brief/review");
+  clear(box);
+
+  if (!res.ok) {
+    // 409 = task chưa xong nên chưa có brief. Đúng thiết kế.
+    box.appendChild(el("span", null,
+      res.status === 409 ? "Chưa có brief để duyệt." : errText(res)));
+    setReviewEnabled(false);
+    $("rvHistory").textContent = "";
+    return;
+  }
+
+  const r = res.data;
+  const [cls, label] = REVIEW_LABEL[r.review_status] || ["", r.review_status];
+  box.appendChild(el("span", "tag " + cls, label));
+  if (r.reviewed_by) {
+    box.appendChild(el("span", null, " bởi " + r.reviewed_by +
+      (r.reviewed_at ? " lúc " + shortTime(r.reviewed_at) : "")));
+  }
+  if (r.review_comment) {
+    const c = el("div", "muted", "“" + r.review_comment + "”");
+    c.style.marginTop = "4px";
+    box.appendChild(c);
+  }
+
+  // Brief không đạt kiểm chứng thì KHÔNG duyệt được (quy tắc B3.2). Khoá nút
+  // ngay ở giao diện kèm lý do, thay vì để người dùng bấm rồi nhận 409.
+  const val = ((state.brief || {}).metadata || {}).validation || {};
+  const blocked = val.passed === false;
+  setReviewEnabled(true, blocked);
+  if (blocked) {
+    const why = el("div", "small", "Không duyệt được: brief còn claim thiếu nguồn " +
+      "(G2 " + fmtPct(val.coverage_after_pct) + "). Phải sửa rồi chạy lại — " +
+      "duyệt qua là phá cam kết G2 với Module 2.");
+    why.style.color = "var(--bad)";
+    why.style.marginTop = "6px";
+    box.appendChild(why);
+  }
+
+  const hist = await api("/v1/research/" + encodeURIComponent(id) + "/brief/history");
+  const hbox = $("rvHistory");
+  clear(hbox);
+  if (hist.ok && hist.data.length) {
+    hbox.appendChild(el("div", "muted", "Lịch sử duyệt:"));
+    hist.data.slice().reverse().forEach(h => {
+      const line = el("div");
+      line.style.borderTop = "1px dashed var(--line)";
+      line.style.padding = "4px 0";
+      line.appendChild(el("span", "mono", (h.from_status || "—") + " → " + h.to_status));
+      line.appendChild(el("span", "muted", "  " + (h.reviewer || "?") +
+        "  " + shortTime(h.created_at)));
+      if (h.comment) line.appendChild(el("div", "muted", "“" + h.comment + "”"));
+      hbox.appendChild(line);
+    });
+  }
+}
+
+function setReviewEnabled(on, approveBlocked) {
+  $("btnApprove").disabled = !on || !!approveBlocked;
+  $("btnReject").disabled = !on;
+  $("rvComment").disabled = !on;
+}
+
+async function doReview(action) {
+  if (state.busy || !state.selected) return;
+  const comment = $("rvComment").value.trim();
+
+  // Từ chối bắt buộc nêu lý do (B3.2 trả 422). Chặn ngay ở giao diện để người
+  // duyệt không mất một vòng gọi API chỉ để nhận lỗi.
+  if (action === "reject" && !comment) {
+    toast("Từ chối phải nêu lý do — không có lý do thì không ai sửa được gì.", "bad");
+    $("rvComment").focus();
+    return;
+  }
+
+  state.busy = true;
+  setReviewEnabled(false);
+  const res = await api(
+    "/v1/research/" + encodeURIComponent(state.selected) + "/brief/" + action,
+    {
+      method: "POST",
+      body: JSON.stringify({ comment: comment, reviewer: $("rvWho").value.trim() }),
+    }
+  );
+  state.busy = false;
+
+  if (!res.ok) {
+    toast(errText(res), "bad");
+    setReviewEnabled(true);
+    return;
+  }
+  toast(action === "approve"
+    ? "Đã duyệt — brief này giờ xuất hiện ở GET /v1/briefs?review_status=approved"
+    : "Đã từ chối.", "ok");
+  $("rvComment").value = "";
+  await loadTasks();
+  await loadDetail(state.selected, true);
+}
+
+/* ===================================================================
+   Webhook (B3.3)
+   =================================================================== */
+
+async function loadHooks(id) {
+  const box = $("dHooks");
+  const res = await api("/v1/webhooks/deliveries?request_id=" + encodeURIComponent(id));
+  clear(box);
+
+  if (!res.ok) { box.appendChild(el("div", null, errText(res))); return; }
+
+  const cfg = res.data.config || {};
+  const head = el("div", "row");
+  head.appendChild(el("span", "tag " + (cfg.enabled ? "ok" : ""),
+    "webhook: " + cfg.mode));
+  if (cfg.enabled) {
+    head.appendChild(el("span", "tag " + (cfg.signed ? "ok" : "bad"),
+      cfg.signed ? "có ký HMAC" : "KHÔNG ký"));
+    if (cfg.url_host) head.appendChild(el("span", "tag dark", cfg.url_host));
+  }
+  box.appendChild(head);
+
+  const items = res.data.deliveries || [];
+  if (!items.length) {
+    const note = el("div", "muted");
+    note.style.marginTop = "8px";
+    note.textContent = cfg.enabled
+      ? "Chưa gửi sự kiện nào cho yêu cầu này."
+      : "Webhook đang tắt — đặt WEBHOOK_URL để Module 2 không phải poll.";
+    box.appendChild(note);
+    return;
+  }
+
+  items.forEach(d => {
+    const line = el("div");
+    line.style.borderTop = "1px dashed var(--line)";
+    line.style.padding = "5px 0";
+    const label = d.skipped ? ["", "bỏ qua"] : (d.ok ? ["ok", "đã gửi"] : ["bad", "THẤT BẠI"]);
+    line.appendChild(el("span", "tag " + label[0], label[1]));
+    line.appendChild(el("span", "mono", "  " + d.event));
+    if (d.status_code) line.appendChild(el("span", "muted", "  HTTP " + d.status_code));
+    if (d.attempt_count > 1) {
+      line.appendChild(el("span", "muted", "  " + d.attempt_count + " lần thử"));
+    }
+    if (d.error) {
+      const err = el("div", "small muted", d.error);
+      err.style.marginTop = "2px";
+      line.appendChild(err);
+    }
+    box.appendChild(line);
+  });
+}
+
+/* ===================================================================
+   /health
+   =================================================================== */
+
+async function loadHealth() {
+  const res = await api("/health");
+  const box = $("healthBody");
+  clear(box);
+  if (!res.ok) {
+    box.appendChild(el("div", null, errText(res)));
+    return;
+  }
+  const h = res.data;
+  const rows = [
+    ["Phiên bản API", h.api_version + " (tiền tố " + h.api_prefix + ")"],
+    ["Định dạng brief", h.brief_schema],
+    ["Xác thực API key", h.auth_required ? "BẬT" : "tắt"],
+    ["Task theo trạng thái", fmtCounts(h.tasks)],
+    ["Brief theo trạng thái duyệt", fmtCounts(h.briefs_by_review_status)],
+    ["Webhook", (h.webhook || {}).mode +
+      ((h.webhook || {}).signed ? " · có ký" : " · KHÔNG ký")],
+    ["Webhook đã gửi", ((h.webhook_deliveries || {}).delivered || 0) + "/" +
+      ((h.webhook_deliveries || {}).total || 0)],
+    ["Lược đồ DB", "v" + ((h.storage || {}).schema_version || "?")],
+  ];
+  const table = el("table");
+  rows.forEach(([k, v]) => {
+    const tr = el("tr");
+    tr.appendChild(el("th", null, k));
+    tr.appendChild(el("td", null, v));
+    table.appendChild(tr);
+  });
+  box.appendChild(table);
+
+  if (h.auth_required && !API_KEY) {
+    const warn = el("div", "banner warn");
+    warn.style.marginTop = "12px";
+    warn.appendChild(el("b", null, "Server đang bật API_KEY. "));
+    warn.appendChild(el("span", null,
+      "Mở dashboard kèm khoá: /dashboard?key=KHOA_CUA_BAN"));
+    box.appendChild(warn);
+  }
+}
+
+/* ===================================================================
+   Khởi động
+   =================================================================== */
+
+$("btnApprove").onclick = () => doReview("approve");
+$("btnReject").onclick = () => doReview("reject");
+$("btnReload").onclick = refreshAll;
+$("btnRawToggle").onclick = () => {
+  const raw = $("briefRaw");
+  const hidden = raw.classList.toggle("hidden");
+  $("btnRawToggle").textContent = hidden ? "Xem JSON gốc" : "Ẩn JSON gốc";
+};
+
+// Mở thẳng một yêu cầu bằng /dashboard#<request_id> — để gửi link cho người
+// duyệt, và để chụp màn hình chi tiết khi kiểm giao diện tự động.
+function openFromHash() {
+  const id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+  if (id && id !== state.selected) selectTask(id);
+}
+window.addEventListener("hashchange", openFromHash);
+
+renderFilters();
+loadTasks().then(openFromHash);
+loadHealth();
+</script>
+</body>
+</html>

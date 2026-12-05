@@ -1,0 +1,937 @@
+{
+  "schema_version": "brief.v2",
+  "brief_id": "br_373c429d",
+  "research_id": "rq_sample_01",
+  "topic": "Hướng dẫn chọn mua ghế công thái học dưới 5 triệu: Giải pháp bền bỉ cho người ngồi làm việc cường độ cao",
+  "audience": {
+    "persona": "Dân văn phòng ngồi làm việc nhiều giờ mỗi ngày, đang gặp tình trạng đau mỏi lưng, có ngân sách giới hạn dưới 5 triệu đồng nhưng mong muốn tìm sản phẩm hỗ trợ cột sống tốt và dùng được lâu dài.",
+    "intent": "commercial investigation"
+  },
+  "pain_points": [
+    {
+      "text": "Người dùng gặp tình trạng đau mỏi lưng, ê ẩm hoặc tê nóng khi phải ngồi làm việc liên tục nhiều giờ mỗi ngày.",
+      "evidence": [
+        "review:2",
+        "review:3"
+      ],
+      "weight": 0.67
+    }
+  ],
+  "audience_insights": {
+    "summary": "Người mua ghế công thái học dưới 5 triệu chủ yếu là dân văn phòng ngồi làm việc cường độ cao, mong muốn tìm kiếm sản phẩm hỗ trợ cột sống tốt, có độ bền cao và giá cả hợp lý mà không phải đổi trả nhiều lần.",
+    "desires": [
+      {
+        "text": "Khách hàng có ngân sách giới hạn dưới 5 triệu đồng nhưng vẫn muốn sở hữu các dòng ghế có độ bền cao và tính năng điều chỉnh linh hoạt.",
+        "evidence": [
+          "review:2",
+          "review:4",
+          "review:5"
+        ],
+        "weight": 0.67,
+        "severity": 3,
+        "frequency": 3
+      },
+      {
+        "text": "Mong muốn tìm mua được chiếc ghế công thái học phù hợp ngay từ đầu để tránh lãng phí tiền bạc khi phải đổi trả nhiều lần.",
+        "evidence": [
+          "review:3"
+        ],
+        "weight": 0.55,
+        "severity": 4,
+        "frequency": 1
+      },
+      {
+        "text": "Người dùng cần ghế có tích hợp gác chân và khả năng ngả lưng thư giãn để đọc sách, nghỉ trưa hoặc thiền.",
+        "evidence": [
+          "review:5"
+        ],
+        "weight": 0.44,
+        "severity": 3,
+        "frequency": 1
+      }
+    ],
+    "objections": [
+      {
+        "text": "Lo ngại việc các cửa hàng bán hàng thiếu minh bạch, dùng chiêu trò nâng giá sản phẩm của mình và hạ thấp đối thủ cạnh tranh.",
+        "evidence": [
+          "review:2"
+        ],
+        "weight": 0.44,
+        "severity": 3,
+        "frequency": 1
+      }
+    ]
+  },
+  "products": [],
+  "angle": "Giải quyết bài toán tối ưu ngân sách bằng cách tập trung vào tính minh bạch thông tin, chính sách bảo hành và hướng dẫn lắp đặt thực tế - những khía cạnh mà các bài viết thị trường thường bỏ qua.",
+  "outline": [
+    {
+      "h2": "Tại sao dân văn phòng cần ghế công thái học ngay cả khi ngân sách dưới 5 triệu?",
+      "points": [
+        "Tình trạng đau mỏi lưng, ê ẩm hoặc tê nóng cơ thể khi ngồi làm việc liên tục nhiều giờ",
+        "Tác động của việc ngồi sai tư thế đối với hiệu suất làm việc hàng ngày"
+      ],
+      "evidence": [
+        "review:2",
+        "review:3"
+      ],
+      "h3": []
+    },
+    {
+      "h2": "Tiêu chí chọn ghế công thái học giá rẻ: Đủ tính năng và bền bỉ",
+      "points": [
+        "Sở hữu các tính năng điều chỉnh linh hoạt để hỗ trợ cột sống tốt nhất trong tầm giá",
+        "Lựa chọn ghế tích hợp thêm gác chân và khả năng ngả lưng để nghỉ trưa, đọc sách hoặc thư giãn",
+        "Độ bền của linh kiện là yếu tố then chốt để không phải thay mới sớm"
+      ],
+      "evidence": [
+        "review:2",
+        "review:4",
+        "review:5"
+      ],
+      "h3": []
+    },
+    {
+      "h2": "Cảnh giác trước các chiêu trò và rủi ro khi mua ghế phân khúc thấp",
+      "points": [
+        "Thực trạng các cửa hàng thiếu minh bạch, nâng giá sản phẩm hoặc hạ thấp đối thủ",
+        "Rủi ro lãng phí tiền bạc khi phải đổi trả nhiều lần do chọn sai sản phẩm ngay từ đầu"
+      ],
+      "evidence": [
+        "review:2",
+        "review:3"
+      ],
+      "h3": []
+    },
+    {
+      "h2": "Kiểm tra chính sách bảo hành và linh kiện thay thế - Điểm mấu chốt đối với ghế dưới 5 triệu",
+      "points": [
+        "Tầm quan trọng của việc hiểu rõ chính sách bảo hành đối với các linh kiện dễ hỏng như piston, lưới, bánh xe",
+        "Khả năng tìm kiếm linh kiện thay thế khi hết hạn bảo hành để tránh lãng phí"
+      ],
+      "evidence": [
+        "competitor_article:1",
+        "competitor_article:2",
+        "competitor_article:3"
+      ],
+      "h3": []
+    },
+    {
+      "h2": "Hướng dẫn tự lắp đặt và các lỗi thường gặp",
+      "points": [
+        "Cách tự lắp ráp ghế đúng chuẩn khi mua hàng online để đảm bảo độ bền",
+        "Nhận diện các lỗi lắp sai tư thế phổ biến gây hỏng hóc hoặc giảm tuổi thọ của ghế"
+      ],
+      "evidence": [
+        "competitor_article:1",
+        "competitor_article:2",
+        "competitor_article:3"
+      ],
+      "h3": []
+    }
+  ],
+  "formats": [
+    "blog",
+    "video_script"
+  ],
+  "eeat_requirements": [
+    "Cần bổ sung thêm trải nghiệm thực tế từ người dùng (user_experience) để gia tăng độ tin cậy cho bài viết.",
+    "Trình bày thông tin minh bạch về giá và chính sách bảo hành để giải tỏa lo ngại của người mua.",
+    "Lưu ý chưa có sản phẩm cụ thể được xác minh thông tin, cần tiếp tục nghiên cứu để liệt kê danh sách đề xuất."
+  ],
+  "gaps": [
+    "Chưa có nguồn trải nghiệm thực tế (user_experience) — thiếu chữ 'Experience' của E-E-A-T, cần người dùng bổ sung",
+    "Không đọc được nguồn https://www.reddit.com/r/OfficeChairs/comments/hcs13c/what_ergonomic_chairs_are_best_for_a_short?tl=vi: [Errno 11001] getaddrinfo failed",
+    "Hết ngân sách nguồn, chưa đọc được: https://www.reddit.com/r/OfficeChairs/comments/182vo1q/are_highend_ergonomic_chairs_really_worth_it?tl=vi",
+    "Chưa xác định được sản phẩm nào có thông tin xác minh",
+    "Chỉ có 1 pain point có nguồn, cần ít nhất 5",
+    "Chưa có trải nghiệm thực tế của người dùng (role=user_experience)",
+    "Câu hỏi bài viết cần trả lời: Những lỗi hỏng hóc hoặc điểm yếu nào thường xuất hiện sau 6 đến 12 tháng sử dụng thực tế?",
+    "Câu hỏi bài viết cần trả lời: Chính sách bảo hành thực tế gồm những gì và các chi phí phát sinh nếu phải thay thế linh kiện?",
+    "Câu hỏi bài viết cần trả lời: Ghế có phù hợp với chiều cao và cân nặng thực tế của người Việt Nam không?",
+    "Câu hỏi bài viết cần trả lời: Mức giá niêm yết hiện tại của các mẫu ghế công thái học dưới 5 triệu là bao nhiêu?"
+  ],
+  "lang": "vi",
+  "metadata": {
+    "request_id": "rq_sample_01",
+    "elapsed_s": 64.559,
+    "steps_executed": 59,
+    "evidence_count": 14,
+    "evidence_by_kind": {
+      "keyword": 1,
+      "search_result": 4,
+      "competitor_article": 3,
+      "review": 6
+    },
+    "pain_points": 1,
+    "products": 0,
+    "gaps": 10,
+    "todo_progress": {
+      "pending": 0,
+      "in_progress": 0,
+      "done": 16,
+      "skipped": 2
+    },
+    "validation_errors": 0,
+    "budget": {
+      "max_sources": 8,
+      "sources_used": 8,
+      "sources_remaining": 0,
+      "max_llm_cost_usd": 0.05,
+      "cost_used_usd": 0.0157137,
+      "cost_remaining_usd": 0.0342863,
+      "max_rounds": 3,
+      "rounds_used": 2,
+      "stop_reason": "budget_sources_exhausted",
+      "stop_reasons": [
+        "budget_sources_exhausted",
+        "no_progress"
+      ]
+    },
+    "usage": {
+      "label": "rq_sample_01",
+      "llm_calls": 7,
+      "prompt_tokens": 23763,
+      "completion_tokens": 3105,
+      "total_tokens": 26868,
+      "cost_usd": 0.0157137,
+      "projected_cost_usd": 0.0157137,
+      "llm_latency_s": 24.359,
+      "price_estimated": false,
+      "by_tier": {
+        "cheap": {
+          "calls": 6,
+          "tokens": 24126,
+          "cost_usd": 0.0120602,
+          "projected_cost_usd": 0.0120602
+        },
+        "strong": {
+          "calls": 1,
+          "tokens": 2742,
+          "cost_usd": 0.0036535,
+          "projected_cost_usd": 0.0036535
+        }
+      },
+      "by_agent": {
+        "plan": {
+          "calls": 1,
+          "tokens": 970,
+          "cost_usd": 0.001094,
+          "projected_cost_usd": 0.001094
+        },
+        "serp": {
+          "calls": 1,
+          "tokens": 6215,
+          "cost_usd": 0.0028787,
+          "projected_cost_usd": 0.0028787
+        },
+        "gap_filling": {
+          "calls": 2,
+          "tokens": 1735,
+          "cost_usd": 0.0013785,
+          "projected_cost_usd": 0.0013785
+        },
+        "pain_point": {
+          "calls": 2,
+          "tokens": 15206,
+          "cost_usd": 0.006709,
+          "projected_cost_usd": 0.006709
+        },
+        "synthesizer": {
+          "calls": 1,
+          "tokens": 2742,
+          "cost_usd": 0.0036535,
+          "projected_cost_usd": 0.0036535
+        }
+      }
+    },
+    "plan": {
+      "graph_version": "research_graph.v1",
+      "prompt_version": "planner.v1",
+      "planned_nodes": [
+        "plan",
+        "pain",
+        "serp",
+        "gap",
+        "synthesize",
+        "finalize"
+      ],
+      "skipped_nodes": {
+        "fact": "request không có URL nào để đọc"
+      },
+      "research_questions": [
+        {
+          "question": "Những lỗi hỏng hóc hoặc điểm yếu nào thường xuất hiện sau 6 đến 12 tháng sử dụng thực tế?",
+          "why": "Người mua lo nhất về độ bền thực tế và chất lượng linh kiện (như piston, lưới, bánh xe) trong tầm giá dưới 5 triệu.",
+          "evidence_needed": "review"
+        },
+        {
+          "question": "Chính sách bảo hành thực tế gồm những gì và các chi phí phát sinh nếu phải thay thế linh kiện?",
+          "why": "Tránh các chi phí ẩn và rủi ro khi sản phẩm gặp lỗi sau thời gian ngắn mua về.",
+          "evidence_needed": "product_page"
+        },
+        {
+          "question": "Ghế có phù hợp với chiều cao và cân nặng thực tế của người Việt Nam không?",
+          "why": "Trải nghiệm ngồi thực tế ảnh hưởng trực tiếp đến cột sống và sự thoải mái, điều bài quảng cáo ít khi đề cập.",
+          "evidence_needed": "user_experience"
+        },
+        {
+          "question": "Mức giá niêm yết hiện tại của các mẫu ghế công thái học dưới 5 triệu là bao nhiêu?",
+          "why": "Xác định chính xác khoảng giá và các chương trình ưu đãi đi kèm để người dùng ra quyết định.",
+          "evidence_needed": "product_page"
+        }
+      ],
+      "todo_ids": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ]
+    },
+    "serp": {
+      "prompt_version": "serp.v1",
+      "search": {
+        "provider": "tavily",
+        "queries": 1,
+        "cache_hits": 0,
+        "errors": 0,
+        "results": 4,
+        "cache_size": 1
+      },
+      "keywords_analysed": [
+        "ghế công thái học dưới 5 triệu"
+      ],
+      "user_provided_competitors": [],
+      "insights": [
+        {
+          "keyword": "ghế công thái học dưới 5 triệu",
+          "serp_intent": "commercial investigation",
+          "covered_topics": [
+            "Định nghĩa ghế công thái học (Ergonomic)",
+            "Phân khúc giá của ghế công thái học trên thị trường",
+            "Danh sách các mẫu ghế công thái học dưới 5 triệu tốt nhất",
+            "Lưu ý khi chọn mua ghế công thái học giá rẻ (chất liệu khung, vải lưới, piston, chân ghế, bánh xe)",
+            "Các tính năng tùy chỉnh của ghế (tay vịn, ngả lưng, nâng hạ chiều cao)"
+          ],
+          "content_gaps": [
+            "Chính sách bảo hành, đổi trả và linh kiện thay thế khi hỏng hóc đối với các dòng ghế công thái học dưới 5 triệu",
+            "Hướng dẫn tự lắp đặt và các lỗi thường gặp trong quá trình sử dụng ghế công thái học giá rẻ"
+          ],
+          "gap_details": [
+            {
+              "text": "Chính sách bảo hành, đổi trả và linh kiện thay thế khi hỏng hóc đối với các dòng ghế công thái học dưới 5 triệu",
+              "why": "Ghế giá rẻ dưới 5 triệu thường dễ gặp rủi ro về độ bền linh kiện (piston, lưới, bánh xe), người mua cần biết rõ chính sách bảo hành để tránh tốn kém chi phí sửa chữa.",
+              "evidence_ids": [
+                "competitor_article:1",
+                "competitor_article:2",
+                "competitor_article:3"
+              ]
+            },
+            {
+              "text": "Hướng dẫn tự lắp đặt và các lỗi thường gặp trong quá trình sử dụng ghế công thái học giá rẻ",
+              "why": "Hầu hết ghế mua online dưới 5 triệu đều do người dùng tự lắp ráp, việc thiếu hướng dẫn dễ dẫn đến lắp sai tư thế, làm giảm độ bền hoặc gây hỏng hóc các bộ phận.",
+              "evidence_ids": [
+                "competitor_article:1",
+                "competitor_article:2",
+                "competitor_article:3"
+              ]
+            }
+          ],
+          "suggested_angle": "Đánh giá chi tiết ghế công thái học dưới 5 triệu dựa trên độ bền linh kiện thực tế, chính sách bảo hành và hướng dẫn tự lắp đặt tại nhà để người mua tránh rủi ro khi chọn dòng giá rẻ.",
+          "evidence_ids": [
+            "competitor_article:1",
+            "competitor_article:2",
+            "competitor_article:3"
+          ],
+          "competitors_examined": 3
+        }
+      ]
+    },
+    "fact_collector": {
+      "engine_default": "auto",
+      "urls_processed": 2,
+      "httpx_pages": 1,
+      "openclaw_pages": 0,
+      "escalated_to_openclaw": 0,
+      "cache_hits": 0,
+      "errors": 1,
+      "blocked_by_robots": 0,
+      "cache_size": 15,
+      "fetch_policy": {
+        "respect_robots": true,
+        "delay_s": 1.5,
+        "on_error": "allow",
+        "domains_checked": 7,
+        "checks": 9,
+        "allowed": 9,
+        "blocked_by_robots": 0,
+        "robots_fetched": 6,
+        "robots_missing": 0,
+        "robots_unknown": 1,
+        "waits": 0,
+        "total_wait_s": 0.0
+      },
+      "text_only_sources": 1
+    },
+    "audience_insights": {
+      "prompt_version": "pain_point.v1",
+      "summary": "Người mua ghế công thái học dưới 5 triệu chủ yếu là dân văn phòng ngồi làm việc cường độ cao, mong muốn tìm kiếm sản phẩm hỗ trợ cột sống tốt, có độ bền cao và giá cả hợp lý mà không phải đổi trả nhiều lần.",
+      "desires": [
+        {
+          "text": "Khách hàng có ngân sách giới hạn dưới 5 triệu đồng nhưng vẫn muốn sở hữu các dòng ghế có độ bền cao và tính năng điều chỉnh linh hoạt.",
+          "evidence": [
+            "review:2",
+            "review:4",
+            "review:5"
+          ],
+          "severity": 3,
+          "frequency": 3,
+          "weight": 0.67
+        },
+        {
+          "text": "Mong muốn tìm mua được chiếc ghế công thái học phù hợp ngay từ đầu để tránh lãng phí tiền bạc khi phải đổi trả nhiều lần.",
+          "evidence": [
+            "review:3"
+          ],
+          "severity": 4,
+          "frequency": 1,
+          "weight": 0.55
+        },
+        {
+          "text": "Người dùng cần ghế có tích hợp gác chân và khả năng ngả lưng thư giãn để đọc sách, nghỉ trưa hoặc thiền.",
+          "evidence": [
+            "review:5"
+          ],
+          "severity": 3,
+          "frequency": 1,
+          "weight": 0.44
+        }
+      ],
+      "objections": [
+        {
+          "text": "Lo ngại việc các cửa hàng bán hàng thiếu minh bạch, dùng chiêu trò nâng giá sản phẩm của mình và hạ thấp đối thủ cạnh tranh.",
+          "evidence": [
+            "review:2"
+          ],
+          "severity": 3,
+          "frequency": 1,
+          "weight": 0.44
+        }
+      ],
+      "counts": {
+        "pain": 1,
+        "desire": 3,
+        "objection": 1
+      },
+      "rejected_no_evidence": [],
+      "note": "desire/objection để ở metadata vì brief.v1 chỉ có trường pain_points — cần bàn với nhóm Module 2 nếu muốn nâng brief.v2"
+    },
+    "gap_filling": {
+      "prompt_version": "gap_filling.v1",
+      "criteria": {
+        "min_pain_points": 5,
+        "min_reviews": 3,
+        "required_product_facts": [
+          "price",
+          "warranty"
+        ]
+      },
+      "rounds_used": 2,
+      "max_rounds": 3,
+      "stop_reason": "no_progress",
+      "queries_used": [
+        "ghế công thái học dưới 5 triệu tốt nhất site:reddit.com",
+        "review ghế công thái học dưới 5 triệu nhược điểm site:voz.vn",
+        "đánh giá thực tế ghế công thái học dưới 5 triệu sau khi dùng",
+        "ghế công thái học dưới 5 triệu hãng nào tốt site:voz.vn",
+        "tư vấn ghế ergonomic dưới 5 triệu nhược điểm site:reddit.com",
+        "trải nghiệm dùng ghế công thái học dưới 5 triệu sau 1 năm site:voz.vn"
+      ],
+      "sources_rejected_as_irrelevant": 0,
+      "rounds": [
+        {
+          "round": 1,
+          "audit": {
+            "sufficient": false,
+            "missing": [
+              "Chưa xác định được sản phẩm nào có thông tin xác minh",
+              "Chỉ có 0 pain point có nguồn, cần ít nhất 5",
+              "Chỉ có 0 nhận xét người mua, cần ít nhất 3",
+              "Chưa có trải nghiệm thực tế của người dùng (role=user_experience)"
+            ],
+            "products_missing_facts": {},
+            "pain_points": 0,
+            "reviews": 0,
+            "has_user_experience": false,
+            "has_competitor_analysis": true
+          },
+          "queries": [
+            "ghế công thái học dưới 5 triệu tốt nhất site:reddit.com",
+            "review ghế công thái học dưới 5 triệu nhược điểm site:voz.vn",
+            "đánh giá thực tế ghế công thái học dưới 5 triệu sau khi dùng"
+          ],
+          "new_sources": 4,
+          "action": "searched",
+          "progress": {
+            "before": [
+              0,
+              4,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              4,
+              0,
+              0
+            ],
+            "improved": true
+          }
+        },
+        {
+          "round": 2,
+          "audit": {
+            "sufficient": false,
+            "missing": [
+              "Chưa xác định được sản phẩm nào có thông tin xác minh",
+              "Chỉ có 1 pain point có nguồn, cần ít nhất 5",
+              "Chưa có trải nghiệm thực tế của người dùng (role=user_experience)"
+            ],
+            "products_missing_facts": {},
+            "pain_points": 1,
+            "reviews": 4,
+            "has_user_experience": false,
+            "has_competitor_analysis": true
+          },
+          "queries": [
+            "ghế công thái học dưới 5 triệu hãng nào tốt site:voz.vn",
+            "tư vấn ghế ergonomic dưới 5 triệu nhược điểm site:reddit.com",
+            "trải nghiệm dùng ghế công thái học dưới 5 triệu sau 1 năm site:voz.vn"
+          ],
+          "new_sources": 2,
+          "action": "stop_no_progress",
+          "progress": {
+            "before": [
+              1,
+              6,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              6,
+              0,
+              0
+            ],
+            "improved": false
+          }
+        }
+      ],
+      "final_audit": {
+        "sufficient": false,
+        "missing": [
+          "Chưa xác định được sản phẩm nào có thông tin xác minh",
+          "Chỉ có 1 pain point có nguồn, cần ít nhất 5",
+          "Chưa có trải nghiệm thực tế của người dùng (role=user_experience)"
+        ],
+        "products_missing_facts": {},
+        "pain_points": 1,
+        "reviews": 6,
+        "has_user_experience": false,
+        "has_competitor_analysis": true
+      }
+    },
+    "synthesis": {
+      "prompt_version": "synthesizer.v1",
+      "model_tier": "strong",
+      "topic": "Hướng dẫn chọn mua ghế công thái học dưới 5 triệu: Giải pháp bền bỉ cho người ngồi làm việc cường độ cao",
+      "audience": {
+        "persona": "Dân văn phòng ngồi làm việc nhiều giờ mỗi ngày, đang gặp tình trạng đau mỏi lưng, có ngân sách giới hạn dưới 5 triệu đồng nhưng mong muốn tìm sản phẩm hỗ trợ cột sống tốt và dùng được lâu dài.",
+        "intent": "commercial investigation"
+      },
+      "angle": "Giải quyết bài toán tối ưu ngân sách bằng cách tập trung vào tính minh bạch thông tin, chính sách bảo hành và hướng dẫn lắp đặt thực tế - những khía cạnh mà các bài viết thị trường thường bỏ qua.",
+      "outline": [
+        {
+          "h2": "Tại sao dân văn phòng cần ghế công thái học ngay cả khi ngân sách dưới 5 triệu?",
+          "h3": [],
+          "points": [
+            "Tình trạng đau mỏi lưng, ê ẩm hoặc tê nóng cơ thể khi ngồi làm việc liên tục nhiều giờ",
+            "Tác động của việc ngồi sai tư thế đối với hiệu suất làm việc hàng ngày"
+          ],
+          "evidence": [
+            "review:2",
+            "review:3"
+          ]
+        },
+        {
+          "h2": "Tiêu chí chọn ghế công thái học giá rẻ: Đủ tính năng và bền bỉ",
+          "h3": [],
+          "points": [
+            "Sở hữu các tính năng điều chỉnh linh hoạt để hỗ trợ cột sống tốt nhất trong tầm giá",
+            "Lựa chọn ghế tích hợp thêm gác chân và khả năng ngả lưng để nghỉ trưa, đọc sách hoặc thư giãn",
+            "Độ bền của linh kiện là yếu tố then chốt để không phải thay mới sớm"
+          ],
+          "evidence": [
+            "review:2",
+            "review:4",
+            "review:5"
+          ]
+        },
+        {
+          "h2": "Cảnh giác trước các chiêu trò và rủi ro khi mua ghế phân khúc thấp",
+          "h3": [],
+          "points": [
+            "Thực trạng các cửa hàng thiếu minh bạch, nâng giá sản phẩm hoặc hạ thấp đối thủ",
+            "Rủi ro lãng phí tiền bạc khi phải đổi trả nhiều lần do chọn sai sản phẩm ngay từ đầu"
+          ],
+          "evidence": [
+            "review:2",
+            "review:3"
+          ]
+        },
+        {
+          "h2": "Kiểm tra chính sách bảo hành và linh kiện thay thế - Điểm mấu chốt đối với ghế dưới 5 triệu",
+          "h3": [],
+          "points": [
+            "Tầm quan trọng của việc hiểu rõ chính sách bảo hành đối với các linh kiện dễ hỏng như piston, lưới, bánh xe",
+            "Khả năng tìm kiếm linh kiện thay thế khi hết hạn bảo hành để tránh lãng phí"
+          ],
+          "evidence": [
+            "competitor_article:1",
+            "competitor_article:2",
+            "competitor_article:3"
+          ]
+        },
+        {
+          "h2": "Hướng dẫn tự lắp đặt và các lỗi thường gặp",
+          "h3": [],
+          "points": [
+            "Cách tự lắp ráp ghế đúng chuẩn khi mua hàng online để đảm bảo độ bền",
+            "Nhận diện các lỗi lắp sai tư thế phổ biến gây hỏng hóc hoặc giảm tuổi thọ của ghế"
+          ],
+          "evidence": [
+            "competitor_article:1",
+            "competitor_article:2",
+            "competitor_article:3"
+          ]
+        }
+      ],
+      "eeat_requirements": [
+        "Cần bổ sung thêm trải nghiệm thực tế từ người dùng (user_experience) để gia tăng độ tin cậy cho bài viết.",
+        "Trình bày thông tin minh bạch về giá và chính sách bảo hành để giải tỏa lo ngại của người mua.",
+        "Lưu ý chưa có sản phẩm cụ thể được xác minh thông tin, cần tiếp tục nghiên cứu để liệt kê danh sách đề xuất."
+      ],
+      "sections_dropped": []
+    },
+    "graph": {
+      "version": "research_graph.v1",
+      "visited": [
+        "plan",
+        "pain",
+        "serp",
+        "gap",
+        "synthesize",
+        "finalize"
+      ],
+      "skipped": [
+        "fact"
+      ],
+      "stop_reason": "no_progress",
+      "checkpointer": "MemorySaver"
+    },
+    "pending_steps": {},
+    "pain_points_source": "Pain-point Analyst (gom cụm bằng LLM, xếp hạng theo severity + frequency)",
+    "outline_source": "Insight Synthesizer, LLM tier strong (synthesizer.v1)",
+    "validation": {
+      "validator_version": "validator.v1",
+      "passed": true,
+      "total_claims": 10,
+      "sourced_claims": 10,
+      "removed_claims": 0,
+      "exempted_claims": 0,
+      "coverage_before_pct": 100.0,
+      "coverage_after_pct": 100.0,
+      "evidence_ids": {
+        "checked": 21,
+        "invalid": 0,
+        "invalid_list": []
+      },
+      "product_facts": {
+        "checked": 0,
+        "absent_from_source": 0,
+        "far_from_product_name": 0,
+        "promo_block_not_a_price": 0,
+        "unverifiable": 0
+      },
+      "products_merged": 0,
+      "by_kind": {
+        "pain_point": {
+          "total": 1,
+          "sourced": 1,
+          "removed": 0,
+          "exempted": 0
+        },
+        "desire": {
+          "total": 3,
+          "sourced": 3,
+          "removed": 0,
+          "exempted": 0
+        },
+        "objection": {
+          "total": 1,
+          "sourced": 1,
+          "removed": 0,
+          "exempted": 0
+        },
+        "outline_section": {
+          "total": 5,
+          "sourced": 5,
+          "removed": 0,
+          "exempted": 0
+        }
+      },
+      "issues": [],
+      "issues_total": 0
+    },
+    "orchestrator": "langgraph",
+    "normalizer": {
+      "modes": [
+        "C"
+      ],
+      "mode_label": "C. Từ khoá",
+      "items_in": 1,
+      "items_out": 1,
+      "duplicates_removed": 0,
+      "files_parsed": 0,
+      "files_failed": 0,
+      "products_from_files": 0,
+      "reviews_from_files": 0,
+      "urls_from_files": 0,
+      "llm_calls": 0,
+      "extracted": [],
+      "warnings": []
+    },
+    "todos": [
+      {
+        "id": "t1",
+        "task": "Lập kế hoạch nghiên cứu",
+        "status": "done",
+        "note": "6 bước sẽ chạy"
+      },
+      {
+        "id": "t2",
+        "task": "Thu thập thông số sản phẩm từ các URL",
+        "status": "skipped",
+        "note": "request không có URL nào để đọc"
+      },
+      {
+        "id": "t3",
+        "task": "Gom cụm pain point, mong muốn và phản đối",
+        "status": "done",
+        "note": "0 pain point"
+      },
+      {
+        "id": "t4",
+        "task": "Phân tích đối thủ, tìm khoảng trống nội dung",
+        "status": "done",
+        "note": "2 khoảng trống nội dung"
+      },
+      {
+        "id": "t5",
+        "task": "Tự tìm thêm nguồn khi còn thiếu bằng chứng",
+        "status": "done",
+        "note": "no_progress"
+      },
+      {
+        "id": "t6",
+        "task": "Tổng hợp brief (LLM tier strong)",
+        "status": "done",
+        "note": "5 mục outline"
+      },
+      {
+        "id": "t7",
+        "task": "Kiểm chứng bằng chứng và xuất brief",
+        "status": "done",
+        "note": ""
+      },
+      {
+        "id": "t8",
+        "task": "Gom cụm pain point, mong muốn và phản đối từ review và trải nghiệm người dùng",
+        "status": "skipped",
+        "note": "chưa có nguồn nào có nội dung để phân tích (chưa cào được review?)"
+      },
+      {
+        "id": "t9",
+        "task": "Dự phòng: lấy pain point thô từ trải nghiệm và review",
+        "status": "done",
+        "note": "0 pain point thô"
+      },
+      {
+        "id": "t10",
+        "task": "Phân tích bài đối thủ đang xếp hạng, tìm khoảng trống nội dung",
+        "status": "done",
+        "note": "6.63s, $0.002879"
+      },
+      {
+        "id": "t11",
+        "task": "Đánh giá độ đủ bằng chứng, tự tìm thêm nguồn khi thiếu, dừng sớm khi đủ",
+        "status": "done",
+        "note": "43.02s, $0.008087"
+      },
+      {
+        "id": "t12",
+        "task": "Thu thập thông số, giá, bảo hành và review từ trang sản phẩm (OpenClaw + httpx)",
+        "status": "done",
+        "note": "14.86s, $0.000000"
+      },
+      {
+        "id": "t13",
+        "task": "Gom cụm pain point, mong muốn và phản đối từ review và trải nghiệm người dùng",
+        "status": "done",
+        "note": "2.14s, $0.003410"
+      },
+      {
+        "id": "t14",
+        "task": "Thu thập thông số, giá, bảo hành và review từ trang sản phẩm (OpenClaw + httpx)",
+        "status": "done",
+        "note": "6.53s, $0.000000"
+      },
+      {
+        "id": "t15",
+        "task": "Gom cụm pain point, mong muốn và phản đối từ review và trải nghiệm người dùng",
+        "status": "done",
+        "note": "2.23s, $0.003299"
+      },
+      {
+        "id": "t16",
+        "task": "Tổng hợp thành topic, audience, angle, outline (LLM tier strong)",
+        "status": "done",
+        "note": "9.29s, $0.003654"
+      },
+      {
+        "id": "t17",
+        "task": "Tổng hợp content brief (brief.v1)",
+        "status": "done",
+        "note": "br_373c429d"
+      },
+      {
+        "id": "t18",
+        "task": "Kiểm chứng bằng chứng toàn brief (B2.2)",
+        "status": "done",
+        "note": "G2 sau khi dọn: 100.0% (10 claim)"
+      }
+    ],
+    "todos_langchain": [
+      {
+        "content": "Lập kế hoạch nghiên cứu",
+        "status": "completed"
+      },
+      {
+        "content": "(bỏ qua) Thu thập thông số sản phẩm từ các URL — request không có URL nào để đọc",
+        "status": "completed"
+      },
+      {
+        "content": "Gom cụm pain point, mong muốn và phản đối",
+        "status": "completed"
+      },
+      {
+        "content": "Phân tích đối thủ, tìm khoảng trống nội dung",
+        "status": "completed"
+      },
+      {
+        "content": "Tự tìm thêm nguồn khi còn thiếu bằng chứng",
+        "status": "completed"
+      },
+      {
+        "content": "Tổng hợp brief (LLM tier strong)",
+        "status": "completed"
+      },
+      {
+        "content": "Kiểm chứng bằng chứng và xuất brief",
+        "status": "completed"
+      }
+    ],
+    "status": "COMPLETED",
+    "llm": {
+      "label": "rq_sample_01",
+      "llm_calls": 7,
+      "prompt_tokens": 23763,
+      "completion_tokens": 3105,
+      "total_tokens": 26868,
+      "cost_usd": 0.0157137,
+      "projected_cost_usd": 0.0157137,
+      "llm_latency_s": 24.359,
+      "price_estimated": false,
+      "by_tier": {
+        "cheap": {
+          "calls": 6,
+          "tokens": 24126,
+          "cost_usd": 0.0120602,
+          "projected_cost_usd": 0.0120602
+        },
+        "strong": {
+          "calls": 1,
+          "tokens": 2742,
+          "cost_usd": 0.0036535,
+          "projected_cost_usd": 0.0036535
+        }
+      },
+      "by_agent": {
+        "plan": {
+          "calls": 1,
+          "tokens": 970,
+          "cost_usd": 0.001094,
+          "projected_cost_usd": 0.001094
+        },
+        "serp": {
+          "calls": 1,
+          "tokens": 6215,
+          "cost_usd": 0.0028787,
+          "projected_cost_usd": 0.0028787
+        },
+        "gap_filling": {
+          "calls": 2,
+          "tokens": 1735,
+          "cost_usd": 0.0013785,
+          "projected_cost_usd": 0.0013785
+        },
+        "pain_point": {
+          "calls": 2,
+          "tokens": 15206,
+          "cost_usd": 0.006709,
+          "projected_cost_usd": 0.006709
+        },
+        "synthesizer": {
+          "calls": 1,
+          "tokens": 2742,
+          "cost_usd": 0.0036535,
+          "projected_cost_usd": 0.0036535
+        }
+      },
+      "llm_mode": "live",
+      "llm_provider": "gemini",
+      "model_cheap": "gemini-3.5-flash-lite",
+      "model_strong": "gemini-3-flash-preview"
+    },
+    "pending_steps_corrected": {
+      "at": "2026-11-27",
+      "previous": [
+        "B2.3",
+        "B3.1"
+      ],
+      "why": "Ban cu khai B2.3, B3.1 la chua lam du ca hai da xong truoc khi sinh brief. Chi sua truong nay; noi dung nghien cuu giu nguyen.",
+      "history": [
+        {
+          "at": "2026-11-27",
+          "previous": [
+            "B4.2"
+          ],
+          "why": "B4.2 da do do chinh xac insight; chi sua truong nay"
+        }
+      ]
+    }
+  }
+}

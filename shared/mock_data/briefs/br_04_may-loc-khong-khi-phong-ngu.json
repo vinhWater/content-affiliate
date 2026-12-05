@@ -1,0 +1,518 @@
+{
+  "schema_version": "brief.v2",
+  "brief_id": "br_b90a85ba",
+  "research_id": "rq_sample_04",
+  "topic": "Hướng dẫn chọn mua: máy lọc không khí cho phòng ngủ 20m2",
+  "audience": {
+    "persona": "Người tiêu dùng đang so sánh sản phẩm, ưu tiên thông tin có nguồn",
+    "intent": "commercial investigation"
+  },
+  "pain_points": [],
+  "audience_insights": {
+    "summary": "",
+    "desires": [],
+    "objections": []
+  },
+  "products": [],
+  "angle": "[MOCK] So sánh dựa trên trải nghiệm thật và tổng chi phí sở hữu",
+  "outline": [
+    {
+      "h2": "Điều các bài khác về \"máy lọc không khí cho phòng ngủ 20m2\" chưa nói",
+      "points": [
+        "[MOCK] Không bài nào nói về chi phí sửa chữa sau hết bảo hành",
+        "[MOCK] Thiếu trải nghiệm thực tế sau 6 tháng sử dụng"
+      ],
+      "evidence": [
+        "competitor_article:1",
+        "competitor_article:2",
+        "competitor_article:3"
+      ],
+      "h3": [
+        "Người mua cần biết tổng chi phí sở hữu, không chỉ giá mua",
+        "Các bài chỉ dựa trên thông số, không có người dùng thật"
+      ]
+    }
+  ],
+  "formats": [
+    "blog",
+    "video_script"
+  ],
+  "eeat_requirements": [
+    "first-hand experience notes",
+    "cite sources",
+    "affiliate disclosure"
+  ],
+  "gaps": [
+    "Chưa có nguồn trải nghiệm thực tế (user_experience) — thiếu chữ 'Experience' của E-E-A-T, cần người dùng bổ sung",
+    "Chưa xác định được sản phẩm nào có thông tin xác minh",
+    "Chỉ có 0 insight có nguồn (0 vấn đề, 0 mong muốn, 0 phản đối), cần ít nhất 5",
+    "Chỉ có 0 nhận xét người mua, cần ít nhất 3",
+    "Chưa có trải nghiệm thực tế của người dùng (role=user_experience)",
+    "Câu hỏi bài viết cần trả lời: [MOCK] giá trị mẫu cho 'question'",
+    "Đã loại mục outline thiếu nguồn: Lưu ý trước khi mua"
+  ],
+  "lang": "vi",
+  "metadata": {
+    "request_id": "rq_sample_04",
+    "elapsed_s": 0.069,
+    "steps_executed": 22,
+    "evidence_count": 8,
+    "evidence_by_kind": {
+      "keyword": 1,
+      "search_result": 4,
+      "competitor_article": 3
+    },
+    "pain_points": 0,
+    "products": 0,
+    "gaps": 7,
+    "todo_progress": {
+      "pending": 0,
+      "in_progress": 0,
+      "done": 10,
+      "skipped": 3
+    },
+    "validation_errors": 2,
+    "budget": {
+      "max_sources": 8,
+      "sources_used": 3,
+      "sources_remaining": 5,
+      "max_llm_cost_usd": 0.05,
+      "cost_used_usd": 0.0,
+      "cost_remaining_usd": 0.05,
+      "max_rounds": 3,
+      "rounds_used": 1,
+      "stop_reason": "no_new_source_found",
+      "stop_reasons": [
+        "no_new_source_found"
+      ]
+    },
+    "usage": {
+      "label": "rq_sample_04",
+      "llm_calls": 3,
+      "prompt_tokens": 3107,
+      "completion_tokens": 549,
+      "total_tokens": 3656,
+      "cost_usd": 0.0,
+      "projected_cost_usd": 0.0023046,
+      "llm_latency_s": 0.0,
+      "price_estimated": false,
+      "by_tier": {
+        "cheap": {
+          "calls": 3,
+          "tokens": 3656,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0023046
+        }
+      },
+      "by_agent": {
+        "plan": {
+          "calls": 1,
+          "tokens": 779,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0005043
+        },
+        "serp": {
+          "calls": 1,
+          "tokens": 1951,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0011309
+        },
+        "gap_filling": {
+          "calls": 1,
+          "tokens": 926,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0006694
+        }
+      }
+    },
+    "plan": {
+      "graph_version": "research_graph.v1",
+      "prompt_version": "planner.v1",
+      "planned_nodes": [
+        "plan",
+        "pain",
+        "serp",
+        "gap",
+        "synthesize",
+        "finalize"
+      ],
+      "skipped_nodes": {
+        "fact": "request không có URL nào để đọc"
+      },
+      "research_questions": [
+        {
+          "question": "[MOCK] giá trị mẫu cho 'question'",
+          "why": "[MOCK] giá trị mẫu cho 'why'",
+          "evidence_needed": "url:1"
+        },
+        {
+          "question": "[MOCK] giá trị mẫu cho 'question'",
+          "why": "[MOCK] giá trị mẫu cho 'why'",
+          "evidence_needed": "url:1"
+        }
+      ],
+      "todo_ids": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ]
+    },
+    "serp": {
+      "prompt_version": "serp.v1",
+      "search": {
+        "provider": "mock",
+        "queries": 1,
+        "cache_hits": 0,
+        "errors": 0,
+        "results": 4,
+        "cache_size": 1
+      },
+      "keywords_analysed": [
+        "máy lọc không khí cho phòng ngủ 20m2"
+      ],
+      "user_provided_competitors": [],
+      "insights": [
+        {
+          "keyword": "máy lọc không khí cho phòng ngủ 20m2",
+          "serp_intent": "commercial investigation",
+          "covered_topics": [
+            "[MOCK] Danh sách top sản phẩm theo tầm giá",
+            "[MOCK] So sánh thông số cơ bản"
+          ],
+          "content_gaps": [
+            "[MOCK] Không bài nào nói về chi phí sửa chữa sau hết bảo hành",
+            "[MOCK] Thiếu trải nghiệm thực tế sau 6 tháng sử dụng"
+          ],
+          "gap_details": [
+            {
+              "text": "[MOCK] Không bài nào nói về chi phí sửa chữa sau hết bảo hành",
+              "why": "Người mua cần biết tổng chi phí sở hữu, không chỉ giá mua",
+              "evidence_ids": [
+                "competitor_article:1",
+                "competitor_article:2",
+                "competitor_article:3"
+              ]
+            },
+            {
+              "text": "[MOCK] Thiếu trải nghiệm thực tế sau 6 tháng sử dụng",
+              "why": "Các bài chỉ dựa trên thông số, không có người dùng thật",
+              "evidence_ids": [
+                "competitor_article:1",
+                "competitor_article:2",
+                "competitor_article:3"
+              ]
+            }
+          ],
+          "suggested_angle": "[MOCK] So sánh dựa trên trải nghiệm thật và tổng chi phí sở hữu",
+          "evidence_ids": [
+            "competitor_article:1",
+            "competitor_article:2",
+            "competitor_article:3"
+          ],
+          "competitors_examined": 3
+        }
+      ]
+    },
+    "gap_filling": {
+      "prompt_version": "gap_filling.v1",
+      "criteria": {
+        "min_insights": 5,
+        "min_reviews": 3,
+        "required_product_facts": [
+          "price",
+          "warranty"
+        ]
+      },
+      "rounds_used": 1,
+      "max_rounds": 3,
+      "stop_reason": "no_new_source_found",
+      "queries_used": [
+        "máy lọc không khí cho phòng ngủ 20m2 review nhược điểm site:reddit.com",
+        "máy lọc không khí cho phòng ngủ 20m2 đánh giá sau 6 tháng sử dụng",
+        "máy lọc không khí cho phòng ngủ 20m2 có nên mua không site:voz.vn"
+      ],
+      "sources_rejected_as_irrelevant": 0,
+      "rounds": [
+        {
+          "round": 1,
+          "audit": {
+            "sufficient": false,
+            "missing": [
+              "Chưa xác định được sản phẩm nào có thông tin xác minh",
+              "Chỉ có 0 insight có nguồn (0 vấn đề, 0 mong muốn, 0 phản đối), cần ít nhất 5",
+              "Chỉ có 0 nhận xét người mua, cần ít nhất 3",
+              "Chưa có trải nghiệm thực tế của người dùng (role=user_experience)"
+            ],
+            "products_missing_facts": {},
+            "pain_points": 0,
+            "desires": 0,
+            "objections": 0,
+            "total_insights": 0,
+            "reviews": 0,
+            "has_user_experience": false,
+            "has_competitor_analysis": true
+          },
+          "queries": [
+            "máy lọc không khí cho phòng ngủ 20m2 review nhược điểm site:reddit.com",
+            "máy lọc không khí cho phòng ngủ 20m2 đánh giá sau 6 tháng sử dụng",
+            "máy lọc không khí cho phòng ngủ 20m2 có nên mua không site:voz.vn"
+          ],
+          "new_sources": 0,
+          "action": "searched"
+        }
+      ],
+      "final_audit": {
+        "sufficient": false,
+        "missing": [
+          "Chưa xác định được sản phẩm nào có thông tin xác minh",
+          "Chỉ có 0 insight có nguồn (0 vấn đề, 0 mong muốn, 0 phản đối), cần ít nhất 5",
+          "Chỉ có 0 nhận xét người mua, cần ít nhất 3",
+          "Chưa có trải nghiệm thực tế của người dùng (role=user_experience)"
+        ],
+        "products_missing_facts": {},
+        "pain_points": 0,
+        "desires": 0,
+        "objections": 0,
+        "total_insights": 0,
+        "reviews": 0,
+        "has_user_experience": false,
+        "has_competitor_analysis": true
+      }
+    },
+    "graph": {
+      "version": "research_graph.v1",
+      "visited": [
+        "plan",
+        "pain",
+        "serp",
+        "gap",
+        "finalize"
+      ],
+      "skipped": [
+        "fact",
+        "synthesize"
+      ],
+      "stop_reason": "no_new_source_found",
+      "checkpointer": "MemorySaver"
+    },
+    "pending_steps": {},
+    "pain_points_source": "dự phòng: trích nguyên văn từ nguồn, chưa gom cụm",
+    "outline_source": "dựng bằng quy tắc (Synthesizer không chạy được)",
+    "validation": {
+      "validator_version": "validator.v1",
+      "passed": true,
+      "total_claims": 2,
+      "sourced_claims": 1,
+      "removed_claims": 1,
+      "exempted_claims": 0,
+      "coverage_before_pct": 50.0,
+      "coverage_after_pct": 100.0,
+      "evidence_ids": {
+        "checked": 3,
+        "invalid": 0,
+        "invalid_list": []
+      },
+      "product_facts": {
+        "checked": 0,
+        "absent_from_source": 0,
+        "far_from_product_name": 0,
+        "promo_block_not_a_price": 0,
+        "unverifiable": 0
+      },
+      "products_merged": 0,
+      "by_kind": {
+        "outline_section": {
+          "total": 2,
+          "sourced": 1,
+          "removed": 1,
+          "exempted": 0
+        }
+      },
+      "issues": [
+        {
+          "claim_kind": "outline_section",
+          "target": "Lưu ý trước khi mua",
+          "reason": "mục outline không trích nguồn nào, Module 2 sẽ phải tự bịa nội dung",
+          "action": "removed"
+        }
+      ],
+      "issues_total": 1
+    },
+    "orchestrator": "langgraph",
+    "normalizer": {
+      "modes": [
+        "C"
+      ],
+      "mode_label": "C. Từ khoá",
+      "items_in": 1,
+      "items_out": 1,
+      "duplicates_removed": 0,
+      "files_parsed": 0,
+      "files_failed": 0,
+      "products_from_files": 0,
+      "reviews_from_files": 0,
+      "urls_from_files": 0,
+      "llm_calls": 0,
+      "extracted": [],
+      "warnings": []
+    },
+    "todos": [
+      {
+        "id": "t1",
+        "task": "Lập kế hoạch nghiên cứu",
+        "status": "done",
+        "note": "6 bước sẽ chạy"
+      },
+      {
+        "id": "t2",
+        "task": "Thu thập thông số sản phẩm từ các URL",
+        "status": "skipped",
+        "note": "request không có URL nào để đọc"
+      },
+      {
+        "id": "t3",
+        "task": "Gom cụm pain point, mong muốn và phản đối",
+        "status": "done",
+        "note": "0 pain point"
+      },
+      {
+        "id": "t4",
+        "task": "Phân tích đối thủ, tìm khoảng trống nội dung",
+        "status": "done",
+        "note": "2 khoảng trống nội dung"
+      },
+      {
+        "id": "t5",
+        "task": "Tự tìm thêm nguồn khi còn thiếu bằng chứng",
+        "status": "done",
+        "note": "no_new_source_found"
+      },
+      {
+        "id": "t6",
+        "task": "Tổng hợp brief (LLM tier strong)",
+        "status": "skipped",
+        "note": "không có pain point và cũng không có sản phẩm nào để tổng hợp"
+      },
+      {
+        "id": "t7",
+        "task": "Kiểm chứng bằng chứng và xuất brief",
+        "status": "done",
+        "note": ""
+      },
+      {
+        "id": "t8",
+        "task": "Gom cụm pain point, mong muốn và phản đối từ review và trải nghiệm người dùng",
+        "status": "skipped",
+        "note": "chưa có nguồn nào có nội dung để phân tích (chưa cào được review?)"
+      },
+      {
+        "id": "t9",
+        "task": "Dự phòng: lấy pain point thô từ trải nghiệm và review",
+        "status": "done",
+        "note": "0 pain point thô"
+      },
+      {
+        "id": "t10",
+        "task": "Phân tích bài đối thủ đang xếp hạng, tìm khoảng trống nội dung",
+        "status": "done",
+        "note": "0.04s, $0.000000"
+      },
+      {
+        "id": "t11",
+        "task": "Đánh giá độ đủ bằng chứng, tự tìm thêm nguồn khi thiếu, dừng sớm khi đủ",
+        "status": "done",
+        "note": "0.00s, $0.000000"
+      },
+      {
+        "id": "t12",
+        "task": "Tổng hợp content brief (brief.v1)",
+        "status": "done",
+        "note": "br_b90a85ba"
+      },
+      {
+        "id": "t13",
+        "task": "Kiểm chứng bằng chứng toàn brief (B2.2)",
+        "status": "done",
+        "note": "G2 sau khi dọn: 100.0% (2 claim)"
+      }
+    ],
+    "todos_langchain": [
+      {
+        "content": "Lập kế hoạch nghiên cứu",
+        "status": "completed"
+      },
+      {
+        "content": "(bỏ qua) Thu thập thông số sản phẩm từ các URL — request không có URL nào để đọc",
+        "status": "completed"
+      },
+      {
+        "content": "Gom cụm pain point, mong muốn và phản đối",
+        "status": "completed"
+      },
+      {
+        "content": "Phân tích đối thủ, tìm khoảng trống nội dung",
+        "status": "completed"
+      },
+      {
+        "content": "Tự tìm thêm nguồn khi còn thiếu bằng chứng",
+        "status": "completed"
+      },
+      {
+        "content": "(bỏ qua) Tổng hợp brief (LLM tier strong) — không có pain point và cũng không có sản phẩm nào để tổng hợp",
+        "status": "completed"
+      },
+      {
+        "content": "Kiểm chứng bằng chứng và xuất brief",
+        "status": "completed"
+      }
+    ],
+    "status": "COMPLETED",
+    "llm": {
+      "label": "rq_sample_04",
+      "llm_calls": 3,
+      "prompt_tokens": 3107,
+      "completion_tokens": 549,
+      "total_tokens": 3656,
+      "cost_usd": 0.0,
+      "projected_cost_usd": 0.0023046,
+      "llm_latency_s": 0.0,
+      "price_estimated": false,
+      "by_tier": {
+        "cheap": {
+          "calls": 3,
+          "tokens": 3656,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0023046
+        }
+      },
+      "by_agent": {
+        "plan": {
+          "calls": 1,
+          "tokens": 779,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0005043
+        },
+        "serp": {
+          "calls": 1,
+          "tokens": 1951,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0011309
+        },
+        "gap_filling": {
+          "calls": 1,
+          "tokens": 926,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0006694
+        }
+      },
+      "llm_mode": "mock",
+      "llm_provider": "gemini",
+      "model_cheap": "gemini-3.5-flash-lite",
+      "model_strong": "gemini-3-flash-preview"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_huong_dan": "Xem module_1/eval/dataset.md. Đổi trang_thai thành 'da_gan' khi điền xong.",
+  "trang_thai": "chua_gan",
+  "topic_id": "tai-nghe-chong-on",
+  "topic": "tai nghe chống ồn tầm giá 3 triệu",
+  "nguoi_gan_nhan": "",
+  "ngay_gan": "",
+  "nguon_nhan_xet": "Ví dụ: Shopee, trang sản phẩm X, chép tay ngày 27/11/2026",
+  "reviews": [
+    {
+      "id": 1,
+      "text": ""
+    },
+    {
+      "id": 2,
+      "text": ""
+    }
+  ],
+  "nhan": [
+    {
+      "id": "P1",
+      "loai": "pain",
+      "text": "",
+      "reviews": []
+    }
+  ]
+}

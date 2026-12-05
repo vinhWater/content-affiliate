@@ -1,0 +1,796 @@
+{
+  "schema_version": "brief.v2",
+  "brief_id": "br_bc78764c",
+  "research_id": "rq_sample_09",
+  "topic": "Đánh giá iPhone 16 128GB: Lựa chọn cân bằng hay nên nâng cấp lên dòng Pro?",
+  "audience": {
+    "persona": "Người dùng quan tâm đến việc mua sắm và so sánh giá cả, thường xuyên săn sale trên các sàn thương mại điện tử và phân vân giữa các phiên bản iPhone.",
+    "intent": "commercial investigation"
+  },
+  "pain_points": [],
+  "audience_insights": {
+    "summary": "Người dùng quan tâm đến việc mua sắm và so sánh giá cả, thời điểm mua các phiên bản iPhone như iPhone 16 Pro trên các sàn thương mại điện tử và diễn đàn.",
+    "desires": [
+      {
+        "text": "Mong muốn tìm kiếm mức giá tốt và săn sale khi mua iPhone 16 Pro.",
+        "evidence": [
+          "review:2"
+        ],
+        "weight": 0.33,
+        "severity": 2,
+        "frequency": 1
+      }
+    ],
+    "objections": [
+      {
+        "text": "Phân vân có nên mua iPhone 16 Pro thời điểm hiện tại hay chờ đợi dòng iPhone 17 ra mắt.",
+        "evidence": [
+          "review:2"
+        ],
+        "weight": 0.44,
+        "severity": 3,
+        "frequency": 1
+      },
+      {
+        "text": "Cân nhắc việc bỏ thêm tiền để nâng cấp hẳn lên phiên bản iPhone 16 Pro Max thay vì mua bản Pro.",
+        "evidence": [
+          "review:2"
+        ],
+        "weight": 0.44,
+        "severity": 3,
+        "frequency": 1
+      }
+    ]
+  },
+  "products": [
+    {
+      "name": "Điện thoại iPhone 16 128GB",
+      "affiliate_url": "https://www.thegioididong.com/dtdd/iphone-16",
+      "facts": {
+        "price": "24.490.000đ",
+        "weight": "Khối lượng 170g - Dày 7.8 mm -",
+        "material": "Khung nhôm & Mặt lưng kính cường lực",
+        "battery": "22 giờ",
+        "screen": "OLED",
+        "cpu": "Hãng không công bố",
+        "warranty": "12 tháng",
+        "brand": "Apple",
+        "Hệ điều hành": "iOS 18",
+        "Chip xử lý (CPU)": "Apple A18 6 nhân",
+        "Chip đồ họa (GPU)": "Apple GPU 5 nhân",
+        "RAM": "8 GB",
+        "Dung lượng lưu trữ": "128 GB",
+        "Dung lượng còn lại (khả dụng) khoảng": "113",
+        "Thẻ nhớ": "3",
+        "Danh bạ": "Không giới hạn",
+        "Độ phân giải camera sau": "Chính 48 MP & Phụ 12 MP",
+        "Đèn Flash camera sau": "Có",
+        "Độ phân giải camera trước": "12 MP",
+        "Độ phân giải màn hình": "Super Retina XDR (1179 x 2556 Pixels)",
+        "Màn hình rộng": "6.1\" - Tần số quét 60 Hz",
+        "Độ sáng tối đa": "2000 nits",
+        "Mặt kính cảm ứng": "Kính cường lực Ceramic Shield",
+        "Loại pin": "Li-Ion",
+        "Hỗ trợ sạc tối đa": "20 W",
+        "Sạc kèm theo máy": "Không",
+        "Bảo mật nâng cao": "Mở khoá khuôn mặt Face ID",
+        "Kháng nước, bụi": "IP68",
+        "Ghi âm": "Ghi âm mặc định",
+        "Mạng di động": "Hỗ trợ 5G",
+        "SIM": "1 Nano SIM & 1 eSIM",
+        "Bluetooth": "v5.3",
+        "Cổng kết nối/sạc": "Type-C",
+        "Kết nối khác": "NFC",
+        "Thiết kế": "Nguyên khối",
+        "Kích thước, khối lượng": "Khối lượng 170g - Dày 7.8 mm - Dài 147.6 mm - Ngang 71.6 mm",
+        "Thời điểm ra mắt": "09/2024"
+      },
+      "fact_sources": [
+        "product_page:1"
+      ]
+    }
+  ],
+  "angle": "Phân tích giá trị của iPhone 16 128GB dựa trên thông số kỹ thuật thực tế so với tâm lý chờ đợi iPhone 17 hoặc nâng cấp lên dòng Pro/Pro Max.",
+  "outline": [
+    {
+      "h2": "Thông số kỹ thuật của iPhone 16 128GB: Những điểm đáng chú ý",
+      "points": [
+        "Thiết kế khung nhôm, mặt lưng kính cường lực, khối lượng nhẹ 170g và dày 7.8 mm.",
+        "Màn hình công nghệ OLED cho chất lượng hiển thị sắc nét.",
+        "Trang bị chip Apple A18 6 nhân, GPU 5 nhân và RAM 8 GB chạy trên iOS 18.",
+        "Thời lượng pin hỗ trợ lên đến 22 giờ sử dụng."
+      ],
+      "evidence": [
+        "product_page:1"
+      ],
+      "h3": [
+        "Thiết kế và màn hình",
+        "Hiệu năng từ chip Apple A18"
+      ]
+    },
+    {
+      "h2": "Cân nhắc về mức giá và thời điểm mua sắm",
+      "points": [
+        "Giá niêm yết tham khảo ở mức 24.490.000đ.",
+        "Tâm lý săn sale: Người dùng có xu hướng tìm kiếm mức giá tốt nhất trên các sàn TMĐT.",
+        "Chính sách bảo hành chính hãng 12 tháng từ Apple."
+      ],
+      "evidence": [
+        "product_page:1",
+        "review:2"
+      ],
+      "h3": []
+    },
+    {
+      "h2": "Giải đáp phân vân: Mua iPhone 16, nâng cấp Pro Max hay đợi iPhone 17?",
+      "points": [
+        "Phân tích lo ngại của người dùng về việc nên mua iPhone 16 ngay hay đợi dòng iPhone 17 ra mắt.",
+        "Cân nhắc giá trị sử dụng khi bỏ thêm chi phí để nâng cấp thẳng lên phiên bản iPhone 16 Pro Max thay vì bản tiêu chuẩn hoặc Pro."
+      ],
+      "evidence": [
+        "review:2"
+      ],
+      "h3": []
+    }
+  ],
+  "formats": [
+    "blog",
+    "video_script"
+  ],
+  "eeat_requirements": [
+    "Cần bổ sung trải nghiệm thực tế (Experience) vì hiện tại dữ liệu chưa có đánh giá trực tiếp từ người dùng.",
+    "Trích dẫn chính xác thông số kỹ thuật từ [product_page:1] để đảm bảo tính chuyên gia (Expertise).",
+    "Làm rõ các nguồn tin từ diễn đàn và sàn TMĐT để tăng tính tin cậy (Trustworthiness) về xu hướng giá cả."
+  ],
+  "gaps": [
+    "Chưa có nguồn trải nghiệm thực tế (user_experience) — thiếu chữ 'Experience' của E-E-A-T, cần người dùng bổ sung",
+    "Chưa lấy được nhận xét người mua từ https://www.thegioididong.com/dtdd/iphone-16",
+    "Không đọc được nguồn https://www.reddit.com/r/iPhone16/comments/1i6ox7e/pros_and_cons?tl=vi: [Errno 11001] getaddrinfo failed",
+    "Chỉ có 0 pain point có nguồn, cần ít nhất 5",
+    "Chưa có trải nghiệm thực tế của người dùng (role=user_experience)",
+    "Chưa phân tích đối thủ nên chưa biết khoảng trống nội dung",
+    "Câu hỏi bài viết cần trả lời: Những lỗi hoặc nhược điểm thực tế nào người dùng đã gặp phải sau thời gian ngắn sử dụng sản phẩm này?",
+    "Câu hỏi bài viết cần trả lời: Chi phí bảo trì, phụ kiện thay thế hoặc các khoản phát sinh ẩn trong quá trình sử dụng sản phẩm là gì?",
+    "Câu hỏi bài viết cần trả lời: Điều kiện và thủ tục bảo hành thực tế của hãng hoặc nhà bán lẻ áp dụng cho sản phẩm này ra sao?",
+    "Câu hỏi bài viết cần trả lời: Sản phẩm này có điểm gì vượt trội hoặc thua kém so với các đối thủ cùng phân khúc trên thị trường?",
+    "Câu hỏi bài viết cần trả lời: Độ bền thực tế của các bộ phận chịu lực hoặc linh kiện chính trên sản phẩm kéo dài được bao lâu?"
+  ],
+  "lang": "vi",
+  "metadata": {
+    "request_id": "rq_sample_09",
+    "elapsed_s": 27.84,
+    "steps_executed": 42,
+    "evidence_count": 5,
+    "evidence_by_kind": {
+      "product_page": 1,
+      "review": 4
+    },
+    "pain_points": 0,
+    "products": 1,
+    "gaps": 11,
+    "todo_progress": {
+      "pending": 0,
+      "in_progress": 0,
+      "done": 14,
+      "skipped": 2
+    },
+    "validation_errors": 0,
+    "budget": {
+      "max_sources": 8,
+      "sources_used": 5,
+      "sources_remaining": 3,
+      "max_llm_cost_usd": 0.05,
+      "cost_used_usd": 0.0105335,
+      "cost_remaining_usd": 0.0394665,
+      "max_rounds": 3,
+      "rounds_used": 1,
+      "stop_reason": "no_progress",
+      "stop_reasons": [
+        "no_progress"
+      ]
+    },
+    "usage": {
+      "label": "rq_sample_09",
+      "llm_calls": 5,
+      "prompt_tokens": 9614,
+      "completion_tokens": 2793,
+      "total_tokens": 12407,
+      "cost_usd": 0.0105335,
+      "projected_cost_usd": 0.0105335,
+      "llm_latency_s": 16.059,
+      "price_estimated": false,
+      "by_tier": {
+        "cheap": {
+          "calls": 4,
+          "tokens": 10156,
+          "cost_usd": 0.007603,
+          "projected_cost_usd": 0.007603
+        },
+        "strong": {
+          "calls": 1,
+          "tokens": 2251,
+          "cost_usd": 0.0029305,
+          "projected_cost_usd": 0.0029305
+        }
+      },
+      "by_agent": {
+        "plan": {
+          "calls": 1,
+          "tokens": 1032,
+          "cost_usd": 0.0012644,
+          "projected_cost_usd": 0.0012644
+        },
+        "fact_collector": {
+          "calls": 1,
+          "tokens": 5957,
+          "cost_usd": 0.0043501,
+          "projected_cost_usd": 0.0043501
+        },
+        "gap_filling": {
+          "calls": 1,
+          "tokens": 870,
+          "cost_usd": 0.0007164,
+          "projected_cost_usd": 0.0007164
+        },
+        "pain_point": {
+          "calls": 1,
+          "tokens": 2297,
+          "cost_usd": 0.0012721,
+          "projected_cost_usd": 0.0012721
+        },
+        "synthesizer": {
+          "calls": 1,
+          "tokens": 2251,
+          "cost_usd": 0.0029305,
+          "projected_cost_usd": 0.0029305
+        }
+      }
+    },
+    "plan": {
+      "graph_version": "research_graph.v1",
+      "prompt_version": "planner.v1",
+      "planned_nodes": [
+        "plan",
+        "fact",
+        "pain",
+        "gap",
+        "synthesize",
+        "finalize"
+      ],
+      "skipped_nodes": {
+        "serp": "request không có từ khoá hay bài đối thủ"
+      },
+      "research_questions": [
+        {
+          "question": "Những lỗi hoặc nhược điểm thực tế nào người dùng đã gặp phải sau thời gian ngắn sử dụng sản phẩm này?",
+          "why": "Bù đắp thiếu sót về trải nghiệm thật và nhận xét người mua, giúp phát hiện điểm yếu mà trang sản phẩm không nhắc tới.",
+          "evidence_needed": "review"
+        },
+        {
+          "question": "Chi phí bảo trì, phụ kiện thay thế hoặc các khoản phát sinh ẩn trong quá trình sử dụng sản phẩm là gì?",
+          "why": "Giúp người mua lường trước tổng chi phí sở hữu thực tế ngoài giá mua ban đầu.",
+          "evidence_needed": "user_experience"
+        },
+        {
+          "question": "Điều kiện và thủ tục bảo hành thực tế của hãng hoặc nhà bán lẻ áp dụng cho sản phẩm này ra sao?",
+          "why": "Đảm bảo quyền lợi cho người mua khi sản phẩm gặp sự cố kỹ thuật.",
+          "evidence_needed": "product_page"
+        },
+        {
+          "question": "Sản phẩm này có điểm gì vượt trội hoặc thua kém so với các đối thủ cùng phân khúc trên thị trường?",
+          "why": "Bù đắp việc thiếu từ khóa phân tích đối thủ, giúp người mua có góc nhìn so sánh khách quan.",
+          "evidence_needed": "competitor_article"
+        },
+        {
+          "question": "Độ bền thực tế của các bộ phận chịu lực hoặc linh kiện chính trên sản phẩm kéo dài được bao lâu?",
+          "why": "Giải quyết lo lắng lớn nhất của người mua về chất lượng và tuổi thọ sản phẩm.",
+          "evidence_needed": "review"
+        }
+      ],
+      "todo_ids": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ]
+    },
+    "fact_collector": {
+      "engine_default": "auto",
+      "urls_processed": 4,
+      "httpx_pages": 3,
+      "openclaw_pages": 0,
+      "escalated_to_openclaw": 0,
+      "cache_hits": 0,
+      "errors": 1,
+      "blocked_by_robots": 0,
+      "cache_size": 8,
+      "fetch_policy": {
+        "respect_robots": true,
+        "delay_s": 1.5,
+        "on_error": "allow",
+        "domains_checked": 11,
+        "checks": 14,
+        "allowed": 14,
+        "blocked_by_robots": 0,
+        "robots_fetched": 9,
+        "robots_missing": 0,
+        "robots_unknown": 2,
+        "waits": 0,
+        "total_wait_s": 0.0
+      },
+      "text_only_sources": 3
+    },
+    "audience_insights": {
+      "prompt_version": "pain_point.v1",
+      "summary": "Người dùng quan tâm đến việc mua sắm và so sánh giá cả, thời điểm mua các phiên bản iPhone như iPhone 16 Pro trên các sàn thương mại điện tử và diễn đàn.",
+      "desires": [
+        {
+          "text": "Mong muốn tìm kiếm mức giá tốt và săn sale khi mua iPhone 16 Pro.",
+          "evidence": [
+            "review:2"
+          ],
+          "severity": 2,
+          "frequency": 1,
+          "weight": 0.33
+        }
+      ],
+      "objections": [
+        {
+          "text": "Phân vân có nên mua iPhone 16 Pro thời điểm hiện tại hay chờ đợi dòng iPhone 17 ra mắt.",
+          "evidence": [
+            "review:2"
+          ],
+          "severity": 3,
+          "frequency": 1,
+          "weight": 0.44
+        },
+        {
+          "text": "Cân nhắc việc bỏ thêm tiền để nâng cấp hẳn lên phiên bản iPhone 16 Pro Max thay vì mua bản Pro.",
+          "evidence": [
+            "review:2"
+          ],
+          "severity": 3,
+          "frequency": 1,
+          "weight": 0.44
+        }
+      ],
+      "counts": {
+        "pain": 0,
+        "desire": 1,
+        "objection": 2
+      },
+      "rejected_no_evidence": [],
+      "note": "desire/objection để ở metadata vì brief.v1 chỉ có trường pain_points — cần bàn với nhóm Module 2 nếu muốn nâng brief.v2"
+    },
+    "gap_filling": {
+      "prompt_version": "gap_filling.v1",
+      "criteria": {
+        "min_pain_points": 5,
+        "min_reviews": 3,
+        "required_product_facts": [
+          "price",
+          "warranty"
+        ]
+      },
+      "rounds_used": 1,
+      "max_rounds": 3,
+      "stop_reason": "no_progress",
+      "queries_used": [
+        "iPhone 16 128GB nhược điểm lỗi site:reddit.com",
+        "đánh giá thực tế iPhone 16 128GB sau một thời gian sử dụng site:voz.vn",
+        "so sánh iPhone 16 128GB với các đối thủ trong tầm giá"
+      ],
+      "sources_rejected_as_irrelevant": 0,
+      "rounds": [
+        {
+          "round": 1,
+          "audit": {
+            "sufficient": false,
+            "missing": [
+              "Chỉ có 0 pain point có nguồn, cần ít nhất 5",
+              "Chỉ có 0 nhận xét người mua, cần ít nhất 3",
+              "Chưa có trải nghiệm thực tế của người dùng (role=user_experience)",
+              "Chưa phân tích đối thủ nên chưa biết khoảng trống nội dung"
+            ],
+            "products_missing_facts": {},
+            "pain_points": 0,
+            "reviews": 0,
+            "has_user_experience": false,
+            "has_competitor_analysis": false
+          },
+          "queries": [
+            "iPhone 16 128GB nhược điểm lỗi site:reddit.com",
+            "đánh giá thực tế iPhone 16 128GB sau một thời gian sử dụng site:voz.vn",
+            "so sánh iPhone 16 128GB với các đối thủ trong tầm giá"
+          ],
+          "new_sources": 4,
+          "action": "stop_no_progress",
+          "progress": {
+            "before": [
+              0,
+              4,
+              1,
+              2
+            ],
+            "after": [
+              0,
+              4,
+              1,
+              2
+            ],
+            "improved": false
+          }
+        }
+      ],
+      "final_audit": {
+        "sufficient": false,
+        "missing": [
+          "Chỉ có 0 pain point có nguồn, cần ít nhất 5",
+          "Chưa có trải nghiệm thực tế của người dùng (role=user_experience)",
+          "Chưa phân tích đối thủ nên chưa biết khoảng trống nội dung"
+        ],
+        "products_missing_facts": {},
+        "pain_points": 0,
+        "reviews": 4,
+        "has_user_experience": false,
+        "has_competitor_analysis": false
+      }
+    },
+    "synthesis": {
+      "prompt_version": "synthesizer.v1",
+      "model_tier": "strong",
+      "topic": "Đánh giá iPhone 16 128GB: Lựa chọn cân bằng hay nên nâng cấp lên dòng Pro?",
+      "audience": {
+        "persona": "Người dùng quan tâm đến việc mua sắm và so sánh giá cả, thường xuyên săn sale trên các sàn thương mại điện tử và phân vân giữa các phiên bản iPhone.",
+        "intent": "commercial investigation"
+      },
+      "angle": "Phân tích giá trị của iPhone 16 128GB dựa trên thông số kỹ thuật thực tế so với tâm lý chờ đợi iPhone 17 hoặc nâng cấp lên dòng Pro/Pro Max.",
+      "outline": [
+        {
+          "h2": "Thông số kỹ thuật của iPhone 16 128GB: Những điểm đáng chú ý",
+          "h3": [
+            "Thiết kế và màn hình",
+            "Hiệu năng từ chip Apple A18"
+          ],
+          "points": [
+            "Thiết kế khung nhôm, mặt lưng kính cường lực, khối lượng nhẹ 170g và dày 7.8 mm.",
+            "Màn hình công nghệ OLED cho chất lượng hiển thị sắc nét.",
+            "Trang bị chip Apple A18 6 nhân, GPU 5 nhân và RAM 8 GB chạy trên iOS 18.",
+            "Thời lượng pin hỗ trợ lên đến 22 giờ sử dụng."
+          ],
+          "evidence": [
+            "product_page:1"
+          ]
+        },
+        {
+          "h2": "Cân nhắc về mức giá và thời điểm mua sắm",
+          "h3": [],
+          "points": [
+            "Giá niêm yết tham khảo ở mức 24.490.000đ.",
+            "Tâm lý săn sale: Người dùng có xu hướng tìm kiếm mức giá tốt nhất trên các sàn TMĐT.",
+            "Chính sách bảo hành chính hãng 12 tháng từ Apple."
+          ],
+          "evidence": [
+            "product_page:1",
+            "review:2"
+          ]
+        },
+        {
+          "h2": "Giải đáp phân vân: Mua iPhone 16, nâng cấp Pro Max hay đợi iPhone 17?",
+          "h3": [],
+          "points": [
+            "Phân tích lo ngại của người dùng về việc nên mua iPhone 16 ngay hay đợi dòng iPhone 17 ra mắt.",
+            "Cân nhắc giá trị sử dụng khi bỏ thêm chi phí để nâng cấp thẳng lên phiên bản iPhone 16 Pro Max thay vì bản tiêu chuẩn hoặc Pro."
+          ],
+          "evidence": [
+            "review:2"
+          ]
+        }
+      ],
+      "eeat_requirements": [
+        "Cần bổ sung trải nghiệm thực tế (Experience) vì hiện tại dữ liệu chưa có đánh giá trực tiếp từ người dùng.",
+        "Trích dẫn chính xác thông số kỹ thuật từ [product_page:1] để đảm bảo tính chuyên gia (Expertise).",
+        "Làm rõ các nguồn tin từ diễn đàn và sàn TMĐT để tăng tính tin cậy (Trustworthiness) về xu hướng giá cả."
+      ],
+      "sections_dropped": []
+    },
+    "graph": {
+      "version": "research_graph.v1",
+      "visited": [
+        "plan",
+        "fact",
+        "pain",
+        "gap",
+        "synthesize",
+        "finalize"
+      ],
+      "skipped": [
+        "serp"
+      ],
+      "stop_reason": "no_progress",
+      "checkpointer": "MemorySaver"
+    },
+    "pending_steps": {},
+    "pain_points_source": "Pain-point Analyst (gom cụm bằng LLM, xếp hạng theo severity + frequency)",
+    "outline_source": "Insight Synthesizer, LLM tier strong (synthesizer.v1)",
+    "validation": {
+      "validator_version": "validator.v1",
+      "passed": true,
+      "total_claims": 7,
+      "sourced_claims": 7,
+      "removed_claims": 0,
+      "exempted_claims": 0,
+      "coverage_before_pct": 100.0,
+      "coverage_after_pct": 100.0,
+      "evidence_ids": {
+        "checked": 8,
+        "invalid": 0,
+        "invalid_list": []
+      },
+      "product_facts": {
+        "checked": 37,
+        "absent_from_source": 0,
+        "far_from_product_name": 0,
+        "promo_block_not_a_price": 0,
+        "unverifiable": 2
+      },
+      "products_merged": 0,
+      "by_kind": {
+        "desire": {
+          "total": 1,
+          "sourced": 1,
+          "removed": 0,
+          "exempted": 0
+        },
+        "objection": {
+          "total": 2,
+          "sourced": 2,
+          "removed": 0,
+          "exempted": 0
+        },
+        "product": {
+          "total": 1,
+          "sourced": 1,
+          "removed": 0,
+          "exempted": 0
+        },
+        "outline_section": {
+          "total": 3,
+          "sourced": 3,
+          "removed": 0,
+          "exempted": 0
+        }
+      },
+      "issues": [],
+      "issues_total": 0
+    },
+    "orchestrator": "langgraph",
+    "normalizer": {
+      "modes": [
+        "A"
+      ],
+      "mode_label": "A. URL",
+      "items_in": 1,
+      "items_out": 1,
+      "duplicates_removed": 0,
+      "files_parsed": 0,
+      "files_failed": 0,
+      "products_from_files": 0,
+      "reviews_from_files": 0,
+      "urls_from_files": 0,
+      "llm_calls": 0,
+      "extracted": [],
+      "warnings": []
+    },
+    "todos": [
+      {
+        "id": "t1",
+        "task": "Lập kế hoạch nghiên cứu",
+        "status": "done",
+        "note": "6 bước sẽ chạy"
+      },
+      {
+        "id": "t2",
+        "task": "Thu thập thông số sản phẩm từ các URL",
+        "status": "done",
+        "note": "1 sản phẩm"
+      },
+      {
+        "id": "t3",
+        "task": "Gom cụm pain point, mong muốn và phản đối",
+        "status": "done",
+        "note": "0 pain point"
+      },
+      {
+        "id": "t4",
+        "task": "Phân tích đối thủ, tìm khoảng trống nội dung",
+        "status": "skipped",
+        "note": "request không có từ khoá hay bài đối thủ"
+      },
+      {
+        "id": "t5",
+        "task": "Tự tìm thêm nguồn khi còn thiếu bằng chứng",
+        "status": "done",
+        "note": "no_progress"
+      },
+      {
+        "id": "t6",
+        "task": "Tổng hợp brief (LLM tier strong)",
+        "status": "done",
+        "note": "3 mục outline"
+      },
+      {
+        "id": "t7",
+        "task": "Kiểm chứng bằng chứng và xuất brief",
+        "status": "done",
+        "note": ""
+      },
+      {
+        "id": "t8",
+        "task": "Thu thập thông số, giá, bảo hành và review từ trang sản phẩm (OpenClaw + httpx)",
+        "status": "done",
+        "note": "3.63s, $0.004350"
+      },
+      {
+        "id": "t9",
+        "task": "Gom cụm pain point, mong muốn và phản đối từ review và trải nghiệm người dùng",
+        "status": "skipped",
+        "note": "chưa có nguồn nào có nội dung để phân tích (chưa cào được review?)"
+      },
+      {
+        "id": "t10",
+        "task": "Dự phòng: lấy pain point thô từ trải nghiệm và review",
+        "status": "done",
+        "note": "0 pain point thô"
+      },
+      {
+        "id": "t11",
+        "task": "Đánh giá độ đủ bằng chứng, tự tìm thêm nguồn khi thiếu, dừng sớm khi đủ",
+        "status": "done",
+        "note": "14.52s, $0.001988"
+      },
+      {
+        "id": "t12",
+        "task": "Thu thập thông số, giá, bảo hành và review từ trang sản phẩm (OpenClaw + httpx)",
+        "status": "done",
+        "note": "8.58s, $0.000000"
+      },
+      {
+        "id": "t13",
+        "task": "Gom cụm pain point, mong muốn và phản đối từ review và trải nghiệm người dùng",
+        "status": "done",
+        "note": "1.90s, $0.001272"
+      },
+      {
+        "id": "t14",
+        "task": "Tổng hợp thành topic, audience, angle, outline (LLM tier strong)",
+        "status": "done",
+        "note": "7.32s, $0.002930"
+      },
+      {
+        "id": "t15",
+        "task": "Tổng hợp content brief (brief.v1)",
+        "status": "done",
+        "note": "br_bc78764c"
+      },
+      {
+        "id": "t16",
+        "task": "Kiểm chứng bằng chứng toàn brief (B2.2)",
+        "status": "done",
+        "note": "G2 sau khi dọn: 100.0% (7 claim)"
+      }
+    ],
+    "todos_langchain": [
+      {
+        "content": "Lập kế hoạch nghiên cứu",
+        "status": "completed"
+      },
+      {
+        "content": "Thu thập thông số sản phẩm từ các URL",
+        "status": "completed"
+      },
+      {
+        "content": "Gom cụm pain point, mong muốn và phản đối",
+        "status": "completed"
+      },
+      {
+        "content": "(bỏ qua) Phân tích đối thủ, tìm khoảng trống nội dung — request không có từ khoá hay bài đối thủ",
+        "status": "completed"
+      },
+      {
+        "content": "Tự tìm thêm nguồn khi còn thiếu bằng chứng",
+        "status": "completed"
+      },
+      {
+        "content": "Tổng hợp brief (LLM tier strong)",
+        "status": "completed"
+      },
+      {
+        "content": "Kiểm chứng bằng chứng và xuất brief",
+        "status": "completed"
+      }
+    ],
+    "status": "COMPLETED",
+    "llm": {
+      "label": "rq_sample_09",
+      "llm_calls": 5,
+      "prompt_tokens": 9614,
+      "completion_tokens": 2793,
+      "total_tokens": 12407,
+      "cost_usd": 0.0105335,
+      "projected_cost_usd": 0.0105335,
+      "llm_latency_s": 16.059,
+      "price_estimated": false,
+      "by_tier": {
+        "cheap": {
+          "calls": 4,
+          "tokens": 10156,
+          "cost_usd": 0.007603,
+          "projected_cost_usd": 0.007603
+        },
+        "strong": {
+          "calls": 1,
+          "tokens": 2251,
+          "cost_usd": 0.0029305,
+          "projected_cost_usd": 0.0029305
+        }
+      },
+      "by_agent": {
+        "plan": {
+          "calls": 1,
+          "tokens": 1032,
+          "cost_usd": 0.0012644,
+          "projected_cost_usd": 0.0012644
+        },
+        "fact_collector": {
+          "calls": 1,
+          "tokens": 5957,
+          "cost_usd": 0.0043501,
+          "projected_cost_usd": 0.0043501
+        },
+        "gap_filling": {
+          "calls": 1,
+          "tokens": 870,
+          "cost_usd": 0.0007164,
+          "projected_cost_usd": 0.0007164
+        },
+        "pain_point": {
+          "calls": 1,
+          "tokens": 2297,
+          "cost_usd": 0.0012721,
+          "projected_cost_usd": 0.0012721
+        },
+        "synthesizer": {
+          "calls": 1,
+          "tokens": 2251,
+          "cost_usd": 0.0029305,
+          "projected_cost_usd": 0.0029305
+        }
+      },
+      "llm_mode": "live",
+      "llm_provider": "gemini",
+      "model_cheap": "gemini-3.5-flash-lite",
+      "model_strong": "gemini-3-flash-preview"
+    },
+    "pending_steps_corrected": {
+      "at": "2026-11-27",
+      "previous": [
+        "B2.3",
+        "B3.1"
+      ],
+      "why": "Ban cu khai B2.3, B3.1 la chua lam du ca hai da xong truoc khi sinh brief. Chi sua truong nay; noi dung nghien cuu giu nguyen.",
+      "history": [
+        {
+          "at": "2026-11-27",
+          "previous": [
+            "B4.2"
+          ],
+          "why": "B4.2 da do do chinh xac insight; chi sua truong nay"
+        }
+      ]
+    }
+  }
+}

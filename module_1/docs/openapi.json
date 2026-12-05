@@ -1,0 +1,2477 @@
+{
+  "components": {
+    "schemas": {
+      "Audience": {
+        "properties": {
+          "intent": {
+            "default": "commercial investigation",
+            "title": "Intent",
+            "type": "string"
+          },
+          "persona": {
+            "title": "Persona",
+            "type": "string"
+          }
+        },
+        "required": [
+          "persona"
+        ],
+        "title": "Audience",
+        "type": "object"
+      },
+      "AudienceInsight": {
+        "description": "Một mong muốn (desire) hoặc lý do chần chừ (objection) của người mua.\n\nThêm ở brief.v2. Cùng cấu trúc với `PainPoint` nhưng giữ thêm `severity` và\n`frequency` để Module 2 biết insight này đến từ bao nhiêu nguồn.",
+        "properties": {
+          "evidence": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "frequency": {
+            "default": 1,
+            "description": "Số nguồn nhắc tới insight này",
+            "title": "Frequency",
+            "type": "integer"
+          },
+          "severity": {
+            "default": 3,
+            "description": "Mức độ 1-5",
+            "title": "Severity",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "weight": {
+            "default": 0.5,
+            "title": "Weight",
+            "type": "number"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "AudienceInsight",
+        "type": "object"
+      },
+      "AudienceInsights": {
+        "description": "Chân dung người mua rút ra từ các nguồn — thêm ở brief.v2.",
+        "properties": {
+          "desires": {
+            "items": {
+              "$ref": "#/components/schemas/AudienceInsight"
+            },
+            "title": "Desires",
+            "type": "array"
+          },
+          "objections": {
+            "items": {
+              "$ref": "#/components/schemas/AudienceInsight"
+            },
+            "title": "Objections",
+            "type": "array"
+          },
+          "summary": {
+            "default": "",
+            "description": "Một câu tóm tắt chân dung người mua",
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "title": "AudienceInsights",
+        "type": "object"
+      },
+      "BriefSummary": {
+        "description": "Một dòng trong danh sách brief — dùng cho dashboard B3.4 và cho Module 2.",
+        "properties": {
+          "brief_id": {
+            "title": "Brief Id",
+            "type": "string"
+          },
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "g2_coverage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "G2 Coverage"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "review_comment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Comment"
+          },
+          "review_status": {
+            "title": "Review Status",
+            "type": "string"
+          },
+          "reviewed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed At"
+          },
+          "reviewed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed By"
+          },
+          "schema_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schema Version"
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          }
+        },
+        "required": [
+          "brief_id",
+          "request_id",
+          "review_status"
+        ],
+        "title": "BriefSummary",
+        "type": "object"
+      },
+      "BudgetConfig": {
+        "properties": {
+          "max_llm_cost_usd": {
+            "default": 0.5,
+            "title": "Max Llm Cost Usd",
+            "type": "number"
+          },
+          "max_sources": {
+            "default": 15,
+            "title": "Max Sources",
+            "type": "integer"
+          }
+        },
+        "title": "BudgetConfig",
+        "type": "object"
+      },
+      "ContentBrief": {
+        "properties": {
+          "angle": {
+            "default": "comparison + buying guide",
+            "title": "Angle",
+            "type": "string"
+          },
+          "audience": {
+            "$ref": "#/components/schemas/Audience"
+          },
+          "audience_insights": {
+            "$ref": "#/components/schemas/AudienceInsights",
+            "description": "Desire và objection đã gom cụm — thêm ở brief.v2"
+          },
+          "brief_id": {
+            "title": "Brief Id",
+            "type": "string"
+          },
+          "eeat_requirements": {
+            "default": [
+              "first-hand experience notes",
+              "cite sources",
+              "affiliate disclosure"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Eeat Requirements",
+            "type": "array"
+          },
+          "formats": {
+            "default": [
+              "blog",
+              "video_script"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Formats",
+            "type": "array"
+          },
+          "gaps": {
+            "description": "Unresolved questions or missing facts",
+            "items": {
+              "type": "string"
+            },
+            "title": "Gaps",
+            "type": "array"
+          },
+          "lang": {
+            "default": "vi",
+            "title": "Lang",
+            "type": "string"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "description": "Token usage, cost, latency, budget, validation",
+            "title": "Metadata",
+            "type": "object"
+          },
+          "outline": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/OutlineSection"
+            },
+            "title": "Outline",
+            "type": "array"
+          },
+          "pain_points": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PainPoint"
+            },
+            "title": "Pain Points",
+            "type": "array"
+          },
+          "products": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ProductItem"
+            },
+            "title": "Products",
+            "type": "array"
+          },
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "schema_version": {
+            "default": "brief.v2",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "topic": {
+            "title": "Topic",
+            "type": "string"
+          }
+        },
+        "required": [
+          "brief_id",
+          "research_id",
+          "topic",
+          "audience"
+        ],
+        "title": "ContentBrief",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "InputItem": {
+        "properties": {
+          "content": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "competitor_article | product_page | user_experience | user_text | review | user_file | search_term",
+            "title": "Role"
+          },
+          "type": {
+            "description": "url | text | keyword | file",
+            "title": "Type",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "InputItem",
+        "type": "object"
+      },
+      "OutlineSection": {
+        "properties": {
+          "evidence": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "h2": {
+            "title": "H2",
+            "type": "string"
+          },
+          "h3": {
+            "description": "Mục con, thêm ở brief.v2",
+            "items": {
+              "type": "string"
+            },
+            "title": "H3",
+            "type": "array"
+          },
+          "points": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Points",
+            "type": "array"
+          }
+        },
+        "required": [
+          "h2"
+        ],
+        "title": "OutlineSection",
+        "type": "object"
+      },
+      "PainPoint": {
+        "description": "Một vấn đề người dùng đang gặp, đã gom cụm từ nhiều nguồn.",
+        "properties": {
+          "evidence": {
+            "description": "Id nguồn tra được trong EvidenceRegistry, ví dụ review:3, user_experience:1",
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "weight": {
+            "default": 0.8,
+            "description": "Độ quan trọng trong [0,1] = f(severity, frequency, có trải nghiệm thật)",
+            "title": "Weight",
+            "type": "number"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "PainPoint",
+        "type": "object"
+      },
+      "ProductItem": {
+        "properties": {
+          "affiliate_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "",
+            "title": "Affiliate Url"
+          },
+          "fact_sources": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Fact Sources",
+            "type": "array"
+          },
+          "facts": {
+            "additionalProperties": true,
+            "description": "price, warranty, key specs",
+            "title": "Facts",
+            "type": "object"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "ProductItem",
+        "type": "object"
+      },
+      "ResearchRequest": {
+        "properties": {
+          "allow_web_research": {
+            "default": true,
+            "title": "Allow Web Research",
+            "type": "boolean"
+          },
+          "budget": {
+            "$ref": "#/components/schemas/BudgetConfig"
+          },
+          "goal": {
+            "default": "affiliate buying guide",
+            "title": "Goal",
+            "type": "string"
+          },
+          "inputs": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/InputItem"
+            },
+            "title": "Inputs",
+            "type": "array"
+          },
+          "lang": {
+            "default": "vi",
+            "title": "Lang",
+            "type": "string"
+          },
+          "notes": {
+            "additionalProperties": true,
+            "description": "Kết quả chuẩn hoá đầu vào: chế độ, số liệu, thông tin rút từ văn bản",
+            "title": "Notes",
+            "type": "object"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "schema_version": {
+            "default": "research_request.v1",
+            "title": "Schema Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "title": "ResearchRequest",
+        "type": "object"
+      },
+      "ReviewAction": {
+        "description": "Thân request khi duyệt hoặc từ chối một brief.",
+        "properties": {
+          "comment": {
+            "default": "",
+            "description": "Lý do. BẮT BUỘC khi từ chối — từ chối không nói vì sao thì không ai sửa được gì.",
+            "maxLength": 2000,
+            "title": "Comment",
+            "type": "string"
+          },
+          "reviewer": {
+            "default": "",
+            "description": "Ai duyệt. Để trống thì ghi 'unknown'.",
+            "maxLength": 120,
+            "title": "Reviewer",
+            "type": "string"
+          }
+        },
+        "title": "ReviewAction",
+        "type": "object"
+      },
+      "ReviewHistoryEntry": {
+        "properties": {
+          "comment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "from_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Status"
+          },
+          "reviewer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewer"
+          },
+          "to_status": {
+            "title": "To Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "to_status",
+          "created_at"
+        ],
+        "title": "ReviewHistoryEntry",
+        "type": "object"
+      },
+      "ReviewState": {
+        "description": "Trạng thái duyệt hiện hành của một brief.",
+        "properties": {
+          "brief_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brief Id"
+          },
+          "from_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Trạng thái trước khi đổi, chỉ có trong phản hồi của approve/reject",
+            "title": "From Status"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "review_comment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Comment"
+          },
+          "review_status": {
+            "title": "Review Status",
+            "type": "string"
+          },
+          "reviewed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed At"
+          },
+          "reviewed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed By"
+          }
+        },
+        "required": [
+          "request_id",
+          "review_status"
+        ],
+        "title": "ReviewState",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Dịch vụ AI Researcher: trích xuất thông tin sản phẩm có nguồn, gom cụm pain point và sinh Content Brief cho Module 2.\n\n**Định dạng đầu ra: `brief.v2`** (tương thích ngược với `brief.v1`).\nThêm so với v1: `audience_insights` gồm `desires[]` và `objections[]`, và `outline[].h3`. Mọi trường của v1 giữ nguyên.\n\n**Phiên bản đường dẫn: `/v1`.** Mọi endpoint nghiệp vụ nằm dưới `/v1` (ví dụ `POST /v1/research`). Đường dẫn cũ không có tiền tố — `POST /research` — VẪN CHẠY để không phá client đang tích hợp, nhưng không còn xuất hiện trong spec này và sẽ bỏ ở v2. Client mới hãy dùng `/v1`.\n\nTrạng thái task: `PROCESSING` → `COMPLETED` hoặc `FAILED`. Task thất bại luôn kết thúc ở `FAILED` kèm `error`, không bao giờ treo ở `PROCESSING`.\n\n**Webhook (B3.3).** Thay vì poll, đăng ký `WEBHOOK_URL` để nhận 4 sự kiện: `research.completed`, `research.failed`, `brief.approved`, `brief.rejected`. Gói tin được ký HMAC-SHA256 trên `timestamp.body`, chữ ký ở header `X-Module1-Signature`, dấu thời gian ở `X-Module1-Timestamp`. Xác minh bằng `module_1.services.webhook.verify_signature`. Gửi lại tối đa 3 lần với backoff luỹ thừa; mỗi lần thử giữ nguyên `X-Module1-Event-Id` để bên nhận khử trùng lặp.\n\nXác thực: nếu server đặt biến môi trường `API_KEY` thì mọi endpoint trừ `/health` đòi header `X-API-Key`.",
+    "title": "Module 1: Research Insight Service API",
+    "version": "1.2.0",
+    "x-module": "module_1_research_insight",
+    "x-webhooks": {
+      "events": [
+        "research.completed",
+        "research.failed",
+        "brief.approved",
+        "brief.rejected"
+      ],
+      "idempotency_key": "X-Module1-Event-Id",
+      "payload_version": "webhook.v1",
+      "retry": {
+        "backoff": "luỹ thừa 2 có jitter, trần 30 giây",
+        "max_attempts": 3,
+        "no_retry_on": [
+          "4xx khác — bên nhận đã từ chối gói tin"
+        ],
+        "retry_on": [
+          "lỗi mạng",
+          "408",
+          "425",
+          "429",
+          "5xx"
+        ]
+      },
+      "signature": {
+        "algorithm": "HMAC-SHA256",
+        "format": "sha256=<hex>",
+        "header": "X-Module1-Signature",
+        "signed_content": "<X-Module1-Timestamp>.<raw_request_body>"
+      }
+    }
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "description": "Không đòi API key — để công cụ giám sát gọi được.",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health check"
+      }
+    },
+    "/v1/briefs": {
+      "get": {
+        "operationId": "list_briefs_v1_briefs_get",
+        "parameters": [
+          {
+            "description": "Lọc theo trạng thái duyệt: pending_review, approved, rejected",
+            "in": "query",
+            "name": "review_status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Lọc theo trạng thái duyệt: pending_review, approved, rejected",
+              "title": "Review Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BriefSummary"
+                  },
+                  "title": "Response List Briefs V1 Briefs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Danh sách brief — Module 2 gọi với review_status=approved",
+        "tags": [
+          "Duyệt brief (human-in-the-loop)"
+        ]
+      }
+    },
+    "/v1/briefs/stats": {
+      "get": {
+        "operationId": "review_stats_v1_briefs_stats_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Review Stats V1 Briefs Stats Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Đếm brief theo trạng thái duyệt",
+        "tags": [
+          "Duyệt brief (human-in-the-loop)"
+        ]
+      }
+    },
+    "/v1/research": {
+      "get": {
+        "description": "Một dòng cho mỗi yêu cầu, đã gộp sẵn thông tin brief (chủ đề, chi phí, G2,\ntrạng thái duyệt) bằng một câu LEFT JOIN.\n\nVì sao gộp sẵn thay vì để dashboard tự gọi: dashboard hiển thị 50 dòng, mỗi\ndòng cần chủ đề và chi phí. Không gộp thì nó phải gọi thêm 50 lượt\n`GET /v1/research/{id}/brief` và mỗi lượt tải về cả brief 20–60 KB chỉ để\nlấy một con số.\n\n`TaskRepository.list_tasks()` đã có từ B3.1 nhưng tới B3.4 vẫn KHÔNG có\nendpoint nào gọi nó — code chết. Giờ nó được dùng thật.",
+        "operationId": "list_research_v1_research_get",
+        "parameters": [
+          {
+            "description": "Lọc theo trạng thái: PROCESSING, COMPLETED, FAILED",
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Lọc theo trạng thái: PROCESSING, COMPLETED, FAILED",
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Danh sách yêu cầu nghiên cứu (cho dashboard B3.4)",
+        "tags": [
+          "Nghiên cứu"
+        ]
+      },
+      "post": {
+        "description": "Nhận yêu cầu rồi chạy ở nền. Trả về ngay `request_id` để poll trạng thái.\n\n`request_id` trùng với một task đang chạy sẽ bị từ chối (409) thay vì đè mất\nbản ghi cũ.\n\nNhận đủ 5 chế độ đầu vào: `url`, `text`, `keyword`, `file` (gửi NỘI DUNG\nCSV/JSON trong `content`, hoặc đường dẫn nằm trong `API_FILE_ROOTS`), và\nkết hợp. Request được chuẩn hoá (đọc file, khử trùng lặp URL, xếp trọng\nsố nguồn) trước khi chạy.",
+        "operationId": "create_research_v1_research_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "A_url": {
+                  "summary": "A. URL trang sản phẩm",
+                  "value": {
+                    "budget": {
+                      "max_llm_cost_usd": 0.05,
+                      "max_sources": 8
+                    },
+                    "inputs": [
+                      {
+                        "role": "product_page",
+                        "type": "url",
+                        "url": "https://www.thegioididong.com/dtdd/iphone-16"
+                      }
+                    ],
+                    "request_id": "demo_a_1"
+                  }
+                },
+                "B_van_ban": {
+                  "summary": "B. Văn bản trải nghiệm người dùng",
+                  "value": {
+                    "budget": {
+                      "max_llm_cost_usd": 0.05,
+                      "max_sources": 8
+                    },
+                    "inputs": [
+                      {
+                        "content": "Mình làm văn phòng, ngồi 8 tiếng mỗi ngày. Mua ghế 3 triệu được 3 tháng thì đệm xẹp hẳn, ngồi lâu mỏi lưng dưới. Tay vịn lỏng. Muốn đổi sang loại có đỡ thắt lưng chỉnh được, ngân sách dưới 5 triệu.",
+                        "role": "user_experience",
+                        "type": "text"
+                      }
+                    ],
+                    "request_id": "demo_b_1"
+                  }
+                },
+                "C_tu_khoa": {
+                  "summary": "C. Từ khoá (nhanh nhất)",
+                  "value": {
+                    "budget": {
+                      "max_llm_cost_usd": 0.05,
+                      "max_sources": 8
+                    },
+                    "inputs": [
+                      {
+                        "type": "keyword",
+                        "value": "robot hút bụi dưới 10 triệu"
+                      }
+                    ],
+                    "request_id": "demo_c_1"
+                  }
+                },
+                "D_file": {
+                  "summary": "D. File CSV mẫu",
+                  "value": {
+                    "budget": {
+                      "max_llm_cost_usd": 0.05,
+                      "max_sources": 8
+                    },
+                    "inputs": [
+                      {
+                        "type": "file",
+                        "value": "shared/mock_data/input_file_sample.csv"
+                      }
+                    ],
+                    "request_id": "demo_d_1"
+                  }
+                },
+                "E_ket_hop": {
+                  "summary": "E. Kết hợp URL + trải nghiệm + từ khoá",
+                  "value": {
+                    "budget": {
+                      "max_llm_cost_usd": 0.05,
+                      "max_sources": 10
+                    },
+                    "inputs": [
+                      {
+                        "role": "product_page",
+                        "type": "url",
+                        "url": "https://www.thegioididong.com/dtdd/iphone-16"
+                      },
+                      {
+                        "content": "Điện thoại cũ dùng 2 năm pin tụt rất nhanh, sáng đầy mà chiều phải sạc.",
+                        "role": "user_experience",
+                        "type": "text"
+                      },
+                      {
+                        "type": "keyword",
+                        "value": "điện thoại pin trâu dưới 25 triệu"
+                      }
+                    ],
+                    "request_id": "demo_e_1"
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/ResearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Gửi yêu cầu nghiên cứu (bất đồng bộ)",
+        "tags": [
+          "Nghiên cứu"
+        ]
+      }
+    },
+    "/v1/research/{research_id}": {
+      "delete": {
+        "description": "Xoá bản ghi để dùng lại `request_id`. Task đang chạy thì không cho xoá, vì\ntiến trình nền vẫn sẽ ghi kết quả vào đúng id đó.",
+        "operationId": "delete_research_v1_research__research_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "research_id",
+            "required": true,
+            "schema": {
+              "title": "Research Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Xoá một bản ghi nghiên cứu",
+        "tags": [
+          "Nghiên cứu"
+        ]
+      },
+      "get": {
+        "operationId": "get_research_status_v1_research__research_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "research_id",
+            "required": true,
+            "schema": {
+              "title": "Research Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Kiểm tra trạng thái & tiến độ",
+        "tags": [
+          "Nghiên cứu"
+        ]
+      }
+    },
+    "/v1/research/{research_id}/brief": {
+      "get": {
+        "operationId": "get_research_brief_v1_research__research_id__brief_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "research_id",
+            "required": true,
+            "schema": {
+              "title": "Research Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentBrief"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Lấy kết quả Content Brief (brief.v2)",
+        "tags": [
+          "Nghiên cứu"
+        ]
+      }
+    },
+    "/v1/research/{research_id}/brief/approve": {
+      "post": {
+        "operationId": "approve_brief_v1_research__research_id__brief_approve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "research_id",
+            "required": true,
+            "schema": {
+              "title": "Research Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewAction",
+                "default": {
+                  "comment": "",
+                  "reviewer": ""
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewState"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Duyệt brief — chỉ brief đã duyệt mới giao cho Module 2",
+        "tags": [
+          "Duyệt brief (human-in-the-loop)"
+        ]
+      }
+    },
+    "/v1/research/{research_id}/brief/history": {
+      "get": {
+        "operationId": "get_history_v1_research__research_id__brief_history_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "research_id",
+            "required": true,
+            "schema": {
+              "title": "Research Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ReviewHistoryEntry"
+                  },
+                  "title": "Response Get History V1 Research  Research Id  Brief History Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Lịch sử duyệt — ai đổi trạng thái gì, lúc nào, vì sao",
+        "tags": [
+          "Duyệt brief (human-in-the-loop)"
+        ]
+      }
+    },
+    "/v1/research/{research_id}/brief/reject": {
+      "post": {
+        "operationId": "reject_brief_v1_research__research_id__brief_reject_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "research_id",
+            "required": true,
+            "schema": {
+              "title": "Research Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewAction",
+                "default": {
+                  "comment": "",
+                  "reviewer": ""
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewState"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Từ chối brief (bắt buộc nêu lý do trong 'comment')",
+        "tags": [
+          "Duyệt brief (human-in-the-loop)"
+        ]
+      }
+    },
+    "/v1/research/{research_id}/brief/review": {
+      "get": {
+        "operationId": "get_review_v1_research__research_id__brief_review_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "research_id",
+            "required": true,
+            "schema": {
+              "title": "Research Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewState"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Trạng thái duyệt hiện hành của một brief",
+        "tags": [
+          "Duyệt brief (human-in-the-loop)"
+        ]
+      }
+    },
+    "/v1/webhooks/deliveries": {
+      "get": {
+        "description": "Vì sao endpoint này cần tồn tại: webhook thất bại là chuyện im lặng. Bên\nnhận đổi URL hay hết hạn token thì Module 1 vẫn chạy bình thường và không ai\nbiết Module 2 đã không nhận được gì.",
+        "operationId": "list_webhook_deliveries_v1_webhooks_deliveries_get",
+        "parameters": [
+          {
+            "description": "Lọc theo một yêu cầu",
+            "in": "query",
+            "name": "request_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Lọc theo một yêu cầu",
+              "title": "Request Id"
+            }
+          },
+          {
+            "description": "Một trong: research.completed, research.failed, brief.approved, brief.rejected",
+            "in": "query",
+            "name": "event",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Một trong: research.completed, research.failed, brief.approved, brief.rejected",
+              "title": "Event"
+            }
+          },
+          {
+            "description": "Chỉ lượt gửi THẤT BẠI (không tính lượt bị bỏ qua vì webhook tắt)",
+            "in": "query",
+            "name": "only_failed",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Chỉ lượt gửi THẤT BẠI (không tính lượt bị bỏ qua vì webhook tắt)",
+              "title": "Only Failed",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Nhật ký gửi webhook — sự kiện nào chưa tới đích",
+        "tags": [
+          "Nghiên cứu"
+        ]
+      }
+    },
+    "/v1/webhooks/test": {
+      "post": {
+        "description": "Kiểm tra cấu hình webhook mà không phải chạy cả một phiên nghiên cứu\n(70–86 giây và tốn tiền LLM).\n\nGửi ĐỒNG BỘ vì người gọi đang chủ động chờ kết quả kiểm tra — trả về chi\ntiết từng lần thử để biết chính xác bên nhận trả về gì.",
+        "operationId": "test_webhook_v1_webhooks_test_post",
+        "parameters": [
+          {
+            "description": "Một trong: research.completed, research.failed, brief.approved, brief.rejected",
+            "in": "query",
+            "name": "event",
+            "required": false,
+            "schema": {
+              "default": "research.completed",
+              "description": "Một trong: research.completed, research.failed, brief.approved, brief.rejected",
+              "title": "Event",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Gửi một sự kiện thử tới WEBHOOK_URL đang cấu hình",
+        "tags": [
+          "Nghiên cứu"
+        ]
+      }
+    }
+  },
+  "webhooks": {
+    "brief.approved": {
+      "post": {
+        "description": "Module 1 gửi POST tới `WEBHOOK_URL` khi có sự kiện.\n\n**Bên nhận phải làm 3 việc:**\n1. Xác minh chữ ký trên RAW BODY (đừng parse rồi serialise lại — thứ tự khoá đổi là chữ ký sai).\n2. Từ chối gói tin có `X-Module1-Timestamp` quá cũ (gợi ý: 300 giây).\n3. Khử trùng lặp theo `X-Module1-Event-Id` — một sự kiện có thể tới nhiều lần vì cơ chế gửi lại.\n\n**Trả về 2xx** nếu đã nhận. Trả 5xx/429 thì Module 1 gửi lại (tối đa 3 lần, backoff luỹ thừa có jitter). Trả 4xx khác thì Module 1 KHÔNG gửi lại, vì 4xx nghĩa là gói tin bị từ chối chứ không phải bên nhận đang lỗi.\n\nHàm xác minh mẫu: `module_1.services.webhook.verify_signature`.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Module1-Event",
+            "required": true,
+            "schema": {
+              "enum": [
+                "research.completed",
+                "research.failed",
+                "brief.approved",
+                "brief.rejected"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Khử trùng lặp theo khoá này.",
+            "in": "header",
+            "name": "X-Module1-Event-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Epoch giây. Từ chối gói tin quá cũ để chống phát lại.",
+            "in": "header",
+            "name": "X-Module1-Timestamp",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "sha256=<hex> của HMAC-SHA256 trên `<timestamp>.<raw_body>` với WEBHOOK_SECRET. Chỉ có khi server đã đặt secret. So sánh bằng hàm chống đo thời gian (hmac.compare_digest).",
+            "in": "header",
+            "name": "X-Module1-Signature",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "1, 2, 3... Lần thử thứ mấy.",
+            "in": "header",
+            "name": "X-Module1-Delivery-Attempt",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "brief": {
+                    "description": "Bản TÓM TẮT. Lấy brief đầy đủ ở links.brief, hoặc đặt WEBHOOK_INCLUDE_BRIEF=true để nhận thêm trường brief_full.",
+                    "properties": {
+                      "brief_id": {
+                        "type": "string"
+                      },
+                      "cost_usd": {
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "g2_coverage_pct": {
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "pain_point_count": {
+                        "type": "integer"
+                      },
+                      "product_count": {
+                        "type": "integer"
+                      },
+                      "schema_version": {
+                        "example": "brief.v2",
+                        "type": "string"
+                      },
+                      "topic": {
+                        "type": "string"
+                      },
+                      "validation_passed": {
+                        "nullable": true,
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "error": {
+                    "description": "Chỉ có ở sự kiện research.failed",
+                    "type": "string"
+                  },
+                  "event": {
+                    "enum": [
+                      "research.completed",
+                      "research.failed",
+                      "brief.approved",
+                      "brief.rejected"
+                    ],
+                    "type": "string"
+                  },
+                  "event_id": {
+                    "description": "Giữ NGUYÊN qua mọi lần gửi lại — dùng để khử trùng lặp phía nhận.",
+                    "example": "evt_48d5e376ac7d40da",
+                    "type": "string"
+                  },
+                  "links": {
+                    "properties": {
+                      "brief": {
+                        "type": "string"
+                      },
+                      "review": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "occurred_at": {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  "payload_version": {
+                    "example": "webhook.v1",
+                    "type": "string"
+                  },
+                  "request_id": {
+                    "type": "string"
+                  },
+                  "review": {
+                    "description": "Chỉ có ở sự kiện brief.*",
+                    "type": "object"
+                  },
+                  "status": {
+                    "enum": [
+                      "PROCESSING",
+                      "COMPLETED",
+                      "FAILED",
+                      null
+                    ],
+                    "nullable": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "payload_version",
+                  "event",
+                  "event_id",
+                  "request_id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "2XX": {
+            "description": "Đã nhận. Module 1 không gửi lại."
+          },
+          "429": {
+            "description": "Quá tải — Module 1 sẽ gửi lại, tôn trọng Retry-After nếu có."
+          },
+          "5XX": {
+            "description": "Bên nhận lỗi — Module 1 sẽ gửi lại."
+          }
+        },
+        "summary": "Module 1 gửi sự kiện `brief.approved`",
+        "tags": [
+          "Webhook (Module 1 -> bên nhận)"
+        ]
+      }
+    },
+    "brief.rejected": {
+      "post": {
+        "description": "Module 1 gửi POST tới `WEBHOOK_URL` khi có sự kiện.\n\n**Bên nhận phải làm 3 việc:**\n1. Xác minh chữ ký trên RAW BODY (đừng parse rồi serialise lại — thứ tự khoá đổi là chữ ký sai).\n2. Từ chối gói tin có `X-Module1-Timestamp` quá cũ (gợi ý: 300 giây).\n3. Khử trùng lặp theo `X-Module1-Event-Id` — một sự kiện có thể tới nhiều lần vì cơ chế gửi lại.\n\n**Trả về 2xx** nếu đã nhận. Trả 5xx/429 thì Module 1 gửi lại (tối đa 3 lần, backoff luỹ thừa có jitter). Trả 4xx khác thì Module 1 KHÔNG gửi lại, vì 4xx nghĩa là gói tin bị từ chối chứ không phải bên nhận đang lỗi.\n\nHàm xác minh mẫu: `module_1.services.webhook.verify_signature`.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Module1-Event",
+            "required": true,
+            "schema": {
+              "enum": [
+                "research.completed",
+                "research.failed",
+                "brief.approved",
+                "brief.rejected"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Khử trùng lặp theo khoá này.",
+            "in": "header",
+            "name": "X-Module1-Event-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Epoch giây. Từ chối gói tin quá cũ để chống phát lại.",
+            "in": "header",
+            "name": "X-Module1-Timestamp",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "sha256=<hex> của HMAC-SHA256 trên `<timestamp>.<raw_body>` với WEBHOOK_SECRET. Chỉ có khi server đã đặt secret. So sánh bằng hàm chống đo thời gian (hmac.compare_digest).",
+            "in": "header",
+            "name": "X-Module1-Signature",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "1, 2, 3... Lần thử thứ mấy.",
+            "in": "header",
+            "name": "X-Module1-Delivery-Attempt",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "brief": {
+                    "description": "Bản TÓM TẮT. Lấy brief đầy đủ ở links.brief, hoặc đặt WEBHOOK_INCLUDE_BRIEF=true để nhận thêm trường brief_full.",
+                    "properties": {
+                      "brief_id": {
+                        "type": "string"
+                      },
+                      "cost_usd": {
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "g2_coverage_pct": {
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "pain_point_count": {
+                        "type": "integer"
+                      },
+                      "product_count": {
+                        "type": "integer"
+                      },
+                      "schema_version": {
+                        "example": "brief.v2",
+                        "type": "string"
+                      },
+                      "topic": {
+                        "type": "string"
+                      },
+                      "validation_passed": {
+                        "nullable": true,
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "error": {
+                    "description": "Chỉ có ở sự kiện research.failed",
+                    "type": "string"
+                  },
+                  "event": {
+                    "enum": [
+                      "research.completed",
+                      "research.failed",
+                      "brief.approved",
+                      "brief.rejected"
+                    ],
+                    "type": "string"
+                  },
+                  "event_id": {
+                    "description": "Giữ NGUYÊN qua mọi lần gửi lại — dùng để khử trùng lặp phía nhận.",
+                    "example": "evt_48d5e376ac7d40da",
+                    "type": "string"
+                  },
+                  "links": {
+                    "properties": {
+                      "brief": {
+                        "type": "string"
+                      },
+                      "review": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "occurred_at": {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  "payload_version": {
+                    "example": "webhook.v1",
+                    "type": "string"
+                  },
+                  "request_id": {
+                    "type": "string"
+                  },
+                  "review": {
+                    "description": "Chỉ có ở sự kiện brief.*",
+                    "type": "object"
+                  },
+                  "status": {
+                    "enum": [
+                      "PROCESSING",
+                      "COMPLETED",
+                      "FAILED",
+                      null
+                    ],
+                    "nullable": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "payload_version",
+                  "event",
+                  "event_id",
+                  "request_id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "2XX": {
+            "description": "Đã nhận. Module 1 không gửi lại."
+          },
+          "429": {
+            "description": "Quá tải — Module 1 sẽ gửi lại, tôn trọng Retry-After nếu có."
+          },
+          "5XX": {
+            "description": "Bên nhận lỗi — Module 1 sẽ gửi lại."
+          }
+        },
+        "summary": "Module 1 gửi sự kiện `brief.rejected`",
+        "tags": [
+          "Webhook (Module 1 -> bên nhận)"
+        ]
+      }
+    },
+    "research.completed": {
+      "post": {
+        "description": "Module 1 gửi POST tới `WEBHOOK_URL` khi có sự kiện.\n\n**Bên nhận phải làm 3 việc:**\n1. Xác minh chữ ký trên RAW BODY (đừng parse rồi serialise lại — thứ tự khoá đổi là chữ ký sai).\n2. Từ chối gói tin có `X-Module1-Timestamp` quá cũ (gợi ý: 300 giây).\n3. Khử trùng lặp theo `X-Module1-Event-Id` — một sự kiện có thể tới nhiều lần vì cơ chế gửi lại.\n\n**Trả về 2xx** nếu đã nhận. Trả 5xx/429 thì Module 1 gửi lại (tối đa 3 lần, backoff luỹ thừa có jitter). Trả 4xx khác thì Module 1 KHÔNG gửi lại, vì 4xx nghĩa là gói tin bị từ chối chứ không phải bên nhận đang lỗi.\n\nHàm xác minh mẫu: `module_1.services.webhook.verify_signature`.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Module1-Event",
+            "required": true,
+            "schema": {
+              "enum": [
+                "research.completed",
+                "research.failed",
+                "brief.approved",
+                "brief.rejected"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Khử trùng lặp theo khoá này.",
+            "in": "header",
+            "name": "X-Module1-Event-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Epoch giây. Từ chối gói tin quá cũ để chống phát lại.",
+            "in": "header",
+            "name": "X-Module1-Timestamp",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "sha256=<hex> của HMAC-SHA256 trên `<timestamp>.<raw_body>` với WEBHOOK_SECRET. Chỉ có khi server đã đặt secret. So sánh bằng hàm chống đo thời gian (hmac.compare_digest).",
+            "in": "header",
+            "name": "X-Module1-Signature",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "1, 2, 3... Lần thử thứ mấy.",
+            "in": "header",
+            "name": "X-Module1-Delivery-Attempt",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "brief": {
+                    "description": "Bản TÓM TẮT. Lấy brief đầy đủ ở links.brief, hoặc đặt WEBHOOK_INCLUDE_BRIEF=true để nhận thêm trường brief_full.",
+                    "properties": {
+                      "brief_id": {
+                        "type": "string"
+                      },
+                      "cost_usd": {
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "g2_coverage_pct": {
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "pain_point_count": {
+                        "type": "integer"
+                      },
+                      "product_count": {
+                        "type": "integer"
+                      },
+                      "schema_version": {
+                        "example": "brief.v2",
+                        "type": "string"
+                      },
+                      "topic": {
+                        "type": "string"
+                      },
+                      "validation_passed": {
+                        "nullable": true,
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "error": {
+                    "description": "Chỉ có ở sự kiện research.failed",
+                    "type": "string"
+                  },
+                  "event": {
+                    "enum": [
+                      "research.completed",
+                      "research.failed",
+                      "brief.approved",
+                      "brief.rejected"
+                    ],
+                    "type": "string"
+                  },
+                  "event_id": {
+                    "description": "Giữ NGUYÊN qua mọi lần gửi lại — dùng để khử trùng lặp phía nhận.",
+                    "example": "evt_48d5e376ac7d40da",
+                    "type": "string"
+                  },
+                  "links": {
+                    "properties": {
+                      "brief": {
+                        "type": "string"
+                      },
+                      "review": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "occurred_at": {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  "payload_version": {
+                    "example": "webhook.v1",
+                    "type": "string"
+                  },
+                  "request_id": {
+                    "type": "string"
+                  },
+                  "review": {
+                    "description": "Chỉ có ở sự kiện brief.*",
+                    "type": "object"
+                  },
+                  "status": {
+                    "enum": [
+                      "PROCESSING",
+                      "COMPLETED",
+                      "FAILED",
+                      null
+                    ],
+                    "nullable": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "payload_version",
+                  "event",
+                  "event_id",
+                  "request_id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "2XX": {
+            "description": "Đã nhận. Module 1 không gửi lại."
+          },
+          "429": {
+            "description": "Quá tải — Module 1 sẽ gửi lại, tôn trọng Retry-After nếu có."
+          },
+          "5XX": {
+            "description": "Bên nhận lỗi — Module 1 sẽ gửi lại."
+          }
+        },
+        "summary": "Module 1 gửi sự kiện `research.completed`",
+        "tags": [
+          "Webhook (Module 1 -> bên nhận)"
+        ]
+      }
+    },
+    "research.failed": {
+      "post": {
+        "description": "Module 1 gửi POST tới `WEBHOOK_URL` khi có sự kiện.\n\n**Bên nhận phải làm 3 việc:**\n1. Xác minh chữ ký trên RAW BODY (đừng parse rồi serialise lại — thứ tự khoá đổi là chữ ký sai).\n2. Từ chối gói tin có `X-Module1-Timestamp` quá cũ (gợi ý: 300 giây).\n3. Khử trùng lặp theo `X-Module1-Event-Id` — một sự kiện có thể tới nhiều lần vì cơ chế gửi lại.\n\n**Trả về 2xx** nếu đã nhận. Trả 5xx/429 thì Module 1 gửi lại (tối đa 3 lần, backoff luỹ thừa có jitter). Trả 4xx khác thì Module 1 KHÔNG gửi lại, vì 4xx nghĩa là gói tin bị từ chối chứ không phải bên nhận đang lỗi.\n\nHàm xác minh mẫu: `module_1.services.webhook.verify_signature`.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Module1-Event",
+            "required": true,
+            "schema": {
+              "enum": [
+                "research.completed",
+                "research.failed",
+                "brief.approved",
+                "brief.rejected"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Khử trùng lặp theo khoá này.",
+            "in": "header",
+            "name": "X-Module1-Event-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Epoch giây. Từ chối gói tin quá cũ để chống phát lại.",
+            "in": "header",
+            "name": "X-Module1-Timestamp",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "sha256=<hex> của HMAC-SHA256 trên `<timestamp>.<raw_body>` với WEBHOOK_SECRET. Chỉ có khi server đã đặt secret. So sánh bằng hàm chống đo thời gian (hmac.compare_digest).",
+            "in": "header",
+            "name": "X-Module1-Signature",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "1, 2, 3... Lần thử thứ mấy.",
+            "in": "header",
+            "name": "X-Module1-Delivery-Attempt",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "brief": {
+                    "description": "Bản TÓM TẮT. Lấy brief đầy đủ ở links.brief, hoặc đặt WEBHOOK_INCLUDE_BRIEF=true để nhận thêm trường brief_full.",
+                    "properties": {
+                      "brief_id": {
+                        "type": "string"
+                      },
+                      "cost_usd": {
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "g2_coverage_pct": {
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "pain_point_count": {
+                        "type": "integer"
+                      },
+                      "product_count": {
+                        "type": "integer"
+                      },
+                      "schema_version": {
+                        "example": "brief.v2",
+                        "type": "string"
+                      },
+                      "topic": {
+                        "type": "string"
+                      },
+                      "validation_passed": {
+                        "nullable": true,
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "error": {
+                    "description": "Chỉ có ở sự kiện research.failed",
+                    "type": "string"
+                  },
+                  "event": {
+                    "enum": [
+                      "research.completed",
+                      "research.failed",
+                      "brief.approved",
+                      "brief.rejected"
+                    ],
+                    "type": "string"
+                  },
+                  "event_id": {
+                    "description": "Giữ NGUYÊN qua mọi lần gửi lại — dùng để khử trùng lặp phía nhận.",
+                    "example": "evt_48d5e376ac7d40da",
+                    "type": "string"
+                  },
+                  "links": {
+                    "properties": {
+                      "brief": {
+                        "type": "string"
+                      },
+                      "review": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "occurred_at": {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  "payload_version": {
+                    "example": "webhook.v1",
+                    "type": "string"
+                  },
+                  "request_id": {
+                    "type": "string"
+                  },
+                  "review": {
+                    "description": "Chỉ có ở sự kiện brief.*",
+                    "type": "object"
+                  },
+                  "status": {
+                    "enum": [
+                      "PROCESSING",
+                      "COMPLETED",
+                      "FAILED",
+                      null
+                    ],
+                    "nullable": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "payload_version",
+                  "event",
+                  "event_id",
+                  "request_id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "2XX": {
+            "description": "Đã nhận. Module 1 không gửi lại."
+          },
+          "429": {
+            "description": "Quá tải — Module 1 sẽ gửi lại, tôn trọng Retry-After nếu có."
+          },
+          "5XX": {
+            "description": "Bên nhận lỗi — Module 1 sẽ gửi lại."
+          }
+        },
+        "summary": "Module 1 gửi sự kiện `research.failed`",
+        "tags": [
+          "Webhook (Module 1 -> bên nhận)"
+        ]
+      }
+    }
+  }
+}

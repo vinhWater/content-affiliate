@@ -1,0 +1,262 @@
+{
+  "_nguon": "Trích tự động từ UIT-ViSFD bởi build_visfd_sets.py. ĐỪNG sửa tay — chạy lại script. Nhãn là nhãn GỐC của bộ dữ liệu (người gán).",
+  "trang_thai": "da_gan",
+  "topic_id": "visfd_tap_2",
+  "topic": "điện thoại — nhận xét người mua",
+  "nguoi_gan_nhan": "nhóm tác giả UIT-ViSFD (gán tay, KSEM 2021)",
+  "nguon_nhan_xet": "UIT-ViSFD (Luc Phan và cs., KSEM 2021) — nhận xét điện thoại thật trên sàn TMĐT Việt Nam, nhãn khía cạnh gán tay; tập Test, chọn ngẫu nhiên seed=2026",
+  "muc_danh_gia": "khia_canh",
+  "reviews": [
+    {
+      "id": 1,
+      "text": "Sạc nóng và chỉ được trên 70%, wifi bắt kém và thường xuyên bị ngắt ko rõ lý do. Trải nghiệm tệ.",
+      "_visfd_index": 728,
+      "_visfd_label": "{FEATURES#Negative};{BATTERY#Negative};{GENERAL#Negative};"
+    },
+    {
+      "id": 2,
+      "text": "Máy ổn, khá hài lòng về máy :)) chỉ nhọ mua không đúng lúc tặng loa thôi :)) nhân viên nhiệt tình",
+      "_visfd_index": 1040,
+      "_visfd_label": "{GENERAL#Positive};{SER&ACC#Positive};{OTHERS};"
+    },
+    {
+      "id": 3,
+      "text": "Máy tốt hết, mỗi tội nghe người khác nói có chức năng truyền sang TV mà máy mình k có,nhận diện khuôn mặt hơi lâu buồn nên cho 4 sao",
+      "_visfd_index": 2009,
+      "_visfd_label": "{FEATURES#Negative};{GENERAL#Positive};"
+    },
+    {
+      "id": 4,
+      "text": "lời khuyên chân thành dành cho bạn nào muốn mua máy này để chơi game , sóng cực yếu từ lúc mua đến giờ chưa bao giờ thấy đầy cả , chơi lag bực , còn chat trong game cũng v , tại sao bị thu nhỏ ?????",
+      "_visfd_index": 761,
+      "_visfd_label": "{FEATURES#Negative};{PERFORMANCE#Negative};{OTHERS};"
+    },
+    {
+      "id": 5,
+      "text": "Sản phẩm tốt quá thế giới di động ơi, vừa đẹp vừa sang trọng, quan trọng hơn hết là sản phẩm trái táo khuyết.",
+      "_visfd_index": 1374,
+      "_visfd_label": "{DESIGN#Positive};{GENERAL#Positive};{OTHERS};"
+    },
+    {
+      "id": 6,
+      "text": "Máy Việt Nam mà ở Việt Nam sóng kém nên xem xét khi mua nếu  sóng ĐT khu nhà yeu",
+      "_visfd_index": 2125,
+      "_visfd_label": "{FEATURES#Negative};{SER&ACC#Neutral};"
+    },
+    {
+      "id": 7,
+      "text": "1. Hy vọng sớm có bản cập nhât về wifi (wifi rất yếu)\n2. Hệ điều hành VOS cần cải thiện nhiều, tối ưu thuật toán để cho nhận diện khuôn mặt, vân tay, camera được tốt hơn",
+      "_visfd_index": 916,
+      "_visfd_label": "{FEATURES#Negative};{PERFORMANCE#Negative};"
+    },
+    {
+      "id": 8,
+      "text": "Thấy sau một tuần sử dụng, chưa chê gì!  Pin khá trâu! Vào mạng nhanh! Game chơi sướng! Mong đừng được lâu dài!",
+      "_visfd_index": 1495,
+      "_visfd_label": "{FEATURES#Positive};{BATTERY#Positive};{PERFORMANCE#Positive};{GENERAL#Neutral};{OTHERS};"
+    },
+    {
+      "id": 9,
+      "text": "Sử dụng tốt, mượt, vỏ hoàn thiện tốt, camera chụp hình tương đối rõ, màn hình đẹp. OK trong tầm giá.",
+      "_visfd_index": 2083,
+      "_visfd_label": "{SCREEN#Positive};{CAMERA#Neutral};{PERFORMANCE#Positive};{DESIGN#Positive};{PRICE#Neutral};{GENERAL#Positive};"
+    },
+    {
+      "id": 10,
+      "text": "Sài cảm ứng k nhạy lắm.hay bị đơ và chậm k tả.rất là hay bị lak.đang sài s10+ chuyển qua sài tạm nên hơi khó chịu",
+      "_visfd_index": 1427,
+      "_visfd_label": "{FEATURES#Negative};{PERFORMANCE#Negative};{GENERAL#Negative};"
+    },
+    {
+      "id": 11,
+      "text": "Điện thoại con mua về xài được nhưng sao nó tụt pin nhanh quá có thể đổi 1 đổi 1 được không",
+      "_visfd_index": 1465,
+      "_visfd_label": "{BATTERY#Negative};{GENERAL#Neutral};"
+    },
+    {
+      "id": 12,
+      "text": "Màn hình 90hz phải gọi là siêu mượt =))\nSạc Siêu Nhanh Pin Chỉ Gọi Là Chấp Nhận Đc \nCamera Tạm Ổn \nMồm Con Này Khá To \n5h Trải Nhiệm Nói Chung Là Khá Ok 😊\nNhân Viên Phục Vụ Nhiệt Tình \n5* Cho Sản Phẩm \n5* Cho Nhân Viên 😊",
+      "_visfd_index": 1714,
+      "_visfd_label": "{SCREEN#Positive};{CAMERA#Neutral};{BATTERY#Positive};{GENERAL#Positive};{SER&ACC#Positive};"
+    }
+  ],
+  "nhan": [
+    {
+      "id": "A1",
+      "loai": "pain",
+      "text": "pin kém / bị chê",
+      "tu_khoa": [
+        "pin",
+        "sạc",
+        "hết pin"
+      ],
+      "reviews": [
+        1,
+        11
+      ],
+      "_visfd": "BATTERY#Negative"
+    },
+    {
+      "id": "A2",
+      "loai": "desire",
+      "text": "pin tốt / được khen",
+      "tu_khoa": [
+        "pin",
+        "sạc",
+        "hết pin"
+      ],
+      "reviews": [
+        8,
+        12
+      ],
+      "_visfd": "BATTERY#Positive"
+    },
+    {
+      "id": "A3",
+      "loai": "desire",
+      "text": "thiết kế tốt / được khen",
+      "tu_khoa": [
+        "thiết kế",
+        "kiểu dáng",
+        "ngoại hình",
+        "vỏ",
+        "mỏng",
+        "cầm",
+        "nắp lưng",
+        "khay sim"
+      ],
+      "reviews": [
+        5,
+        9
+      ],
+      "_visfd": "DESIGN#Positive"
+    },
+    {
+      "id": "A4",
+      "loai": "pain",
+      "text": "tính năng kém / bị chê",
+      "tu_khoa": [
+        "tính năng",
+        "vân tay",
+        "mở khoá",
+        "loa",
+        "wifi",
+        "sóng",
+        "bluetooth",
+        "khuôn mặt",
+        "facelock"
+      ],
+      "reviews": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        10
+      ],
+      "_visfd": "FEATURES#Negative"
+    },
+    {
+      "id": "A5",
+      "loai": "desire",
+      "text": "tính năng tốt / được khen",
+      "tu_khoa": [
+        "tính năng",
+        "vân tay",
+        "mở khoá",
+        "loa",
+        "wifi",
+        "sóng",
+        "bluetooth",
+        "khuôn mặt",
+        "facelock"
+      ],
+      "reviews": [
+        8
+      ],
+      "_visfd": "FEATURES#Positive"
+    },
+    {
+      "id": "A6",
+      "loai": "pain",
+      "text": "hiệu năng kém / bị chê",
+      "tu_khoa": [
+        "hiệu năng",
+        "lag",
+        "giật",
+        "mượt",
+        "chậm",
+        "nóng",
+        "đơ",
+        "chip",
+        "ram",
+        "chơi game",
+        "treo"
+      ],
+      "reviews": [
+        4,
+        7,
+        10
+      ],
+      "_visfd": "PERFORMANCE#Negative"
+    },
+    {
+      "id": "A7",
+      "loai": "desire",
+      "text": "hiệu năng tốt / được khen",
+      "tu_khoa": [
+        "hiệu năng",
+        "lag",
+        "giật",
+        "mượt",
+        "chậm",
+        "nóng",
+        "đơ",
+        "chip",
+        "ram",
+        "chơi game",
+        "treo"
+      ],
+      "reviews": [
+        8,
+        9
+      ],
+      "_visfd": "PERFORMANCE#Positive"
+    },
+    {
+      "id": "A8",
+      "loai": "desire",
+      "text": "màn hình tốt / được khen",
+      "tu_khoa": [
+        "màn hình",
+        "hiển thị",
+        "cảm ứng"
+      ],
+      "reviews": [
+        9,
+        12
+      ],
+      "_visfd": "SCREEN#Positive"
+    },
+    {
+      "id": "A9",
+      "loai": "desire",
+      "text": "dịch vụ và phụ kiện tốt / được khen",
+      "tu_khoa": [
+        "dịch vụ",
+        "nhân viên",
+        "bảo hành",
+        "giao hàng",
+        "phụ kiện",
+        "tư vấn",
+        "cửa hàng",
+        "shop"
+      ],
+      "reviews": [
+        2,
+        12
+      ],
+      "_visfd": "SER&ACC#Positive"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "_CANH_BAO": "DU LIEU TONG HOP — do tro ly viet ra de KIEM CODE cua run_eval.py. KHONG PHAI nhan xet that, KHONG PHAI nhan cua nguoi. File bat dau bang '_' nen bi loai khoi REPORT.md. Khong duoc dung so lieu tu file nay trong luan van.",
+  "trang_thai": "da_gan",
+  "topic_id": "_vi_du_tong_hop",
+  "topic": "ghế công thái học (ví dụ tổng hợp)",
+  "nguoi_gan_nhan": "trợ lý (tổng hợp, chỉ để kiểm code)",
+  "nguon_nhan_xet": "tự viết",
+  "reviews": [
+    {"id": 1, "text": "Ngồi tầm 2 tháng thì đệm ghế xẹp hẳn, ngồi lâu bị đau mông."},
+    {"id": 2, "text": "Tựa lưng chỉnh được nhưng phần đỡ thắt lưng hơi cứng, ngồi 8 tiếng vẫn mỏi lưng dưới."},
+    {"id": 3, "text": "Giao hàng nhanh, lắp ráp mất gần 1 tiếng vì hướng dẫn khó hiểu."},
+    {"id": 4, "text": "Đệm xẹp sau 3 tháng, gửi bảo hành thì shop hẹn 2 tuần mới trả."},
+    {"id": 5, "text": "Mình cao 1m80, tựa đầu hơi thấp, ước gì kéo cao được thêm."},
+    {"id": 6, "text": "Bánh xe lăn êm, không kêu trên sàn gỗ. Giá hợp lý so với tầm 4 triệu."}
+  ],
+  "nhan": [
+    {"id": "P1", "loai": "pain", "text": "đệm ghế xẹp nhanh", "reviews": [1, 4]},
+    {"id": "P2", "loai": "pain", "text": "mỏi lưng dưới khi ngồi lâu", "reviews": [2]},
+    {"id": "P3", "loai": "pain", "text": "hướng dẫn lắp ráp khó hiểu", "reviews": [3]},
+    {"id": "P4", "loai": "objection", "text": "bảo hành chậm", "reviews": [4]},
+    {"id": "P5", "loai": "desire", "text": "tựa đầu kéo cao hơn cho người cao", "reviews": [5]}
+  ]
+}

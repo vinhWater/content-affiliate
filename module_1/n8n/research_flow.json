@@ -1,0 +1,1216 @@
+{
+  "id": "m1ResearchFlow01",
+  "name": "Module 1 — Research Insight Service (B4.3)",
+  "nodes": [
+    {
+      "id": "400e2766-6a1c-5dc2-9232-b9bf79dcc90e",
+      "name": "Nhận yêu cầu nghiên cứu",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "m1-research-request",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "51cac433-ee7b-5db0-ada5-de86c75f0f97"
+    },
+    {
+      "id": "38c442d2-1b68-5a35-adf1-a0cc9fa47346",
+      "name": "Cấu hình A",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e6d81a4e-55bc-5342-a599-d43a48e9b53f",
+              "name": "module1_base_url",
+              "value": "http://127.0.0.1:8000",
+              "type": "string"
+            },
+            {
+              "id": "7b01a429-463d-542e-8428-801d01c7053b",
+              "name": "ngan_sach_usd_mac_dinh",
+              "value": "0.05",
+              "type": "string"
+            },
+            {
+              "id": "61144525-bd30-5852-b1b1-d52fe0a874ad",
+              "name": "ngan_sach_nguon_mac_dinh",
+              "value": "8",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "notes": "SỬA Ở ĐÂY sau khi import. Không chứa bí mật nào."
+    },
+    {
+      "id": "41100d99-064f-5d9e-a2f7-346e11d3a76f",
+      "name": "Dựng research_request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// ===================================================================\n// Nhánh A · Code node \"Dựng research_request\"\n// ===================================================================\n// Nhận yêu cầu từ bên ngoài (form, Chrome extension, Module 2...) và dựng\n// thành research_request.v1 để gửi POST /v1/research.\n//\n// Nhận HAI dạng thân request:\n//   1. research_request.v1 đầy đủ (có \"inputs\")      -> chuyển nguyên\n//   2. dạng gọn {keyword, url, urls, text, request_id} -> tự dựng \"inputs\"\n//\n// Dạng gọn tồn tại vì người dùng n8n hay nối form hoặc Google Sheet vào đây,\n// và bắt họ tự viết mảng inputs lồng nhau là cách chắc chắn để nhận 422.\n//\n// File này được build_flow.py nhúng vào research_flow.json. SỬA Ở ĐÂY, rồi\n// chạy lại build_flow.py — đừng sửa trong n8n rồi quên xuất lại.\n\nconst item = $input.first().json;\nconst cfg = $('Cấu hình A').first().json;\nconst body = (item && typeof item.body === 'object' && item.body) ? item.body : {};\n\nfunction fail(message) {\n  // Phải đặt trong \"reply\": node Respond trả nguyên $json.reply. Bản đầu chỉ\n  // đặt \"message\" ở cấp ngoài nên người gọi nhận 400 với reason = null —\n  // biết là sai mà không biết sai chỗ nào. Phép thử end-to-end bắt được.\n  return [{ json: {\n    route: 'invalid',\n    status_code: 400,\n    reply: { ok: false, message },\n  } }];\n}\n\nfunction slug() {\n  // request_id phải duy nhất: Module 1 trả 409 khi trùng (B3.1).\n  const t = new Date().toISOString().replace(/[-:TZ.]/g, '').slice(0, 14);\n  const r = Math.random().toString(36).slice(2, 8);\n  return `rq_n8n_${t}_${r}`;\n}\n\nlet request;\nif (Array.isArray(body.inputs)) {\n  request = Object.assign({}, body);\n} else {\n  const inputs = [];\n  if (typeof body.keyword === 'string' && body.keyword.trim()) {\n    inputs.push({ type: 'keyword', value: body.keyword.trim() });\n  }\n  const urls = [];\n  if (typeof body.url === 'string') urls.push(body.url);\n  if (Array.isArray(body.urls)) urls.push(...body.urls.filter(u => typeof u === 'string'));\n  for (const u of urls) {\n    const v = u.trim();\n    if (!v) continue;\n    // Chặn sớm URL sai giao thức. Module 1 cũng chặn, nhưng chặn ở đây thì\n    // người gửi nhận 400 kèm lý do ngay, không phải chờ một phiên rỗng.\n    if (!/^https?:\\/\\//i.test(v)) return fail(`URL phải bắt đầu bằng http:// hoặc https://: ${v}`);\n    inputs.push({ type: 'url', url: v, role: 'product_page' });\n  }\n  if (typeof body.text === 'string' && body.text.trim()) {\n    inputs.push({ type: 'text', content: body.text.trim(), role: body.text_role || 'user_experience' });\n  }\n  request = { inputs };\n  for (const k of ['goal', 'lang', 'budget', 'allow_web_research']) {\n    if (body[k] !== undefined) request[k] = body[k];\n  }\n}\n\nif (!Array.isArray(request.inputs) || request.inputs.length === 0) {\n  return fail('Cần ít nhất một đầu vào: keyword, url/urls, text, hoặc mảng inputs');\n}\nif (request.inputs.length > 50) {\n  return fail(`Quá nhiều đầu vào (${request.inputs.length}); tối đa 50`);\n}\n\nrequest.request_id = (typeof body.request_id === 'string' && body.request_id.trim())\n  ? body.request_id.trim()\n  : slug();\n\n// Ngân sách mặc định THẤP. Flow này nhận request từ bên ngoài, nên ai gọi\n// được webhook là tiêu được tiền LLM. Mặc định của research_request.v1 là\n// $0,5/brief; ở đây hạ xuống theo cấu hình (mặc định $0,05).\nif (!request.budget) {\n  request.budget = {\n    max_sources: Number(cfg.ngan_sach_nguon_mac_dinh) || 8,\n    max_llm_cost_usd: Number(cfg.ngan_sach_usd_mac_dinh) || 0.05,\n  };\n}\n\nreturn [{\n  json: {\n    route: 'ok',\n    request,\n    module1_base_url: String(cfg.module1_base_url || '').replace(/\\/+$/, ''),\n  },\n}];\n"
+      }
+    },
+    {
+      "id": "067512b0-a910-585e-974a-b5d0de83fce6",
+      "name": "Yêu cầu hợp lệ?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c9f15834-3052-51dd-a2d6-c40f30360641",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "ok",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ok"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "16a3b2df-5223-5d44-9da9-f7edc01cb251",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "invalid",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "invalid"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "801b50cd-0456-5f51-8a03-8d82a97bb99d",
+      "name": "Gửi POST /v1/research",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        -80
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.module1_base_url }}/v1/research",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}"
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": false
+    },
+    {
+      "id": "e41657ca-28d4-58e6-a543-f56c117e76ed",
+      "name": "Đọc phản hồi Module 1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        -80
+      ],
+      "parameters": {
+        "jsCode": "// ===================================================================\n// Nhánh A · Code node \"Đọc phản hồi Module 1\"\n// ===================================================================\n// HTTP Request đặt fullResponse + neverError + onError=continueRegularOutput,\n// nên node này nhận MỌI kết quả — kể cả 409, 422 và lỗi mạng — và tự quyết\n// trả gì cho người gọi. Không làm vậy thì một 409 \"request_id đã tồn tại\" sẽ\n// thành lỗi workflow và người gọi chỉ thấy 500 chung chung.\n\nconst res = $input.first().json;\nconst sent = $('Dựng research_request').first().json;\nconst rid = sent.request && sent.request.request_id;\n\nif (res.error) {\n  const msg = typeof res.error === 'string' ? res.error : (res.error.message || JSON.stringify(res.error));\n  return [{ json: {\n    status_code: 502,\n    reply: { ok: false, request_id: rid, message: `Không gọi được Module 1: ${msg}` },\n  } }];\n}\n\nconst code = Number(res.statusCode) || 0;\nconst body = res.body || {};\n\nif (code >= 200 && code < 300) {\n  return [{ json: {\n    status_code: 202,\n    reply: {\n      ok: true,\n      request_id: body.request_id || rid,\n      status: body.status,\n      // Đường dẫn để người gọi tự theo dõi nếu muốn; không bắt buộc, vì kết\n      // quả sẽ tới qua webhook ở nhánh B.\n      check_status_url: sent.module1_base_url + (body.check_status_url || `/v1/research/${rid}`),\n    },\n  } }];\n}\n\n// Chuyển nguyên mã 4xx của Module 1 cho người gọi (409 trùng id, 422 sai\n// schema...). Họ cần biết đó là lỗi của request, không phải lỗi hạ tầng.\nlet detail = body.detail;\nif (Array.isArray(detail)) {\n  detail = detail.map(e => (e.loc ? e.loc.join('.') + ': ' : '') + e.msg).join(' · ');\n}\nreturn [{ json: {\n  status_code: (code >= 400 && code < 500) ? code : 502,\n  reply: { ok: false, request_id: rid, module1_status: code, message: detail || `Module 1 trả ${code}` },\n} }];\n"
+      }
+    },
+    {
+      "id": "5ecd3095-6231-591a-bbba-5f7a481757e0",
+      "name": "Trả lời người gọi",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        -80
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.reply || {ok: $json.status_code < 300, reason: $json.reason || null}) }}",
+        "options": {
+          "responseCode": "={{ $json.status_code }}"
+        }
+      }
+    },
+    {
+      "id": "2d7ea9f4-2979-5602-8b40-c7c986a1a0b2",
+      "name": "Trả lời: yêu cầu sai",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        80
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.reply || {ok: $json.status_code < 300, reason: $json.reason || null}) }}",
+        "options": {
+          "responseCode": "={{ $json.status_code }}"
+        }
+      }
+    },
+    {
+      "id": "63808dc6-2041-5deb-a9e0-f90039b7055a",
+      "name": "Sự kiện từ Module 1",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        420
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "m1-events",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "webhookId": "35ae379d-00b3-5f20-8414-013df44a13ff"
+    },
+    {
+      "id": "570b78b2-c005-58d9-9e72-d9db9bd57497",
+      "name": "Cấu hình B",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        420
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "18b0ecf0-d349-5043-b17d-23b8fb816895",
+              "name": "module1_base_url",
+              "value": "http://127.0.0.1:8000",
+              "type": "string"
+            },
+            {
+              "id": "779bb6c3-750d-53d4-80df-8d4f484b6a16",
+              "name": "module2_url",
+              "value": "http://127.0.0.1:8100/v1/briefs/incoming",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "notes": "SỬA Ở ĐÂY sau khi import. Không chứa bí mật nào."
+    },
+    {
+      "id": "82738b5b-7f99-5dee-bc7e-5919fd3abb5d",
+      "name": "Ghép chuỗi cần ký",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        420
+      ],
+      "parameters": {
+        "jsCode": "// ===================================================================\n// Nhánh B · Code node \"Ghép chuỗi cần ký\"\n// ===================================================================\n// Module 1 ký HMAC-SHA256 trên `<X-Module1-Timestamp>.<raw body>` (B3.3).\n// Node này dựng đúng chuỗi đó để node Crypto phía sau tính HMAC.\n//\n// VÌ SAO PHẢI DÙNG RAW BODY: n8n đã parse JSON sẵn trong $json.body, nhưng\n// serialise lại object đó KHÔNG cho ra đúng những byte Module 1 đã ký (thứ tự\n// khoá, khoảng trắng, cách thoát ký tự Unicode đều có thể khác). Webhook node\n// phải bật \"Raw Body\" để bản gốc nằm ở binary property \"data\".\n//\n// VÌ SAO TÁCH HMAC SANG NODE CRYPTO thay vì require('crypto') ở đây: n8n 2.x\n// chặn $env trong Code node và chặn module có sẵn của Node.js nếu không đặt\n// NODE_FUNCTION_ALLOW_BUILTIN. Muốn có secret trong Code node thì phải mở\n// N8N_BLOCK_ENV_ACCESS_IN_NODE=false — tức là lộ MỌI biến môi trường của n8n\n// cho mọi biểu thức. Node Crypto đọc secret từ một credential, nên secret\n// không nằm trong workflow JSON, không nằm trong biến môi trường, và không\n// phải nới lỏng gì.\n\nconst MAX_AGE_S = 300;   // khớp DEFAULT_MAX_AGE_S của module_1/services/webhook.py\n\nconst item = $input.first();\nconst cfg = $('Cấu hình B').first().json;\nconst headers = item.json.headers || {};\n\n// n8n đưa tên header về chữ thường\nconst header = (name) => {\n  const v = headers[name.toLowerCase()];\n  return Array.isArray(v) ? String(v[0]) : (v === undefined ? '' : String(v));\n};\n\nconst base = {\n  module1_base_url: String(cfg.module1_base_url || '').replace(/\\/+$/, ''),\n  module2_url: String(cfg.module2_url || ''),\n  event: header('x-module1-event'),\n  event_id: header('x-module1-event-id'),\n  timestamp: header('x-module1-timestamp'),\n  signature: header('x-module1-signature'),\n  attempt: header('x-module1-delivery-attempt'),\n};\n\nlet raw = null;\nif (item.binary && item.binary.data) {\n  const buf = await this.helpers.getBinaryDataBuffer(0, 'data');\n  raw = buf.toString('utf8');\n}\n\nif (raw === null) {\n  // Cấu hình sai, không phải gói tin sai: trả 500 để Module 1 ghi là thất bại\n  // và người vận hành thấy ngay trong GET /v1/webhooks/deliveries.\n  return [{ json: Object.assign(base, {\n    precheck: 'misconfigured',\n    message: '',\n    reason: 'Webhook node chưa bật \"Raw Body\" nên không xác minh được chữ ký',\n  }) }];\n}\n\nlet payload = null;\ntry {\n  payload = JSON.parse(raw);\n} catch (e) {\n  return [{ json: Object.assign(base, { precheck: 'bad_json', message: '', reason: 'thân request không phải JSON' }) }];\n}\n\nconst ts = Number(base.timestamp);\nconst ageS = Number.isFinite(ts) ? Math.abs(Date.now() / 1000 - ts) : Infinity;\n\nreturn [{ json: Object.assign(base, {\n  precheck: 'ok',\n  // Chuỗi node Crypto sẽ ký. Ghép trên chuỗi đã giải mã UTF-8: body là JSON\n  // UTF-8 hợp lệ nên giải mã rồi mã hoá lại cho đúng từng byte cũ.\n  message: `${base.timestamp}.${raw}`,\n  age_s: Math.round(ageS),\n  fresh: ageS <= MAX_AGE_S,\n  payload,\n}) }];\n"
+      }
+    },
+    {
+      "id": "d3057bcd-9df9-5f5b-a2d8-f49ec7bbd53e",
+      "name": "Tính HMAC-SHA256",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        660,
+        420
+      ],
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ $json.message }}",
+        "dataPropertyName": "expected_hex",
+        "encoding": "hex"
+      },
+      "credentials": {
+        "crypto": {
+          "id": "3ef98ee3-8b83-58a1-9cc9-6a1cfec126f7",
+          "name": "Module 1 webhook secret"
+        }
+      }
+    },
+    {
+      "id": "36bbc3ad-eff6-5e38-8219-6fb16b0234e3",
+      "name": "Kiểm chữ ký và khử trùng lặp",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        420
+      ],
+      "parameters": {
+        "jsCode": "// ===================================================================\n// Nhánh B · Code node \"Kiểm chữ ký và khử trùng lặp\"\n// ===================================================================\n// Nhận chữ ký kỳ vọng từ node Crypto (trường \"expected_hex\"), so với header\n// X-Module1-Signature, rồi quyết định nhánh đi tiếp (trường \"route\"):\n//\n//   reject     -> 401  không ký / ký sai / gói tin quá cũ\n//   error      -> 500  cấu hình n8n sai (chưa bật Raw Body)\n//   duplicate  -> 200  sự kiện đã xử lý rồi (Module 1 gửi lại)\n//   forward    -> brief.approved: lấy brief rồi đẩy sang Module 2\n//   notify     -> các sự kiện còn lại: soạn thông báo\n//\n// VÌ SAO TRẢ 401 CHỨ KHÔNG TRẢ 200 CHO GÓI TIN SAI: Module 1 không thử lại\n// 4xx (B3.3), nên 401 dừng ngay việc gửi lại vô ích, VÀ lượt gửi đó hiện là\n// THẤT BẠI trong nhật ký webhook của Module 1. Trả 200 thì nhật ký báo \"đã\n// giao\" cho một gói tin bị vứt — đúng kiểu lỗi im lặng mà B3.3 đã chống.\n\nconst item = $input.first().json;\n\n// So sánh không rò thời gian. Không dùng crypto.timingSafeEqual được vì Code\n// node của n8n 2.x mặc định không cho require module có sẵn (xem\n// ghep_chuoi_ky.js), nên tự viết: luôn chạy hết độ dài dài hơn, không dừng ở\n// ký tự khác đầu tiên.\nfunction safeEqual(a, b) {\n  if (typeof a !== 'string' || typeof b !== 'string') return false;\n  let diff = a.length ^ b.length;\n  const n = Math.max(a.length, b.length);\n  for (let i = 0; i < n; i++) {\n    diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);\n  }\n  return diff === 0;\n}\n\nconst out = (route, extra) => [{ json: Object.assign({\n  route,\n  source: 'webhook',\n  event: item.event,\n  event_id: item.event_id,\n  module1_base_url: item.module1_base_url,\n  module2_url: item.module2_url,\n}, extra || {}) }];\n\nif (item.precheck === 'misconfigured') {\n  return out('error', { status_code: 500, reason: item.reason });\n}\nif (item.precheck !== 'ok') {\n  return out('reject', { status_code: 400, reason: item.reason || 'gói tin không đọc được' });\n}\nif (!item.signature) {\n  return out('reject', { status_code: 401, reason: 'thiếu header X-Module1-Signature — Module 1 chưa đặt WEBHOOK_SECRET?' });\n}\nconst expected = 'sha256=' + String(item.expected_hex || '');\nif (!safeEqual(expected, item.signature)) {\n  return out('reject', { status_code: 401, reason: 'chữ ký không khớp' });\n}\n// Kiểm tuổi SAU khi kiểm chữ ký: gói tin giả không đáng được báo là \"quá cũ\".\nif (!item.fresh) {\n  return out('reject', { status_code: 401, reason: `gói tin quá cũ (${item.age_s} giây) — có thể là phát lại` });\n}\n\nconst payload = item.payload || {};\n// Header và thân phải nói cùng một sự kiện. Chữ ký phủ thân nhưng KHÔNG phủ\n// header, nên kẻ chặn được gói tin có thể đổi header X-Module1-Event. Vì vậy\n// luôn định tuyến theo payload.event (đã được ký), và từ chối nếu hai bên lệch.\nif (payload.event !== item.event || payload.event_id !== item.event_id) {\n  return out('reject', { status_code: 401, reason: 'header không khớp nội dung đã ký' });\n}\n\nconst store = $getWorkflowStaticData('global');\nstore.seen_events = store.seen_events || {};\nstore.forwarded = store.forwarded || {};\n\nif (store.seen_events[payload.event_id]) {\n  return out('duplicate', { status_code: 200, reason: 'sự kiện đã xử lý' });\n}\n\nconst brief = payload.brief || {};\nconst ctx = {\n  request_id: payload.request_id,\n  brief_id: brief.brief_id || null,\n  topic: brief.topic || null,\n  g2_coverage_pct: brief.g2_coverage_pct,\n  review: payload.review || null,\n  error: payload.error || null,\n};\n\nif (payload.event === 'brief.approved') {\n  if (ctx.brief_id && store.forwarded[ctx.brief_id]) {\n    // Nhánh quét bù (C) đã chuyển brief này rồi\n    return out('duplicate', Object.assign(ctx, { status_code: 200, reason: 'brief đã được chuyển sang Module 2' }));\n  }\n  return out('forward', ctx);\n}\nreturn out('notify', ctx);\n"
+      }
+    },
+    {
+      "id": "dc59a034-b5b9-595f-82df-bf2a044bb26f",
+      "name": "Đi nhánh nào?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1100,
+        420
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "3efdb08a-1435-576e-8744-b70fbfbca927",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "forward",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "forward"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "8976178f-1a14-510b-b6d9-da6755a8d446",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "notify",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "notify"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "96c7707c-1b1f-5e78-b0ea-0a667646d278",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "duplicate",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "duplicate"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a45a5cb7-844d-5b8e-a7c8-6a5aac6cf157",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "reject",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "reject"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "e297c8f0-2261-5862-9e1e-8e86013b52d7",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "error",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "error"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "89f9145b-11b9-5c29-947f-64e0c4deb453",
+      "name": "Soạn thông báo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        460
+      ],
+      "parameters": {
+        "jsCode": "// ===================================================================\n// Nhánh B · Code node \"Soạn thông báo\"\n// ===================================================================\n// research.completed / research.failed / brief.rejected KHÔNG đẩy gì sang\n// Module 2. Quy tắc của B3.2: brief chưa duyệt không bao giờ chảy sang bước\n// viết. Ba sự kiện này chỉ cần báo cho NGƯỜI — người duyệt biết có brief mới,\n// người tạo yêu cầu biết yêu cầu thất bại hoặc bị từ chối.\n//\n// Node \"Gửi thông báo\" phía sau là chỗ để thay bằng Slack / Telegram / Email.\n// Flow không chọn sẵn kênh nào vì mỗi nhóm dùng một kênh khác nhau, và một\n// node Slack chưa có credential sẽ làm hỏng cả flow ngay khi import.\n\nconst item = $input.first().json;\n\nconst text = {\n  'research.completed':\n    `Brief mới chờ duyệt: \"${item.topic || item.request_id}\" (G2 ${item.g2_coverage_pct ?? '?'}%). ` +\n    `Duyệt tại ${item.module1_base_url}/dashboard`,\n  'research.failed':\n    `Yêu cầu ${item.request_id} thất bại: ${item.error || 'không rõ lý do'}`,\n  'brief.rejected':\n    `Brief \"${item.topic || item.request_id}\" bị từ chối bởi ` +\n    `${(item.review && item.review.reviewed_by) || '?'}: ` +\n    `${(item.review && item.review.review_comment) || '(không ghi lý do)'}`,\n}[item.event] || `Sự kiện ${item.event} cho ${item.request_id}`;\n\n// Đánh dấu đã xử lý NGAY ở đây: nhánh này không có bước nào có thể thất bại\n// sau đó, nên không có nguy cơ đánh dấu rồi mới hỏng.\nconst store = $getWorkflowStaticData('global');\nstore.seen_events = store.seen_events || {};\nstore.seen_events[item.event_id] = Date.now();\n\n// Giữ kho khử trùng lặp gọn: static data được lưu cùng workflow, để nó lớn\n// mãi thì mỗi lần chạy lại chậm thêm.\nconst keys = Object.keys(store.seen_events);\nif (keys.length > 2000) {\n  keys.sort((a, b) => store.seen_events[a] - store.seen_events[b])\n      .slice(0, keys.length - 2000)\n      .forEach(k => { delete store.seen_events[k]; });\n}\n\nreturn [{ json: Object.assign({}, item, {\n  notification: text,\n  status_code: 200,\n  reply: { ok: true, event: item.event, event_id: item.event_id, action: 'notified' },\n}) }];\n"
+      }
+    },
+    {
+      "id": "ee7f8922-48ca-5c72-b8d4-e7cca4701ab9",
+      "name": "Gửi thông báo (thay bằng Slack/Email)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        460
+      ],
+      "parameters": {},
+      "notes": "Thay node này bằng Slack / Telegram / Email. Nội dung ở $json.notification"
+    },
+    {
+      "id": "9f8a97cb-5bab-5b70-a06d-131484f6fd5c",
+      "name": "Trả lời: đã nhận",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        460
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.reply || {ok: $json.status_code < 300, reason: $json.reason || null}) }}",
+        "options": {
+          "responseCode": "={{ $json.status_code }}"
+        }
+      }
+    },
+    {
+      "id": "1e8347c8-a12d-5375-ac91-74ce32965a98",
+      "name": "Trả lời: trùng lặp",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        600
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.reply || {ok: $json.status_code < 300, reason: $json.reason || null}) }}",
+        "options": {
+          "responseCode": "={{ $json.status_code }}"
+        }
+      }
+    },
+    {
+      "id": "dd802741-32e6-5c8c-9132-462e21e72b7a",
+      "name": "Trả lời: từ chối",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        720
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.reply || {ok: $json.status_code < 300, reason: $json.reason || null}) }}",
+        "options": {
+          "responseCode": "={{ $json.status_code }}"
+        }
+      }
+    },
+    {
+      "id": "833d2866-55cf-5a38-97a4-a87bcffc3dc6",
+      "name": "Trả lời: lỗi cấu hình",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        840
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.reply || {ok: $json.status_code < 300, reason: $json.reason || null}) }}",
+        "options": {
+          "responseCode": "={{ $json.status_code }}"
+        }
+      }
+    },
+    {
+      "id": "990d3617-cc56-5bad-8612-7ca471a530cb",
+      "name": "Chuẩn bị chuyển tiếp",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        220
+      ],
+      "parameters": {
+        "jsCode": "// ===================================================================\n// Dùng chung B + C · Code node \"Chuẩn bị chuyển tiếp\"\n// ===================================================================\n// Điểm hội tụ của nhánh B (webhook brief.approved) và nhánh C (quét bù). Các\n// node phía sau tham chiếu $('Chuẩn bị chuyển tiếp').item để lấy lại ngữ cảnh\n// sau mỗi lệnh HTTP, vì HTTP Request thay toàn bộ $json bằng phản hồi.\n//\n// Kiểm cấu hình ở đây, một lần, trước khi gọi mạng: thiếu module2_url thì\n// báo đúng tên trường cần điền, không để HTTP Request báo \"Invalid URL\".\n\nreturn $input.all().map(({ json }) => {\n  if (!json.module2_url || !/^https?:\\/\\//i.test(json.module2_url)) {\n    throw new Error('Chưa điền module2_url trong node \"Cấu hình B\"/\"Cấu hình C\" — không biết gửi brief đi đâu');\n  }\n  if (!json.module1_base_url) {\n    throw new Error('Chưa điền module1_base_url trong node cấu hình');\n  }\n  if (!json.request_id) {\n    throw new Error('Sự kiện không có request_id');\n  }\n  return { json };\n});\n"
+      }
+    },
+    {
+      "id": "f0bef609-d2ad-5245-a149-eb3c833d4d29",
+      "name": "Lấy brief đầy đủ",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        220
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.module1_base_url }}/v1/research/{{ $json.request_id }}/brief",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": false
+    },
+    {
+      "id": "f23004cf-29f0-58f8-9cc2-ff391c4edcb4",
+      "name": "Đóng gói cho Module 2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        220
+      ],
+      "parameters": {
+        "jsCode": "// ===================================================================\n// Dùng chung B + C · Code node \"Đóng gói cho Module 2\"\n// ===================================================================\n// Chạy cho TỪNG item (mode runOnceForEachItem). Nhận phản hồi của\n// GET /v1/research/{id}/brief và dựng gói tin gửi sang Module 2.\n//\n// Nguồn đường dẫn: lấy module1_base_url từ cấu hình, KHÔNG lấy links.brief\n// trong payload webhook. links.* dựng từ PUBLIC_BASE_URL của Module 1, thường\n// là http://localhost:8000 — đúng với trình duyệt của người dùng, nhưng sai\n// khi n8n chạy trong Docker hoặc trên máy khác.\n\nconst res = $json;\nconst ctx = $('Chuẩn bị chuyển tiếp').item.json;\n\nif (res.error) {\n  const msg = typeof res.error === 'string' ? res.error : (res.error.message || JSON.stringify(res.error));\n  // Ném lỗi: với nhánh webhook, n8n trả 500 nên Module 1 THỬ LẠI (đúng ý);\n  // với nhánh quét bù, brief chưa được đánh dấu nên lần quét sau thử lại.\n  throw new Error(`Không lấy được brief ${ctx.request_id} từ Module 1: ${msg}`);\n}\nconst code = Number(res.statusCode) || 0;\nif (code !== 200) {\n  throw new Error(`Lấy brief ${ctx.request_id} nhận HTTP ${code}`);\n}\n\nconst brief = res.body || {};\nconst review = ctx.review || {};\n\n// Kiểm lại ngay trước khi đẩy đi. Giữa lúc duyệt và lúc chuyển, người duyệt\n// có thể đã đổi ý; và brief không đạt kiểm chứng thì không được tới Module 2\n// dù vì lý do gì (cam kết G2).\nconst validation = (brief.metadata || {}).validation || {};\nif (validation.passed === false) {\n  throw new Error(`Brief ${brief.brief_id} không đạt kiểm chứng (G2 ${validation.coverage_after_pct}%), không chuyển`);\n}\nif (ctx.brief_id && brief.brief_id && ctx.brief_id !== brief.brief_id) {\n  throw new Error(`brief_id lệch: sự kiện nói ${ctx.brief_id}, Module 1 trả ${brief.brief_id}`);\n}\n\nreturn { json: Object.assign({}, ctx, {\n  brief_id: brief.brief_id,\n  module2_body: {\n    event: 'brief.ready',\n    source: 'module_1',\n    delivered_via: ctx.source,          // 'webhook' hoặc 'quet_bu' — để Module 2 đo được tỉ lệ mất webhook\n    request_id: ctx.request_id,\n    brief_id: brief.brief_id,\n    review: {\n      review_status: review.review_status || 'approved',\n      reviewed_by: review.reviewed_by || null,\n      reviewed_at: review.reviewed_at || null,\n      review_comment: review.review_comment || null,\n    },\n    brief,\n  },\n}) };\n",
+        "mode": "runOnceForEachItem"
+      }
+    },
+    {
+      "id": "33c71315-770f-526b-8a19-b9eeb2586432",
+      "name": "Gửi brief sang Module 2",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1980,
+        220
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.module2_url }}",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Idempotency-Key",
+              "value": "={{ $json.brief_id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.module2_body) }}"
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": false
+    },
+    {
+      "id": "bb7532de-03d4-54d8-bc05-83d5ff4db16d",
+      "name": "Ghi đã chuyển",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        220
+      ],
+      "parameters": {
+        "jsCode": "// ===================================================================\n// Dùng chung B + C · Code node \"Ghi đã chuyển\"\n// ===================================================================\n// Chạy cho TỪNG item. Chỉ đánh dấu \"đã chuyển\" SAU KHI Module 2 trả 2xx.\n// Đánh dấu trước rồi mới gửi thì một lần Module 2 sập sẽ làm brief đó bị coi\n// là đã giao — và cả webhook gửi lại lẫn lượt quét bù đều bỏ qua nó mãi mãi.\n\nconst res = $json;\nconst ctx = $('Đóng gói cho Module 2').item.json;\n\nif (res.error) {\n  const msg = typeof res.error === 'string' ? res.error : (res.error.message || JSON.stringify(res.error));\n  throw new Error(`Module 2 không nhận brief ${ctx.brief_id}: ${msg}`);\n}\nconst code = Number(res.statusCode) || 0;\nif (code < 200 || code >= 300) {\n  throw new Error(`Module 2 trả HTTP ${code} cho brief ${ctx.brief_id}`);\n}\n\nconst store = $getWorkflowStaticData('global');\nstore.forwarded = store.forwarded || {};\nstore.seen_events = store.seen_events || {};\nstore.forwarded[ctx.brief_id] = Date.now();\nif (ctx.event_id) store.seen_events[ctx.event_id] = Date.now();\n\nfor (const key of ['forwarded', 'seen_events']) {\n  const ids = Object.keys(store[key]);\n  if (ids.length > 2000) {\n    ids.sort((a, b) => store[key][a] - store[key][b])\n       .slice(0, ids.length - 2000)\n       .forEach(k => { delete store[key][k]; });\n  }\n}\n\nreturn { json: {\n  source: ctx.source,\n  status_code: 200,\n  reply: {\n    ok: true,\n    event: ctx.event,\n    event_id: ctx.event_id,\n    action: 'forwarded_to_module_2',\n    brief_id: ctx.brief_id,\n    module2_status: code,\n  },\n} };\n",
+        "mode": "runOnceForEachItem"
+      }
+    },
+    {
+      "id": "9276fb2d-deba-5854-a98c-f3f503b9e8df",
+      "name": "Ai đang chờ trả lời?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2420,
+        220
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c9da60a1-db87-530c-a81d-b76feef4fff6",
+                    "leftValue": "={{ $json.source }}",
+                    "rightValue": "webhook",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "webhook"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "918179e5-200f-53e7-8370-0099794c327f",
+                    "leftValue": "={{ $json.source }}",
+                    "rightValue": "quet_bu",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "quet_bu"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "9cbeb5d2-c517-5b52-9260-8716f30b3939",
+      "name": "Trả lời: đã chuyển",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        160
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.reply || {ok: $json.status_code < 300, reason: $json.reason || null}) }}",
+        "options": {
+          "responseCode": "={{ $json.status_code }}"
+        }
+      }
+    },
+    {
+      "id": "ce1024b8-1e2b-5c97-a614-c1ac78c60a66",
+      "name": "Kết thúc quét bù",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "01ed0f14-d7e6-5622-ba1f-268416d2c7ad",
+      "name": "Quét bù định kỳ",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        -300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "notes": "Mặc định mỗi 15 phút"
+    },
+    {
+      "id": "c8306a94-4688-51b2-9e49-7471cd73642b",
+      "name": "Cấu hình C",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        -300
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f4b46a8a-16d2-5f0f-b47d-c15ce4c7bf23",
+              "name": "module1_base_url",
+              "value": "http://127.0.0.1:8000",
+              "type": "string"
+            },
+            {
+              "id": "6e96e638-d760-52db-890d-4126a7274c06",
+              "name": "module2_url",
+              "value": "http://127.0.0.1:8100/v1/briefs/incoming",
+              "type": "string"
+            },
+            {
+              "id": "2f3c1f22-4a2c-56df-8a89-b2fdcbb4a64b",
+              "name": "quet_bu_lui_gio",
+              "value": "24",
+              "type": "string"
+            },
+            {
+              "id": "1b884c28-e6d7-523a-8c73-524cdda61d63",
+              "name": "quet_bu_toi_da_moi_lan",
+              "value": "10",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "notes": "SỬA Ở ĐÂY sau khi import. Không chứa bí mật nào."
+    },
+    {
+      "id": "77d0efb0-0b89-5e0f-ad23-277face0ded5",
+      "name": "Lấy brief đã duyệt",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        -300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.module1_base_url }}/v1/briefs",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "review_status",
+              "value": "approved"
+            },
+            {
+              "name": "limit",
+              "value": "200"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": false
+    },
+    {
+      "id": "953c2735-9226-569a-b041-1f59150bdca7",
+      "name": "Tách danh sách brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        -300
+      ],
+      "parameters": {
+        "jsCode": "// ===================================================================\n// Nhánh C · Code node \"Tách danh sách brief\"\n// ===================================================================\n// HTTP Request trả phản hồi đầy đủ {statusCode, body} — body là MẢNG brief.\n// Tách mảng thành từng item. Lỗi thì ném ra để lượt quét hiện là THẤT BẠI\n// trong danh sách Executions của n8n; im lặng trả rỗng thì không ai biết\n// lưới an toàn đã thủng.\n\nconst res = $input.first().json;\n\nif (res.error) {\n  const msg = typeof res.error === 'string' ? res.error : (res.error.message || JSON.stringify(res.error));\n  throw new Error(`Quét bù: không gọi được Module 1: ${msg}`);\n}\nconst code = Number(res.statusCode) || 0;\nif (code !== 200) {\n  throw new Error(`Quét bù: GET /v1/briefs trả HTTP ${code}` +\n                  (code === 401 ? ' — Module 1 bật API_KEY, xem README mục xác thực' : ''));\n}\nif (!Array.isArray(res.body)) {\n  throw new Error('Quét bù: GET /v1/briefs không trả về mảng');\n}\nreturn res.body.map(b => ({ json: b }));\n"
+      }
+    },
+    {
+      "id": "6fbe818e-70af-5641-96f4-9dcd2aea562a",
+      "name": "Lọc brief chưa chuyển",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        -300
+      ],
+      "parameters": {
+        "jsCode": "// ===================================================================\n// Nhánh C · Code node \"Lọc brief chưa chuyển\"\n// ===================================================================\n// LƯỚI AN TOÀN cho webhook. B3.3 ghi rõ giới hạn: Module 1 KHÔNG có hàng đợi\n// bền, nên nếu Module 1 tắt giữa lúc đang thử gửi lại, hoặc n8n tắt đúng lúc\n// sự kiện tới, thì sự kiện brief.approved đó mất — và Module 2 không bao giờ\n// nhận được một brief đã duyệt.\n//\n// Nhánh này định kỳ hỏi GET /v1/briefs?review_status=approved và chuyển những\n// brief CHƯA chuyển. Nó thay cho bước \"poll\" trong kế hoạch ban đầu: không\n// poll trạng thái từng yêu cầu (webhook đã lo), chỉ quét bù đúng một thứ có\n// hậu quả nếu mất.\n//\n// Khử trùng lặp với nhánh B qua cùng một kho static data: forwarded[brief_id].\n\nconst cfg = $('Cấu hình C').first().json;\nconst items = $input.all().map(i => i.json).filter(b => b && b.brief_id);\n\nconst store = $getWorkflowStaticData('global');\nstore.forwarded = store.forwarded || {};\n\n// Lần chạy ĐẦU TIÊN sau khi kích hoạt: chỉ nhận brief duyệt trong N giờ gần\n// đây. Không có mốc này thì kích hoạt flow trên một Module 1 đã chạy lâu sẽ\n// đổ toàn bộ brief cũ sang Module 2 một lượt.\nconst lookbackH = Number(cfg.quet_bu_lui_gio);\nif (!store.scan_since) {\n  const hours = Number.isFinite(lookbackH) && lookbackH >= 0 ? lookbackH : 24;\n  store.scan_since = Date.now() - hours * 3600 * 1000;\n}\n\nconst maxPerRun = Number(cfg.quet_bu_toi_da_moi_lan) || 10;\nconst since = store.scan_since;\n\nconst pending = items.filter(b => {\n  if (store.forwarded[b.brief_id]) return false;\n  const t = Date.parse(b.reviewed_at || '');\n  return Number.isFinite(t) ? t >= since : false;\n});\n\n// Cũ trước: brief duyệt sớm nhất được chuyển trước\npending.sort((a, b) => Date.parse(a.reviewed_at) - Date.parse(b.reviewed_at));\n\nreturn pending.slice(0, maxPerRun).map(b => ({\n  json: {\n    source: 'quet_bu',\n    event: 'brief.approved',\n    event_id: null,\n    request_id: b.request_id,\n    brief_id: b.brief_id,\n    topic: b.topic,\n    review: { review_status: b.review_status, reviewed_by: b.reviewed_by, reviewed_at: b.reviewed_at },\n    module1_base_url: String(cfg.module1_base_url || '').replace(/\\/+$/, ''),\n    module2_url: String(cfg.module2_url || ''),\n  },\n}));\n"
+      }
+    },
+    {
+      "id": "cc4986b8-58d0-55dd-a396-b2c00b7913b3",
+      "name": "Ghi chú",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -620
+      ],
+      "parameters": {
+        "content": "## Module 1 — Research Insight Service (B4.3)\n**Sau khi import, làm 3 việc** (chi tiết: module_1/n8n/README.md):\n1. Tạo credential **Crypto** tên `Module 1 webhook secret`, dán cùng giá trị với `WEBHOOK_SECRET` của Module 1, gắn vào node *Tính HMAC-SHA256*.\n2. Sửa 3 node **Cấu hình A/B/C** (địa chỉ Module 1, Module 2).\n3. Ở Module 1 đặt `WEBHOOK_URL=<n8n>/webhook/m1-events`, rồi kích hoạt flow.\n\nSửa code trong `module_1/n8n/code/*.js` rồi chạy `build_flow.py` — sửa trong giao diện thì lần build sau sẽ ghi đè.",
+        "height": 260,
+        "width": 760
+      }
+    }
+  ],
+  "connections": {
+    "Nhận yêu cầu nghiên cứu": {
+      "main": [
+        [
+          {
+            "node": "Cấu hình A",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cấu hình A": {
+      "main": [
+        [
+          {
+            "node": "Dựng research_request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dựng research_request": {
+      "main": [
+        [
+          {
+            "node": "Yêu cầu hợp lệ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Yêu cầu hợp lệ?": {
+      "main": [
+        [
+          {
+            "node": "Gửi POST /v1/research",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Trả lời: yêu cầu sai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gửi POST /v1/research": {
+      "main": [
+        [
+          {
+            "node": "Đọc phản hồi Module 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đọc phản hồi Module 1": {
+      "main": [
+        [
+          {
+            "node": "Trả lời người gọi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sự kiện từ Module 1": {
+      "main": [
+        [
+          {
+            "node": "Cấu hình B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cấu hình B": {
+      "main": [
+        [
+          {
+            "node": "Ghép chuỗi cần ký",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ghép chuỗi cần ký": {
+      "main": [
+        [
+          {
+            "node": "Tính HMAC-SHA256",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tính HMAC-SHA256": {
+      "main": [
+        [
+          {
+            "node": "Kiểm chữ ký và khử trùng lặp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kiểm chữ ký và khử trùng lặp": {
+      "main": [
+        [
+          {
+            "node": "Đi nhánh nào?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đi nhánh nào?": {
+      "main": [
+        [
+          {
+            "node": "Chuẩn bị chuyển tiếp",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Soạn thông báo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Trả lời: trùng lặp",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Trả lời: từ chối",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Trả lời: lỗi cấu hình",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Soạn thông báo": {
+      "main": [
+        [
+          {
+            "node": "Gửi thông báo (thay bằng Slack/Email)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gửi thông báo (thay bằng Slack/Email)": {
+      "main": [
+        [
+          {
+            "node": "Trả lời: đã nhận",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chuẩn bị chuyển tiếp": {
+      "main": [
+        [
+          {
+            "node": "Lấy brief đầy đủ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy brief đầy đủ": {
+      "main": [
+        [
+          {
+            "node": "Đóng gói cho Module 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đóng gói cho Module 2": {
+      "main": [
+        [
+          {
+            "node": "Gửi brief sang Module 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gửi brief sang Module 2": {
+      "main": [
+        [
+          {
+            "node": "Ghi đã chuyển",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ghi đã chuyển": {
+      "main": [
+        [
+          {
+            "node": "Ai đang chờ trả lời?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ai đang chờ trả lời?": {
+      "main": [
+        [
+          {
+            "node": "Trả lời: đã chuyển",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Kết thúc quét bù",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quét bù định kỳ": {
+      "main": [
+        [
+          {
+            "node": "Cấu hình C",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cấu hình C": {
+      "main": [
+        [
+          {
+            "node": "Lấy brief đã duyệt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy brief đã duyệt": {
+      "main": [
+        [
+          {
+            "node": "Tách danh sách brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tách danh sách brief": {
+      "main": [
+        [
+          {
+            "node": "Lọc brief chưa chuyển",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lọc brief chưa chuyển": {
+      "main": [
+        [
+          {
+            "node": "Chuẩn bị chuyển tiếp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "pinData": {},
+  "active": false,
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

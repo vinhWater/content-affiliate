@@ -1,0 +1,770 @@
+{
+  "schema_version": "brief.v2",
+  "brief_id": "br_c7de7dcb",
+  "research_id": "rq_sample_10",
+  "topic": "[MOCK] Hướng dẫn chọn mua dựa trên dữ liệu đã thu thập",
+  "audience": {
+    "persona": "[MOCK] Người mua đang so sánh lựa chọn",
+    "intent": "commercial investigation"
+  },
+  "pain_points": [
+    {
+      "text": "[MOCK] Sản phẩm xuống chất lượng sau vài tháng sử dụng",
+      "evidence": [
+        "review:1",
+        "review:2",
+        "review:3"
+      ],
+      "weight": 0.78
+    },
+    {
+      "text": "[MOCK] Thông tin bảo hành không rõ ràng khi mua online",
+      "evidence": [
+        "review:1"
+      ],
+      "weight": 0.44
+    }
+  ],
+  "audience_insights": {
+    "summary": "[MOCK] Người mua quan tâm độ bền và chính sách bảo hành",
+    "desires": [
+      {
+        "text": "[MOCK] Muốn sản phẩm dùng được cả ngày mà không phải bảo trì",
+        "evidence": [
+          "review:1"
+        ],
+        "weight": 0.33,
+        "severity": 2,
+        "frequency": 1
+      }
+    ],
+    "objections": [
+      {
+        "text": "[MOCK] Lo ngại hàng không giống mô tả khi mua online",
+        "evidence": [
+          "review:4"
+        ],
+        "weight": 0.44,
+        "severity": 3,
+        "frequency": 1
+      }
+    ]
+  },
+  "products": [
+    {
+      "name": "Điện thoại Samsung Galaxy S25 5G 12GB/256GB",
+      "affiliate_url": "https://www.thegioididong.com/dtdd/samsung-galaxy-s25",
+      "facts": {
+        "weight": "Khối lượng 162g - Dày 7 mm - D",
+        "material": "Khung nhôm & Mặt lưng kính cường lực",
+        "dimensions": " 6.7\"",
+        "battery": "4000 mAh",
+        "screen": "Dynamic AMOLED 2X",
+        "cpu": "4.47 GHz",
+        "warranty": "12 tháng"
+      },
+      "fact_sources": [
+        "product_page:1"
+      ]
+    }
+  ],
+  "angle": "[MOCK] So sánh dựa trên trải nghiệm thật và thông số có nguồn",
+  "outline": [
+    {
+      "h2": "[MOCK] Vấn đề người dùng đang gặp",
+      "points": [
+        "Nêu các vấn đề đã gom cụm được"
+      ],
+      "evidence": [
+        "review:1",
+        "review:2"
+      ],
+      "h3": [
+        "Biểu hiện thường thấy"
+      ]
+    },
+    {
+      "h2": "[MOCK] Thông tin xác minh được của sản phẩm",
+      "points": [
+        "Liệt kê thông số có nguồn"
+      ],
+      "evidence": [
+        "product_page:1"
+      ],
+      "h3": []
+    },
+    {
+      "h2": "[MOCK] Lưu ý trước khi mua",
+      "points": [
+        "Đối chiếu chính sách bảo hành trước khi quyết định"
+      ],
+      "evidence": [],
+      "h3": []
+    }
+  ],
+  "formats": [
+    "blog",
+    "video_script"
+  ],
+  "eeat_requirements": [
+    "Dẫn nguồn cho mọi thông số sản phẩm",
+    "Nêu rõ trải nghiệm thực tế đến từ người dùng, không phải từ AI",
+    "Công bố minh bạch liên kết affiliate"
+  ],
+  "gaps": [
+    "Chưa có nguồn trải nghiệm thực tế (user_experience) — thiếu chữ 'Experience' của E-E-A-T, cần người dùng bổ sung",
+    "Chưa lấy được nhận xét người mua từ https://www.thegioididong.com/dtdd/samsung-galaxy-s25",
+    "Loại 1 insight do LLM không chỉ ra được nguồn hợp lệ",
+    "Chỉ có 4 insight có nguồn (2 vấn đề, 1 mong muốn, 1 phản đối), cần ít nhất 5",
+    "Chưa có trải nghiệm thực tế của người dùng (role=user_experience)",
+    "Chưa phân tích đối thủ nên chưa biết khoảng trống nội dung",
+    "Câu hỏi bài viết cần trả lời: [MOCK] giá trị mẫu cho 'question'",
+    "Đã gỡ 'price' của Điện thoại Samsung Galaxy S25 5G 12GB/256GB: con số nằm trong khối giảm giá, khuyến mãi, phiếu mua hàng, không phải giá bán của sản phẩm"
+  ],
+  "lang": "vi",
+  "metadata": {
+    "request_id": "rq_sample_10",
+    "elapsed_s": 0.183,
+    "steps_executed": 46,
+    "evidence_count": 5,
+    "evidence_by_kind": {
+      "product_page": 1,
+      "review": 4
+    },
+    "pain_points": 2,
+    "products": 1,
+    "gaps": 8,
+    "todo_progress": {
+      "pending": 0,
+      "in_progress": 0,
+      "done": 14,
+      "skipped": 2
+    },
+    "validation_errors": 6,
+    "budget": {
+      "max_sources": 8,
+      "sources_used": 5,
+      "sources_remaining": 3,
+      "max_llm_cost_usd": 0.05,
+      "cost_used_usd": 0.0,
+      "cost_remaining_usd": 0.05,
+      "max_rounds": 3,
+      "rounds_used": 2,
+      "stop_reason": "no_new_source_found",
+      "stop_reasons": [
+        "no_new_source_found"
+      ]
+    },
+    "usage": {
+      "label": "rq_sample_10",
+      "llm_calls": 6,
+      "prompt_tokens": 9903,
+      "completion_tokens": 1445,
+      "total_tokens": 11348,
+      "cost_usd": 0.0,
+      "projected_cost_usd": 0.0071214,
+      "llm_latency_s": 0.0,
+      "price_estimated": false,
+      "by_tier": {
+        "cheap": {
+          "calls": 5,
+          "tokens": 9318,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0050064
+        },
+        "strong": {
+          "calls": 1,
+          "tokens": 2030,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.002115
+        }
+      },
+      "by_agent": {
+        "plan": {
+          "calls": 1,
+          "tokens": 772,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0005022
+        },
+        "fact_collector": {
+          "calls": 1,
+          "tokens": 4940,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.001856
+        },
+        "gap_filling": {
+          "calls": 2,
+          "tokens": 1936,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0013948
+        },
+        "pain_point": {
+          "calls": 1,
+          "tokens": 1670,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0012534
+        },
+        "synthesizer": {
+          "calls": 1,
+          "tokens": 2030,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.002115
+        }
+      }
+    },
+    "plan": {
+      "graph_version": "research_graph.v1",
+      "prompt_version": "planner.v1",
+      "planned_nodes": [
+        "plan",
+        "fact",
+        "pain",
+        "gap",
+        "synthesize",
+        "finalize"
+      ],
+      "skipped_nodes": {
+        "serp": "request không có từ khoá hay bài đối thủ"
+      },
+      "research_questions": [
+        {
+          "question": "[MOCK] giá trị mẫu cho 'question'",
+          "why": "[MOCK] giá trị mẫu cho 'why'",
+          "evidence_needed": "url:1"
+        },
+        {
+          "question": "[MOCK] giá trị mẫu cho 'question'",
+          "why": "[MOCK] giá trị mẫu cho 'why'",
+          "evidence_needed": "url:1"
+        }
+      ],
+      "todo_ids": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ]
+    },
+    "fact_collector": {
+      "engine_default": "auto",
+      "urls_processed": 4,
+      "httpx_pages": 0,
+      "openclaw_pages": 0,
+      "escalated_to_openclaw": 4,
+      "cache_hits": 4,
+      "errors": 4,
+      "blocked_by_robots": 0,
+      "cache_size": 40,
+      "fetch_policy": {
+        "respect_robots": false,
+        "delay_s": 0.0,
+        "on_error": "allow",
+        "domains_checked": 0,
+        "checks": 22,
+        "allowed": 22,
+        "blocked_by_robots": 0,
+        "robots_fetched": 0,
+        "robots_missing": 0,
+        "robots_unknown": 0,
+        "waits": 0,
+        "total_wait_s": 0.0
+      },
+      "text_only_sources": 4
+    },
+    "audience_insights": {
+      "prompt_version": "pain_point.v1",
+      "summary": "[MOCK] Người mua quan tâm độ bền và chính sách bảo hành",
+      "desires": [
+        {
+          "text": "[MOCK] Muốn sản phẩm dùng được cả ngày mà không phải bảo trì",
+          "evidence": [
+            "review:1"
+          ],
+          "severity": 2,
+          "frequency": 1,
+          "weight": 0.33
+        }
+      ],
+      "objections": [
+        {
+          "text": "[MOCK] Lo ngại hàng không giống mô tả khi mua online",
+          "evidence": [
+            "review:4"
+          ],
+          "severity": 3,
+          "frequency": 1,
+          "weight": 0.44
+        }
+      ],
+      "counts": {
+        "pain": 2,
+        "desire": 1,
+        "objection": 1
+      },
+      "rejected_no_evidence": [
+        "pain: [MOCK] Insight bịa nguồn, phải bị loại"
+      ],
+      "note": "desire/objection để ở metadata vì brief.v1 chỉ có trường pain_points — cần bàn với nhóm Module 2 nếu muốn nâng brief.v2"
+    },
+    "gap_filling": {
+      "prompt_version": "gap_filling.v1",
+      "criteria": {
+        "min_insights": 5,
+        "min_reviews": 3,
+        "required_product_facts": [
+          "price",
+          "warranty"
+        ]
+      },
+      "rounds_used": 2,
+      "max_rounds": 3,
+      "stop_reason": "no_new_source_found",
+      "queries_used": [
+        "Điện thoại Samsung Galaxy S25 5G 12GB/256GB review nhược điểm site:reddit.com",
+        "Điện thoại Samsung Galaxy S25 5G 12GB/256GB đánh giá sau 6 tháng sử dụng",
+        "Điện thoại Samsung Galaxy S25 5G 12GB/256GB có nên mua không site:voz.vn",
+        "Điện thoại Samsung Galaxy S25 5G 12GB/256GB lỗi thường gặp người dùng phản ánh",
+        "Điện thoại Samsung Galaxy S25 5G 12GB/256GB so sánh thực tế người dùng tinhte",
+        "Điện thoại Samsung Galaxy S25 5G 12GB/256GB đánh giá thật từ người đã mua"
+      ],
+      "sources_rejected_as_irrelevant": 0,
+      "rounds": [
+        {
+          "round": 1,
+          "audit": {
+            "sufficient": false,
+            "missing": [
+              "Chỉ có 0 insight có nguồn (0 vấn đề, 0 mong muốn, 0 phản đối), cần ít nhất 5",
+              "Chỉ có 0 nhận xét người mua, cần ít nhất 3",
+              "Chưa có trải nghiệm thực tế của người dùng (role=user_experience)",
+              "Chưa phân tích đối thủ nên chưa biết khoảng trống nội dung"
+            ],
+            "products_missing_facts": {},
+            "pain_points": 0,
+            "desires": 0,
+            "objections": 0,
+            "total_insights": 0,
+            "reviews": 0,
+            "has_user_experience": false,
+            "has_competitor_analysis": false
+          },
+          "queries": [
+            "Điện thoại Samsung Galaxy S25 5G 12GB/256GB review nhược điểm site:reddit.com",
+            "Điện thoại Samsung Galaxy S25 5G 12GB/256GB đánh giá sau 6 tháng sử dụng",
+            "Điện thoại Samsung Galaxy S25 5G 12GB/256GB có nên mua không site:voz.vn"
+          ],
+          "new_sources": 4,
+          "action": "searched",
+          "progress": {
+            "before": [
+              0,
+              4,
+              1,
+              2
+            ],
+            "after": [
+              4,
+              4,
+              1,
+              2
+            ],
+            "improved": true
+          }
+        },
+        {
+          "round": 2,
+          "audit": {
+            "sufficient": false,
+            "missing": [
+              "Chỉ có 4 insight có nguồn (2 vấn đề, 1 mong muốn, 1 phản đối), cần ít nhất 5",
+              "Chưa có trải nghiệm thực tế của người dùng (role=user_experience)",
+              "Chưa phân tích đối thủ nên chưa biết khoảng trống nội dung"
+            ],
+            "products_missing_facts": {},
+            "pain_points": 2,
+            "desires": 1,
+            "objections": 1,
+            "total_insights": 4,
+            "reviews": 4,
+            "has_user_experience": false,
+            "has_competitor_analysis": false
+          },
+          "queries": [
+            "Điện thoại Samsung Galaxy S25 5G 12GB/256GB lỗi thường gặp người dùng phản ánh",
+            "Điện thoại Samsung Galaxy S25 5G 12GB/256GB so sánh thực tế người dùng tinhte",
+            "Điện thoại Samsung Galaxy S25 5G 12GB/256GB đánh giá thật từ người đã mua"
+          ],
+          "new_sources": 0,
+          "action": "searched"
+        }
+      ],
+      "final_audit": {
+        "sufficient": false,
+        "missing": [
+          "Chỉ có 4 insight có nguồn (2 vấn đề, 1 mong muốn, 1 phản đối), cần ít nhất 5",
+          "Chưa có trải nghiệm thực tế của người dùng (role=user_experience)",
+          "Chưa phân tích đối thủ nên chưa biết khoảng trống nội dung"
+        ],
+        "products_missing_facts": {},
+        "pain_points": 2,
+        "desires": 1,
+        "objections": 1,
+        "total_insights": 4,
+        "reviews": 4,
+        "has_user_experience": false,
+        "has_competitor_analysis": false
+      }
+    },
+    "synthesis": {
+      "prompt_version": "synthesizer.v1",
+      "model_tier": "strong",
+      "topic": "[MOCK] Hướng dẫn chọn mua dựa trên dữ liệu đã thu thập",
+      "audience": {
+        "persona": "[MOCK] Người mua đang so sánh lựa chọn",
+        "intent": "commercial investigation"
+      },
+      "angle": "[MOCK] So sánh dựa trên trải nghiệm thật và thông số có nguồn",
+      "outline": [
+        {
+          "h2": "[MOCK] Vấn đề người dùng đang gặp",
+          "h3": [
+            "Biểu hiện thường thấy"
+          ],
+          "points": [
+            "Nêu các vấn đề đã gom cụm được"
+          ],
+          "evidence": [
+            "review:1",
+            "review:2"
+          ]
+        },
+        {
+          "h2": "[MOCK] Thông tin xác minh được của sản phẩm",
+          "h3": [],
+          "points": [
+            "Liệt kê thông số có nguồn"
+          ],
+          "evidence": [
+            "product_page:1"
+          ]
+        },
+        {
+          "h2": "[MOCK] Lưu ý trước khi mua",
+          "h3": [],
+          "points": [
+            "Đối chiếu chính sách bảo hành trước khi quyết định"
+          ],
+          "evidence": []
+        }
+      ],
+      "eeat_requirements": [
+        "Dẫn nguồn cho mọi thông số sản phẩm",
+        "Nêu rõ trải nghiệm thực tế đến từ người dùng, không phải từ AI",
+        "Công bố minh bạch liên kết affiliate"
+      ],
+      "sections_dropped": [
+        "[MOCK] Mục bịa nguồn, phải bị loại"
+      ]
+    },
+    "graph": {
+      "version": "research_graph.v1",
+      "visited": [
+        "plan",
+        "fact",
+        "pain",
+        "gap",
+        "synthesize",
+        "finalize"
+      ],
+      "skipped": [
+        "serp"
+      ],
+      "stop_reason": "no_new_source_found",
+      "checkpointer": "MemorySaver"
+    },
+    "pending_steps": {},
+    "pain_points_source": "Pain-point Analyst (gom cụm bằng LLM, xếp hạng theo severity + frequency)",
+    "outline_source": "Insight Synthesizer, LLM tier strong (synthesizer.v1)",
+    "validation": {
+      "validator_version": "validator.v1",
+      "passed": true,
+      "total_claims": 8,
+      "sourced_claims": 7,
+      "removed_claims": 0,
+      "exempted_claims": 1,
+      "coverage_before_pct": 87.5,
+      "coverage_after_pct": 100.0,
+      "evidence_ids": {
+        "checked": 10,
+        "invalid": 0,
+        "invalid_list": []
+      },
+      "product_facts": {
+        "checked": 8,
+        "absent_from_source": 0,
+        "far_from_product_name": 0,
+        "promo_block_not_a_price": 1,
+        "unverifiable": 0
+      },
+      "products_merged": 0,
+      "by_kind": {
+        "pain_point": {
+          "total": 2,
+          "sourced": 2,
+          "removed": 0,
+          "exempted": 0
+        },
+        "desire": {
+          "total": 1,
+          "sourced": 1,
+          "removed": 0,
+          "exempted": 0
+        },
+        "objection": {
+          "total": 1,
+          "sourced": 1,
+          "removed": 0,
+          "exempted": 0
+        },
+        "product": {
+          "total": 1,
+          "sourced": 1,
+          "removed": 0,
+          "exempted": 0
+        },
+        "outline_section": {
+          "total": 3,
+          "sourced": 2,
+          "removed": 0,
+          "exempted": 1
+        }
+      },
+      "issues": [
+        {
+          "claim_kind": "product",
+          "target": "Điện thoại Samsung Galaxy S25 5G 12GB/256GB · price=3,890,000",
+          "reason": "con số chỉ xuất hiện trong khối khuyến mãi/trả góp (dấu hiệu: giảm giá, khuyến mãi, phiếu mua hàng) — không phải giá bán",
+          "action": "fact_removed"
+        },
+        {
+          "claim_kind": "outline_section",
+          "target": "[MOCK] Lưu ý trước khi mua",
+          "reason": "mục kết luận không nêu con số nên được miễn yêu cầu nguồn",
+          "action": "exempted"
+        }
+      ],
+      "issues_total": 2
+    },
+    "orchestrator": "langgraph",
+    "normalizer": {
+      "modes": [
+        "A"
+      ],
+      "mode_label": "A. URL",
+      "items_in": 1,
+      "items_out": 1,
+      "duplicates_removed": 0,
+      "files_parsed": 0,
+      "files_failed": 0,
+      "products_from_files": 0,
+      "reviews_from_files": 0,
+      "urls_from_files": 0,
+      "llm_calls": 0,
+      "extracted": [],
+      "warnings": []
+    },
+    "todos": [
+      {
+        "id": "t1",
+        "task": "Lập kế hoạch nghiên cứu",
+        "status": "done",
+        "note": "6 bước sẽ chạy"
+      },
+      {
+        "id": "t2",
+        "task": "Thu thập thông số sản phẩm từ các URL",
+        "status": "done",
+        "note": "1 sản phẩm"
+      },
+      {
+        "id": "t3",
+        "task": "Gom cụm pain point, mong muốn và phản đối",
+        "status": "done",
+        "note": "0 pain point"
+      },
+      {
+        "id": "t4",
+        "task": "Phân tích đối thủ, tìm khoảng trống nội dung",
+        "status": "skipped",
+        "note": "request không có từ khoá hay bài đối thủ"
+      },
+      {
+        "id": "t5",
+        "task": "Tự tìm thêm nguồn khi còn thiếu bằng chứng",
+        "status": "done",
+        "note": "no_new_source_found"
+      },
+      {
+        "id": "t6",
+        "task": "Tổng hợp brief (LLM tier strong)",
+        "status": "done",
+        "note": "3 mục outline"
+      },
+      {
+        "id": "t7",
+        "task": "Kiểm chứng bằng chứng và xuất brief",
+        "status": "done",
+        "note": ""
+      },
+      {
+        "id": "t8",
+        "task": "Thu thập thông số, giá, bảo hành và review từ trang sản phẩm (OpenClaw + httpx)",
+        "status": "done",
+        "note": "0.02s, $0.000000"
+      },
+      {
+        "id": "t9",
+        "task": "Gom cụm pain point, mong muốn và phản đối từ review và trải nghiệm người dùng",
+        "status": "skipped",
+        "note": "chưa có nguồn nào có nội dung để phân tích (chưa cào được review?)"
+      },
+      {
+        "id": "t10",
+        "task": "Dự phòng: lấy pain point thô từ trải nghiệm và review",
+        "status": "done",
+        "note": "0 pain point thô"
+      },
+      {
+        "id": "t11",
+        "task": "Đánh giá độ đủ bằng chứng, tự tìm thêm nguồn khi thiếu, dừng sớm khi đủ",
+        "status": "done",
+        "note": "0.09s, $0.000000"
+      },
+      {
+        "id": "t12",
+        "task": "Thu thập thông số, giá, bảo hành và review từ trang sản phẩm (OpenClaw + httpx)",
+        "status": "done",
+        "note": "0.09s, $0.000000"
+      },
+      {
+        "id": "t13",
+        "task": "Gom cụm pain point, mong muốn và phản đối từ review và trải nghiệm người dùng",
+        "status": "done",
+        "note": "0.00s, $0.000000"
+      },
+      {
+        "id": "t14",
+        "task": "Tổng hợp thành topic, audience, angle, outline (LLM tier strong)",
+        "status": "done",
+        "note": "0.00s, $0.000000"
+      },
+      {
+        "id": "t15",
+        "task": "Tổng hợp content brief (brief.v1)",
+        "status": "done",
+        "note": "br_c7de7dcb"
+      },
+      {
+        "id": "t16",
+        "task": "Kiểm chứng bằng chứng toàn brief (B2.2)",
+        "status": "done",
+        "note": "G2 sau khi dọn: 100.0% (8 claim)"
+      }
+    ],
+    "todos_langchain": [
+      {
+        "content": "Lập kế hoạch nghiên cứu",
+        "status": "completed"
+      },
+      {
+        "content": "Thu thập thông số sản phẩm từ các URL",
+        "status": "completed"
+      },
+      {
+        "content": "Gom cụm pain point, mong muốn và phản đối",
+        "status": "completed"
+      },
+      {
+        "content": "(bỏ qua) Phân tích đối thủ, tìm khoảng trống nội dung — request không có từ khoá hay bài đối thủ",
+        "status": "completed"
+      },
+      {
+        "content": "Tự tìm thêm nguồn khi còn thiếu bằng chứng",
+        "status": "completed"
+      },
+      {
+        "content": "Tổng hợp brief (LLM tier strong)",
+        "status": "completed"
+      },
+      {
+        "content": "Kiểm chứng bằng chứng và xuất brief",
+        "status": "completed"
+      }
+    ],
+    "status": "COMPLETED",
+    "llm": {
+      "label": "rq_sample_10",
+      "llm_calls": 6,
+      "prompt_tokens": 9903,
+      "completion_tokens": 1445,
+      "total_tokens": 11348,
+      "cost_usd": 0.0,
+      "projected_cost_usd": 0.0071214,
+      "llm_latency_s": 0.0,
+      "price_estimated": false,
+      "by_tier": {
+        "cheap": {
+          "calls": 5,
+          "tokens": 9318,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0050064
+        },
+        "strong": {
+          "calls": 1,
+          "tokens": 2030,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.002115
+        }
+      },
+      "by_agent": {
+        "plan": {
+          "calls": 1,
+          "tokens": 772,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0005022
+        },
+        "fact_collector": {
+          "calls": 1,
+          "tokens": 4940,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.001856
+        },
+        "gap_filling": {
+          "calls": 2,
+          "tokens": 1936,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0013948
+        },
+        "pain_point": {
+          "calls": 1,
+          "tokens": 1670,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.0012534
+        },
+        "synthesizer": {
+          "calls": 1,
+          "tokens": 2030,
+          "cost_usd": 0.0,
+          "projected_cost_usd": 0.002115
+        }
+      },
+      "llm_mode": "mock",
+      "llm_provider": "gemini",
+      "model_cheap": "gemini-3.5-flash-lite",
+      "model_strong": "gemini-3-flash-preview"
+    }
+  }
+}

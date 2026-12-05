@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs & DB
+*.log
+*.sqlite3
+*.db
+# SQLite che do WAL sinh them 2 file ben canh, mau *.sqlite3 khong bat duoc
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+# Du lieu chay that: brief, cache trang, nhat ky chi phi (B3.1)
+module_1/data/
+
+# File tam cua Microsoft Word
+~$*.docx
+~$*.doc
+
+# Cache cua he thong (sinh lai duoc)
+.cache/
+module_1/.cache/
+
+# Bo du lieu goc UIT-ViSFD (tai lai bang module_1\eval\build_visfd_sets.py)
+module_1/eval/datasets/
+# Lan chay danh gia mock khi da co ket qua live (run_eval.py tu ghi rieng)
+module_1/eval/*.mock.md
+module_1/eval/*.mock.json

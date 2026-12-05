@@ -1,0 +1,25 @@
+{
+  "exported_at": "2026-11-22",
+  "tool": "chrome-extension-demo",
+  "note": "Bản xuất giả lập theo đúng tình huống README mục 4.2 chế độ D: dữ liệu xuất từ công cụ khác, tên cột không theo schema của Module 1 nên Input Normalizer phải tự dò.",
+  "items": [
+    {
+      "title": "Ghế công thái học ErgoMax Pro",
+      "gia": "4.890.000đ",
+      "thuong hieu": "ErgoMax",
+      "bao hanh": "36 tháng",
+      "link": "https://example.vn/ghe-ergomax-pro",
+      "nhan xet": "Ngồi 8 tiếng mỗi ngày không còn đau lưng dưới, nhưng tay vịn khá cứng nên khuỷu tay vẫn mỏi",
+      "so sao": 4
+    },
+    {
+      "title": "Ghế xoay văn phòng Basic",
+      "gia": "1.290.000đ",
+      "thuong hieu": "Basic",
+      "bao hanh": "12 tháng",
+      "link": "https://example.vn/ghe-xoay-basic",
+      "nhan xet": "Giá rẻ nhưng đệm ngồi xẹp hẳn sau khoảng 3 tháng dùng hằng ngày",
+      "so sao": 2
+    }
+  ]
+}
